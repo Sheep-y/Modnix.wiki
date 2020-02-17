@@ -15,8 +15,6 @@ For compatibility with these mods, a symbolic link need to be created:
 # Navigate to game root folder, e.g. <code>cd "\Program Files\Epic Games\PhoenixPoint\"</code>
 # Run this command: <code>mklink /d Mods "%userprofile%\My Games\Phoenix Point\Mods"</code>
 
-<pre>
-Because mklink is a not an executable, PowerShell users must call it through cmd, e.g.
+Note: Because mklink is a not an executable, PowerShell users must call it through cmd, e.g.
 
-cmd /c mklink /d mklink /d Mods "%userprofile%\My Games\Phoenix Point\Mods"
-</pre>
+    cmd /c mklink /d mklink /d Mods "%userprofile%\My Games\Phoenix Point\Mods"
