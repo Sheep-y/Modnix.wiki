@@ -1,0 +1,20 @@
+# Find game dll folder.  Default "C:\Program Files\Epic Games\PhoenixPoint\PhoenixPointWin64_Data\Managed".
+# In "My Documents", creates "My Games\Phoenix Point\Mods".  This is the mod folder.
+# Download and extract manual setup package.
+# Move "Modnix.exe" to mod folder.
+# Move the remaining exe and dlls to game dll folder.
+# Double-click ModnixInjector.exe.  It should says "Injection complete!"
+
+Basic installation is complete.
+You may now extract and put mods in the mod folder.
+
+Some old mods or badly written mods may read or write things to the game's Mods folder, such as PPDefModifier
+For compatibility, a symbolic link need to be created:
+
+# Right click Start Menu, select "Command Prompt (Admin)" (If you use PowerShell, see note below)
+# Navigate to game root folder, e.g. <code>cd "\Program Files\Epic Games\PhoenixPoint\"</code>
+# Run this command: <code>mklink /d Mods "%userprofile%\My Games\Phoenix Point\Mods"</code>
+
+Because mklink is a not an executable, PowerShell users must call it through cmd, e.g.
+
+<code>cmd /c mklink /d mklink /d Mods "%userprofile%\My Games\Phoenix Point\Mods"</code>
