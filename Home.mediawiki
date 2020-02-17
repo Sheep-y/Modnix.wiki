@@ -1,7 +1,9 @@
 == Mod Users ==
 
-[[Manual Installation]]
+* [[User Guide]]
+* [[Manual Setup]]
+* [[Manual Add Mod]]
 
 == Mod Authors ==
 
-[[Mod Types]]
+* [[Mod Types]]

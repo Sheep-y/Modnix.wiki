@@ -1,7 +1,0 @@
-## User Guide
-
-[[Manual Setup]]
-
-## Modder Guide
-
-[[Mod Types]]
