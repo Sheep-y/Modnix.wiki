@@ -8,13 +8,15 @@
 Basic installation is complete.
 You may now extract and put mods in the mod folder.
 
-Some old mods or badly written mods may read or write things to the game's Mods folder, such as PPDefModifier
-For compatibility, a symbolic link need to be created:
+Some mods may read or write to the game's Mods folder, such as PPDefModifier.
+For compatibility with these mods, a symbolic link need to be created:
 
 # Right click Start Menu, select "Command Prompt (Admin)" (If you use PowerShell, see note below)
 # Navigate to game root folder, e.g. <code>cd "\Program Files\Epic Games\PhoenixPoint\"</code>
 # Run this command: <code>mklink /d Mods "%userprofile%\My Games\Phoenix Point\Mods"</code>
 
+<pre>
 Because mklink is a not an executable, PowerShell users must call it through cmd, e.g.
 
-<code>cmd /c mklink /d mklink /d Mods "%userprofile%\My Games\Phoenix Point\Mods"</code>
+cmd /c mklink /d mklink /d Mods "%userprofile%\My Games\Phoenix Point\Mods"
+</pre>
