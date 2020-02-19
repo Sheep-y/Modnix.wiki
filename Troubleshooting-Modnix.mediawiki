@@ -63,6 +63,9 @@ On main program, please switch to the Log tab on the top.
 
 Either way, read the log for errors.
 
+Some actions may take a while to timeout.
+Please at least give the setup a few minutes.
+
 == Fails to Launch Game ==
 
 The main program has buttons to launch Phoenix Point,
