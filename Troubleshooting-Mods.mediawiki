@@ -1,0 +1,36 @@
+Modnix is only for loading mods.
+It does not (should not) modify the game in any way other than loading mods.
+
+<!--
+If mods are construction workers that modify the building known as Phoenix Point,
+Modnix would be the carpenter who opens a door (where non existed) to let them in.
+Issues that happen at this door is Modnix-related.
+Issues that happen after they were in, you need to contact the mod author.
+-->
+
+When you run the game with Modnix installed,
+Modnix will create a <pre>ModnixLoader.log</pre> at the mod folder,
+that says which mods are discovered and how they are loaded.
+
+# Delete the log file, if exists, in case it is slate.
+# Launch the game.  This should create a new log.
+# Exit game.
+
+Now, check the log.
+
+If the log does not exist, Modinx is '''not''' working.
+Usually this happens after the base game is patched, which undo many changes made to the game.
+In this case, launch Modnix and re-run Setup, the first button on top-left.
+
+If the log exists, open it and search for "cannot", "exception", and/or "error".
+If some lines are found, read the lines to see what it says.
+
+Mod loading errors may cause a mod to be partially loaded.
+So it is important that the log stays error free.
+
+If the log has no error, next would be to check whether
+the mod in question is being parsed and loaded.
+If it does not show up on the log, it is probably being misplaced or has a wrong name.
+
+If the mod is loaded without error, but does not work, it should be a mod issue,
+and contacting the mod author is generally preferable than seeking help here.

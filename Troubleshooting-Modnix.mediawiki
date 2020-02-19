@@ -1,0 +1,62 @@
+This page is for troubleshooting Modnix's installer and main program.
+
+For troubleshooting issues that happens when you run the game,
+such as mods not working, see [[Troubleshooting Mods]].
+
+Most steps will give you a log.
+Find a "Sheepy" on the [https://discordapp.com/invite/phoenixpoint official Discord]'s #mods channel,
+or [https://github.com/Sheep-y/Modnix/issues/new open a new issue] here with the log,
+to help Ovis Aries rule the world one tool at a time.
+
+== Fails to Launch ==
+
+If the installer or main program fails to run,
+i.e. you tried to run it but nothing popups.
+
+First, Check platform. Windows 10 is supported.
+Mac / Wine / Xamarin / Mono are not, because [https://en.wikipedia.org/wiki/Windows_Presentation_Foundation WPF].
+It is ironic that the modern XML GUI is not supported, when old Win32 GUI is,
+but I don't even know whether the Mac Modnix is moddable.
+Apple is a walled garden, afterall.
+
+Now, assuming you are at least Win 7, required to run Phoenix Point.
+Right-click Start Menu, select "Command Prompt" or "Windows PowerShell".
+Go to the folder of the installer or program, and launch it while directing its outputs to a log.
+Example:
+
+    C:\Users\Sheepy\Downloads> ModnixSetup.exe > Startup.log
+    C:\Users\Sheepy\Documents\My Games\Phoenix Point\Mods> Modnix.exe > Startup.log
+
+This should capture the startup messages and save them in the file "Startup.log".
+Check the log for startup errors.
+
+Alternatively, use the "/s" command switch to skip a number of checks on startup.
+If /s is used on the installer, it will directly launch the main program,
+which has a Log tab that may be easier to see what is wrong.
+
+== Fails to Find Game ==
+
+Currently, game must be installed at
+<pre>C:\Program Files\Epic Games\PhoenixPoint\</pre>
+
+Changing game folder is planned in the future,
+but for now, you may use symbolic link to "bridge" the
+detection folder with the real game folder.
+See [[Manual Setup]] for how to create a symbolic link.
+
+== Fails to Setup ==
+
+If you can see the Setup button,
+the GUI should have a log.
+If installer, the message box will automatically show the log.
+On main program, you need to switch to the Log tab.
+
+Either way, read the log for errors.
+The log is copy and paste-able.
+
+== Fails to Launch Game ==
+
+The main program has buttons to launch Phoenix Point,
+but you are ''not'' required to use them.
+The mod loader is independent from the main program,
+and the (modded) game may be launched normally.

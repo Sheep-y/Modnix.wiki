@@ -4,6 +4,12 @@
 * [[Manual Setup]]
 * [[Manual Add Mod]]
 
+== Support ==
+
+* [https://github.com/Sheep-y/Modnix/issues GitHub Issue List]
+* [[Troubleshooting Modnix]]
+* [[Troubleshooting Mods]]
+
 == Mod Authors ==
 
 * [[Mod Types]]
