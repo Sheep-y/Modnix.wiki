@@ -2,8 +2,8 @@
 # In "My Documents", creates "My Games\Phoenix Point\Mods".  This is the mod folder.
 # Download manual setup package from [https://github.com/Sheep-y/Modnix/releases release page] and extract.
 # Move "Modnix.exe" to mod folder.
-# Move the remaining exe and dlls to game dll folder.
-# Double-click ModnixInjector.exe.  It should says "Injection complete!"
+# Find a few more exe and dlls in the Managed folder, and move them to game dll folder.
+# Double-click ModnixInjector.exe, which has just been moved.  It should says "Injection complete!"
 
 Basic installation is complete.
 You may now extract and put mods in the mod folder.
