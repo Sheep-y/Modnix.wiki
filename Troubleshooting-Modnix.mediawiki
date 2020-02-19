@@ -15,12 +15,14 @@ i.e. you tried to run it but nothing popups.
 
 First, Check platform. Windows 10 is supported.
 Mac / Wine / Xamarin / Mono are not, because [https://en.wikipedia.org/wiki/Windows_Presentation_Foundation WPF].
-It is ironic that the modern XML GUI is not supported, when old Win32 GUI is,
-but I don't even know whether the Mac Modnix is moddable.
-Apple is a walled garden, afterall.
+(I don't even know whether the Mac Phoenix Point is moddable.
+Apple is a walled garden, afterall.)
 
-Now, assuming you are at least Win 7, required to run Phoenix Point.
-Right-click Start Menu, select "Command Prompt" or "Windows PowerShell".
+On Windows 10, please right-click Start Menu and select "Command Prompt".
+On Win 7 and 8, press Win+R, or select "Run" on the start menu, type "cmd", and press Enter.
+Alternatively on Win 7 and 8, click Start Menu and type "cmd" to find it.
+(See why you should upgrade? Makes our lives easier.)
+
 Go to the folder of the installer or program, and launch it while directing its outputs to a log.
 Example:
 
