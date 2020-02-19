@@ -38,21 +38,28 @@ Check this log for startup errors.
 You may also use the <code>/s</code> command switch to skip certain checks on startup.
 This may allows you to bypass some issues and skip to the main program.
 
-== Fails to Find Game ==
+== Game Not Found ==
 
-Currently, game must be installed at
-<code>C:\Program Files\Epic Games\PhoenixPoint\</code>
+Currently, game can only be detected at
+<code>C:\Program Files\Epic Games\PhoenixPoint\</code>.
+(D and E drives are also checked with the same path.)
 
-Changing game folder is planned in the future,
-but for now, you may use symbolic link to "bridge" the
-detection folder with the real game folder.
-See [[Manual Setup]] for how to create a symbolic link.
+For other game paths, please do [[Manual Setup]] (with symbolic link),
+and launch Modnix from the game folder.
+
+i.e. If game path is <code>F:\Games\Phoenix Point</code>,
+now you launch <code>F:\Games\Phoenix Point\Mods\Modnix.exe</code>,
+instead of <code>Documents\My Games\Phoenix Point\Mods\Modnix.exe</code>.
+(The two should be the same, if the symbolic link is correct).
+
+In effect, this would change Modnix's working directory to the game folder,
+alling it to find the files.
 
 == Fails to Setup ==
 
-If you can see the Setup button, there should be a log.
-If installer, the message box will automatically show the log.
-On main program, you can switch to the Log tab.
+If you can click the Setup button but it says error, there should be a log.
+On installer, the log shows up when you click Setup.
+On main program, please switch to the Log tab on the top.
 
 Either way, read the log for errors.
 
