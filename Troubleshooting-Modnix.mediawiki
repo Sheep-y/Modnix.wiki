@@ -52,7 +52,7 @@ instead of <code>Documents\My Games\Phoenix Point\Mods\Modnix.exe</code>.
 (The two should be the same, if the symbolic link is correct).
 
 In effect, this would change Modnix's working directory to the game folder,
-alling it to find the files.
+allowing it to find the files.
 
 == Fails to Setup ==
 

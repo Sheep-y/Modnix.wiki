@@ -18,7 +18,7 @@ that says which mods are discovered and how they are loaded.
 
 Now, check the log.
 
-If the log does not exist, Modinx is '''not''' working.
+If the log does not exist, Modnix is '''not''' working.
 Usually this happens after the base game is patched, which undo many changes made to the game.
 In this case, launch Modnix and re-run Setup, the first button on top-left.
 

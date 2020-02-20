@@ -3,4 +3,4 @@ Mod parsing is incomplete, and at this moment works the same as PPML:
 * All dlls in the root folders are loaded.
 * Dlls must '''not''' be placed in subfolders.
 
-This logic is expacted to change in later version to allow subfolders, but not implemented in current release.
+This logic is expected to change in later version to allow subfolders, but not implemented in current release.
