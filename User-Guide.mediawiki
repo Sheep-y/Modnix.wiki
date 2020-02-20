@@ -16,3 +16,10 @@ Mod list and Add Mod is being implemented.
 Please don't be scared by the empty list.
 
 Exact game version cannot be easily detected at the moment, even the first two numbers is pretty difficult to get.
+
+== Command Line Switchs ==
+
+; <code>/skip-launch-check</code> or <code>/s</code>
+: Bypass non-critical startup checks. If used on the installer, it will skip setup and directly launch the main program.
+; <code>/reset</code>
+: Reset app settings, such as last update check time.

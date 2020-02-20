@@ -26,7 +26,7 @@ Apple take prides on being a walled garden.)
 
 On Windows, launch the </code>Command Prompt</code>,
 go to the folder of the installer or program,
-and launch it while directing its outputs to a log.
+and launch Modnix while directing its outputs to a log.
 Example:
 
     C:\Users\Sheepy\Downloads> ModnixSetup.exe > Startup.log
@@ -35,8 +35,7 @@ Example:
 This should capture the startup messages and save them in the file "Startup.log".
 Check this log for startup errors.
 
-You may also use the <code>/s</code> command switch to skip certain checks on startup.
-This may allows you to bypass some issues and skip to the main program.
+Command line switches (see [[User Guide]]) can also help you bypass some startup issues.
 
 == Game Not Found ==
 
