@@ -3,13 +3,21 @@
 # Download manual setup package from [https://github.com/Sheep-y/Modnix/releases release page] and extract.
 # Move "Modnix.exe" to mod folder.
 # Find a few more exe and dlls in the Managed folder, and move them to game dll folder.
-# Double-click ModnixInjector.exe, which has just been moved.  It should says "Injection complete!"
+# Double-click <code>ModnixInjector.exe</code>, which has just been moved.  It should says "Injection complete!"
 
 Basic installation is complete.
-You may now extract and put mods in the mod folder.
+You may now put mods in the mod folder.
+Old PPML mods may also be moved to the new folder to be managed by Modnix.
 
 Some mods may read or write to the game's Mods folder, such as PPDefModifier.
-For compatibility with these mods, a symbolic link need to be created:
+
+For compatibility with these mods, you may either create a symbolic link (default), or keep using PPML.
+
+== Symbolic link == 
+
+A symbolic link can "connect" the mod folders on system level, allowing one folder to appears at two places.
+
+To create a symbolic link:
 
 # Right click Start Menu, select "Command Prompt (Admin)" (If you use PowerShell, see note below)
 # Navigate to game root folder, e.g. <code>cd "\Program Files\Epic Games\PhoenixPoint\"</code>
@@ -18,3 +26,26 @@ For compatibility with these mods, a symbolic link need to be created:
 Note: Because mklink is a not an executable, PowerShell users must call it through cmd, e.g.
 
     cmd /c mklink /d mklink /d Mods "%userprofile%\My Games\Phoenix Point\Mods"
+
+== Keep PPML ==
+
+You may use Modnix and PPML together if you ''really'' want to.
+But neither are designed for this, so you need to be very careful.
+
+Modnix's injector will revert PPML to be safe,
+so you need to re-run PPML's injector after manual setup.
+
+If you run <code>ModnixInjector.exe /d</code> now, it should answers "both".
+It means both PPML and Modnix are injected.
+
+The mod folders '''must''' be kept separate.
+Symbolic link '''must not''' be used to connect the mod folders,
+or mods may be loaded twice, once by PPML and once by Modnix.
+Virtually no mods are designed to be loaded twice.
+Your game can be messed up without immediate symptoms.
+
+You will also want to avoid using Modnix's installer, updater, or its setup buttons.
+If you do them, PPML may be un-injected, mods migrated, and the folders combined.
+
+Currently, the main program will not parse mod list when PPML is installed.
+This will be fixed in next release.  The loader is less picky and would still work.
