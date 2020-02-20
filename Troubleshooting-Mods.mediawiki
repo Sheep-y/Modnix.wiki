@@ -9,7 +9,7 @@ Issues that happen after they were in, you need to contact the mod author.
 -->
 
 When you run the game with Modnix installed,
-Modnix will create a <pre>ModnixLoader.log</pre> at the mod folder,
+Modnix will create a <code>ModnixLoader.log</code> at the mod folder,
 that says which mods are discovered and how they are loaded.
 
 # Delete the log file, if exists, in case it is slate.
@@ -23,12 +23,12 @@ Usually this happens after the base game is patched, which undo many changes mad
 In this case, launch Modnix and re-run Setup, the first button on top-left.
 
 If the log exists, open it and search for "cannot", "exception", and/or "error".
-If some lines are found, read the lines to see what it says.
+If some lines are found, read the lines.
 
 Mod loading errors may cause a mod to be partially loaded.
 So it is important that the log stays error free.
 
-If the log has no error, next would be to check whether
+If the log has no error, next check whether
 the mod in question is being parsed and loaded.
 If it does not show up on the log, it is probably being misplaced or has a wrong name.
 
