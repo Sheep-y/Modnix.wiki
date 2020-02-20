@@ -1,5 +1,9 @@
 == Mod Users ==
 
+Modnix is a mod loader for [Phoenix Point](https://phoenixpoint.info/), [Snapshot Games](http://www.snapshotgames.com/) 2019.
+
+It is designed to succeed [Phoenix Point Mod Loader](https://github.com/RealityMachina/PhoenixPointModInjector/), a.k.a. PPML.
+
 * [[User Guide]]
 * [[Manual Setup]]
 * [[Manual Add Mod]]
