@@ -8,7 +8,7 @@ Modnix offers one-click setup by default.
 # After setup, it will tell you what has been done, and offers to launch the installed Modnix.
 
 If installation fails, or if you are scared of installers, try [[Manual Setup]].
-You may also read [[Troubleshoot Setup]].
+You may also read [[Troubleshooting Modnix]].
 
 == Usage ==
 
