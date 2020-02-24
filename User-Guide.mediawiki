@@ -2,10 +2,10 @@
 
 Modnix offers one-click setup by default.
 
-# Download installer from [https://github.com/Sheep-y/Modnix/releases release page]. Latest is [https://github.com/Sheep-y/Modnix/releases/download/v0.60/ModnixSetup_v0.60.exe version 0.60].
+# Download installer from [https://github.com/Sheep-y/Modnix/releases release page].
 # Run the installer.  It will find the game and, if found, allows you to proceed.
 # If installation fails, try re-run the installer as administrator.
-# After setup, it will tell you what has been done, and offers to launch the installed Modnix.
+# After setup, it will tell you what have been done, and offers to launch the installed Modnix.
 
 If installation fails, or if you are scared of installers, try [[Manual Setup]].
 You may also read [[Troubleshooting Modnix]].
