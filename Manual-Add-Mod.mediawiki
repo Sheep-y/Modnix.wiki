@@ -1,6 +1,7 @@
-Mod parsing is incomplete, and at this moment works the same as PPML:
+Mods are placed in <code>%UserProfile%\Documents\My Games\Phoenix Point\Mods</code>.
 
 * All dlls in the root folders are loaded.
-* Dlls must '''not''' be placed in subfolders.
+* Mods in subfolders are loaded ''if and only if'' the folder name match the file name, e.g. <code>SkipIntro\SkipIntro.dll</code>
 
-This logic is expected to change in later version to allow subfolders, but not implemented in current release.
+Launch Modnix to see a list of detected mods.
+When you run the game modded, the <code>ModnixLoader.log</code> will also be generated in the mod folder that list what mods are detected and loaded.
