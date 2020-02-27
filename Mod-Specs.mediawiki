@@ -1,0 +1,50 @@
+== Placement ==
+
+Mods must be placed in <code>Documents\My Games\Phoenix Point\Mods\"</code>.
+The setup process should migrate all mods from PPML folder to the new mod folder.
+
+By moving mods to My Documents, they will not be affected by file operations on the game,
+such as Verify Files, and mods will not require admin rights to read/write settings and logs.
+This is a lesson learned from BattleTech's official modding tool.
+
+== DLL Mods ==
+
+=== Method Detection ===
+
+All public methods of all top level classes (i.e. non-nested classes) in parsed dll
+will be scanned to determine [[Mod Types]].
+
+The methods may be static or non-static.
+If non-static, an instance will be created through [https://docs.microsoft.com/en-us/dotnet/api/system.activator.createinstance?#System_Activator_CreateInstance_System_Type_ Activator.CreateInstance].
+
+Technically, PPML v0.1 runs only static <code>Init()</code>, while PPML v0.2 runs only non-static <code>Initialise()</code>.
+To keep Modnix simple, it will not make a distinction on method binding and signature.
+Only the name matters.  (This may change in the future if it proves to a problem.)
+
+=== Method Parameters ===
+
+An initialisation method may accept these parameters.
+Unrecognised parameters will be passed the default value, usually null.
+
+General parameters (No Modnix dependency):
+
+; Assembly (any name)
+: Mod loader assembly
+; Func<string,Versoin> (any name)
+: A query function to retrieve version of the game, mod loaders, or mods.
+: <code>Invoke( "PhoenixPoint" )</code> => Game Version
+: <code>Invoke( "Modnix" )</code> => Modnix Version
+: <code>Invoke( "PPML" )</code> => Supported PPML Version
+: <code>Invoke( mod_id )</code> => Version of mod with matching id. Null if not found or not enabled.
+; Func<object> *log*
+; Func<SourceLevel,object> *log*
+; Func<object,object[]> *log*
+; Func<SourceLevel,object,object[]> *log*
+: Logger function.  Entries are formatted and written to the mod loader log asynchronously in a background thread.
+: Parameter name must contains "log" (case insensitive).
+
+Modnix parameters:
+
+; ModMeta *
+; ModEntry *
+: Mod information.

@@ -1,3 +1,40 @@
-Currently, Modnix works the same as [https://github.com/RealityMachina/PhoenixPointModInjector/ PPML], except that the mods are loaded from "Documents\My Games\Phoenix Point\Mods\".
+Modnix supports three type of Mods:
 
-Write a DLL, adds "public static void Init()" to any class, put in the folder, and it should be called.
+* Modnix dll mods
+* PPML v0.1 dll mods
+* PPML v0.2 dll mods
+
+== Modnix DLL mods ==
+
+Modnix DLL mods are dlls that have one or more of these public methods:
+
+* SplashMod
+* MainMod
+
+These mods are displayed as type "DLL" in the GUI.
+The Init and Initialize methods will ''not'' be executed for these mods.
+
+== PPML v0.1 dll mods ==
+
+Any dlls that do not have the above methods, but have an Init method,
+are considered a PPML v0.1 mod.
+
+These mods are displayed as type "PPML" in the GUI,
+and will be loaded in the MainMod phase,
+roughly the same time as original PPML.
+
+The Initialize methods, if any, will not be executed for these mods.
+
+== PPML v0.2 dll mods ==
+
+Any dlls that do not have the above methods, but have an Initialise method,
+are considered a PPML v0.2 mod.
+
+These mods are displayed as type "PPML+" in the GUI,
+and will be loaded in the MainMod phase.
+
+== Everything Else ==
+
+More mod types are planned in the future,
+that modify data and add or replace assets without coding,
+but they will take time to implement.

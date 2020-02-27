@@ -1,0 +1,20 @@
+Through modding done wrong, accidents, or other act of Windows,
+Phoenix Point and its mod loaders may not behave as intended.
+
+Follow these steps to "reset" the game.
+Your mods and saves will be kept, and download will be minimum.
+
+# Reboot the computer.
+# Find out where the game is installed.
+# Make sure game is not running.
+# Delete all files in the root folder, including <code>PhoenixPointWin64.exe</code>.
+# Delete all files in the <code>PhoenixPointWin64_Data\Managed</code> folder, including <code>Assembly-CSharp.dll</code>.
+# "Verify Files" through the game store's client.
+# Try launch the game, start a new game may be, explore a bit and enter a combat.
+# Keep playing if you want to, like load a save, or quit game and re-install your preferred mod loader.
+
+Always reboot first.
+Some weird bugs in Modnix's development has been [https://github.com/Sheep-y/Modnix/commit/e6b3c4a2a11ffa13b5f9869d4ad2874f2dd669b0 solved] by reboot.
+
+It is important to delete all files in the two folders.
+This make sure that no extra or unintended dll would override and interfere the game or mod loader's operation.

@@ -12,9 +12,11 @@ Find mods on [https://www.nexusmods.com/phoenixpoint NexusMods].
 == Support ==
 
 * [https://github.com/Sheep-y/Modnix/issues GitHub Issue List]
+* [[Reset Phoenix Point]]
 * [[Troubleshooting Modnix]]
 * [[Troubleshooting Mods]]
 
 == Mod Authors ==
 
 * [[Mod Types]]
+* [[Mod Specs]]
