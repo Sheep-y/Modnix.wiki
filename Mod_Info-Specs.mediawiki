@@ -1,0 +1,190 @@
+<code>mod_info</code> contains metadata for a mod, usually information for users,
+but also things like dll entry points.
+
+.js is the preferred file extension, for better syntax highlight
+and at the same time allowing .json to be reserved for other uses.
+
+Don't included file extension when embedded as a dll resource; just "mod_info" is fine.
+
+All fields are optional, but <code>Id</code> is strongly advised.
+It gives your mod a stable identity, easily referred by Modnix and other mods.
+
+== Container ==
+
+mod_info is one big object, js style, optionally wrapped by a pair of brackets.
+JavaScript comments are allowed, and fields does not need to be quoted.
+
+Strict json syntax also works.
+
+The content should be encoded as UTF-8.
+
+== Fields ==
+
+If you look at source code, you may find some undocumented fields.
+Do not use them.  They are not finalised and are likely to change in the future.
+
+=== Id ===
+
+* Type: string
+* Default: File name without extension, or name of containing folder if file is mod_info
+* Example: "sheepy.modnix_ppml02_compat"
+
+Id is used to identify your mod.
+
+Other mods can query you or refer to you using this id.
+If there are multiple mods with same Id, only the latest one will be loaded.
+
+Id is case-insensitive, and must not be one of these reserved ids:
+
+* Modnix
+* NonModnix
+* Non-Modnix
+* PhoenixPoint
+* Phoenix Point
+* PPML
+* PPML+
+* PhoenixPointModLoader
+* Phoenix Point Mod Loader
+
+Mods that use any of these Ids will be ignored.
+
+=== Version ===
+
+* Type: Version
+* Default: "File Version" if dll, otherwise 0.0
+* Example: "1.2.3.4"
+* Example: 12
+* Example: 12.4
+* Example: "1.0.55723"
+
+Version is displayed to users, and may be queried and depended on by other mods.
+
+Version must be one to four positive integers joined by dots.
+See [https://docs.microsoft.com/en-us/dotnet/api/system.version System.Version] for what the number means and how they are compared.
+
+=== Name ===
+
+* Type: Dictionary (Multilingual)
+* Default: "Title" if dll, or same as Id
+
+Name is displayed to user.
+That is all.
+
+=== Langs ===
+
+* Type: string[]
+* Default: null
+* Example: "*"
+* Example: [ "en", "de" ]
+
+A list of supported game language (ISO 639-1).
+Supported values are "en", "de", "es", "fr", "it", "pl", "ru", "zh".
+May also be the special value "*" which means all languages are supported.
+
+This information is displayed to user.
+That is all.
+
+=== Description ===
+
+* Type: Dictionary (Multilingual)
+* Default: "Description" if dll, or same as Id
+
+Description is displayed to user.
+That is all.
+
+=== Author ===
+
+* Type: Dictionary (Multilingual)
+* Default: "Company" if dll, or same as Id
+
+This information is displayed to user.
+That is all.
+
+=== Urls ===
+
+* Type: Dictionary (Freestyle)
+* Default: null
+* Example: "https://sheepy.example.com/phoenixpt/hello_world_mod"
+* Example: { GitHub: "https://...", NexusMods: "https://..." }
+
+Related urls.
+Keys will not be translated.
+
+This information is displayed to user.
+That is all.
+
+=== Contact ===
+
+* Type: Dictionary (Freestyle)
+* Default: null
+* Example: "sheepy@example.com"
+* Example: { Email: "sheepy@example.com", Nexus: "https://..." }
+
+This information is displayed to user.
+That is all.
+
+=== Copyright ===
+
+* Type: Dictionary (Multilingual)
+* Default: null
+
+This information is displayed to user.
+That is all.
+
+=== Requires ===
+
+* Type: AppVer<code>[]</code>
+* Default: null
+* Example: "sheepy.modnix_ppml02_compat"
+* Example: { Id: "Modnix", Min: "0.75", Max: "0.99" }
+* Example: [ "PPML", "Non-Modnix" ]
+* Example: [ "mod.first", { Id: "mod.second", Max: "2.99" } ]
+
+A list of requirements of this mod.
+If any requirement is not met, the mod will not be loaded.
+
+The id may be a mod id (case-insensitive),
+or one of these special ids:
+
+; Modnix
+: Checked against Modnix version.
+; NonModnix
+; Non-Modnix
+: Any requirement of these Id will fails, regardless of version.
+: This allows a mod to "exclude" itself form Modnix.
+; PhoenixPoint
+; Phoenix Point
+: Checked against game version.
+; PPML
+; PPML+
+; PhoenixPointModLoader
+; Phoenix Point Mod Loader
+: Checked against bundled PPML (Ijwu) version.
+
+Min and Max must be a valid Version,
+and are inclusive.  Both are optional.
+
+=== Dlls ===
+
+* Type: DllMeta<code>[]</code>
+* Default: null
+* Example: "ExampleMod.dll"
+* Example: { Id: "mod.dll", "MainMod": [ "namespace.SomeClass", "namespace.AnotherClass" ] }
+* Example: [ "ModA.dll", "ModB.dll" ]
+* Example: [ { Id: ... }, { Id: ... } ]
+
+Specify the dlls to be scanned, and optionally their entry points.
+
+If entry points are specified, the dll will not be scanned for initialisers.
+
+== Dictionary Type ==
+
+Dictionary fields maps string keys to string values.
+
+A multilingual dictionary will map language code to content,
+such as <code>{ en: "English", fr: "Français" }</code>.
+English is the preferred fallback, if exists,
+otherwise will use first value as fallback.
+
+A freestyle dictionary maps any key to any value,
+and both will be displayed to the user.

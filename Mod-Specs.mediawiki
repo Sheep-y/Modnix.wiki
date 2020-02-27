@@ -31,19 +31,21 @@ To be safe, please make sure the folder has the same name as the mod.
 Multi-file mods must be placed in a subfolder.
 
 Modnix will first try to find <code>mod_info.js</code>, then <code>mod_info.json</code>.
+When one is found, it will be parsed for mod information, and all other files and folders will be ignored.
 
-When one is found, it will be parsed for mod information, and other files and folders will be ignored.
+If not found, all .js whose name matches the containing folder will be parsed,
+and if any success, other ''type'' of files and folders will be ignored.
+.json are tried next, finally .dll.
 
-If not found, and if there exists only ''one'' .js, .json, or .dll file (in this order) whose name matches the containing folder, it will be parsed.
-.js and .json will be parsed as <code>mod_info.js</code>.
+When a dll is parsed and it contains any mod initialisers,
+its [https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.fileversioninfo?view=netframework-4.8 file version info] will be used as mod info.
+Further more, if the dll contains an embedded resource named "mod_info",
+its information will be used.
+(Except that the info's dll entry points will be ignored in preference of discovered initialisers.)
 
-If dll and it contains any mod initialisers,
-its [https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.fileversioninfo?view=netframework-4.8 file version info] will be parsed,
-and other files and folders will be ignored.
-
-Further more, if the parsed dll contains an embedded resource named "mod_info",
-it will be parsed, but its dll entry points will be ignored.
-(Dll referenced by independent mod_info will not be parsed at all.)
+Dll referenced by independent mod_info will not be parsed,
+except when the mod_info does not specify any dll in which case
+all dlls whose name match the containing folder will be scanned for mod initialisers.
 
 == Mod_Info ==
 
@@ -61,13 +63,4 @@ Quick Example:
    },
 })
 
-See [[Mod_Info Spec]] for details.
-
-Mod_info contains metadata for a mod, usually information for users,
-but also things like dll entry points.
-
-All fields are optional, but it is strongly advised to specify the mod id,
-used to identify ''your'' mod by Modnix.
-
-If you look at source code, you may find some undocumented fields.
-Do not use them.  They are not finalised and are likely to change in the future.
+See [[Mod_Info Specs]] for details.
