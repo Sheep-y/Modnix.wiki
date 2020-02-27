@@ -11,13 +11,42 @@ This is a lesson learned from BattleTech's official modding tool.
 
 == DLL Mods ==
 
+=== Phases ===
+
+A DLL Mod may be loaded and called at these phases.
+
+==== SplashMod ====
+
+Called very early, just after main assemblies are loaded, before logos.
+Virtually all game data are unavailable.
+
+Technically, triggers at the end of first call of <code>Cinemachine.CinemachineBrain.OnEnable</code>.
+
+==== MainMod ====
+
+Called after data are loaded, before the hottest year cinematic.
+Roughly the same time with PPML v0.1.
+
+Init and Initialize methods are also called at this phase.
+
+Technically, triggers at the end of ''second'' call of <code>Cinemachine.CinemachineBrain.OnEnable</code>.
+The exact trigger time may be adjusted if compatibility issue is found.
+
 === Method Detection ===
 
 All public methods of all top level classes (i.e. non-nested classes) in parsed dll
 will be scanned to determine [[Mod Types]].
 
+The method name determines when the method will be called.
+Multiple methods from multiple classes can exists.
+You may specify the order of call with mod_json,
+otherwise the discovery order is the call order.
+
 The methods may be static or non-static.
 If non-static, an instance will be created through [https://docs.microsoft.com/en-us/dotnet/api/system.activator.createinstance?#System_Activator_CreateInstance_System_Type_ Activator.CreateInstance].
+Methods must not be overloaded.
+If overloaded, all overloaded methods will be ignored,
+because Modnix cannot determine which method to call.
 
 Technically, PPML v0.1 runs only static <code>Init()</code>, while PPML v0.2 runs only non-static <code>Initialise()</code>.
 To keep Modnix simple, it will not make a distinction on method binding and signature.
@@ -43,10 +72,11 @@ General parameters (No Modnix dependency):
 ; Func&lt; object, object[] &gt; *log*
 ; Func&lt; SourceLevels, object, object[] &gt; *log*
 : Logger function.  Entries are formatted and written to the mod loader log asynchronously in a background thread.
-: Parameter name must contains "log" (case insensitive).
+: Parameter name must contains "log", case insensitive.
 
 Modnix type parameters:
 
 ; ModMeta (any name)
 ; ModEntry (any name)
-: Mod information.
+: Information of this mod.
+: If you can mod the game, you can mod Modnix, so let's just make it easier.
