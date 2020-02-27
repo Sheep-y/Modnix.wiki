@@ -39,9 +39,9 @@ General parameters (No Modnix dependency):
 : Invoke( "PPML" ) => Supported PPML Version
 : Invoke( mod_id ) => Version of mod with matching id. Null if not found or not enabled.
 ; Func&lt; object &gt; *log*
-; Func&lt; SourceLevel, object &gt; *log*
+; Func&lt; SourceLevels, object &gt; *log*
 ; Func&lt; object, object[] &gt; *log*
-; Func&lt; SourceLevel, object, object[] &gt; *log*
+; Func&lt; SourceLevels, object, object[] &gt; *log*
 : Logger function.  Entries are formatted and written to the mod loader log asynchronously in a background thread.
 : Parameter name must contains "log" (case insensitive).
 
