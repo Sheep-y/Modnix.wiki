@@ -1,33 +1,32 @@
-Modnix supports three type of Mods:
+This information is for mod authors.
+Modnix supports three types of Mods.
 
-* Modnix dll mods
-* PPML v0.1 dll mods
-* PPML v0.2 dll mods
+<!-- TOC goes here -->
 
 == Modnix DLL mods ==
 
 Modnix DLL mods are dlls that have one or more of these public methods:
 
-* SplashMod
-* MainMod
+* <code>SplashMod</code>
+* <code>MainMod</code>
 
 These mods are displayed as type "DLL" in the GUI.
-The Init and Initialize methods will ''not'' be executed for these mods.
+The <code>Init</code> and <code>Initialize</code> methods will ''not'' be executed for these mods.
 
 == PPML v0.1 dll mods ==
 
-Any dlls that do not have the above methods, but have an Init method,
+Any dlls that do not have the above methods, but have an <code>Init</code> method,
 are considered a PPML v0.1 mod.
 
 These mods are displayed as type "PPML" in the GUI,
-and will be loaded in the MainMod phase,
+and will be loaded in the <code>MainMod</code> phase,
 roughly the same time as original PPML.
 
-The Initialize methods, if any, will not be executed for these mods.
+The <code>Initialize</code> methods, if any, will not be executed for these mods.
 
 == PPML v0.2 dll mods ==
 
-Any dlls that do not have the above methods, but have an Initialise method,
+Any dlls that do not have the above methods, but have an <code>Initialise</code> method,
 are considered a PPML v0.2 mod.
 
 These mods are displayed as type "PPML+" in the GUI,

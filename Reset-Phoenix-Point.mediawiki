@@ -5,7 +5,7 @@ Follow these steps to "reset" the game.
 Your mods and saves will be kept, and download will be minimum.
 
 # Reboot the computer.
-# Find out where the game is installed.
+# Find out where the game is installed.  Default <code>C:\Program Files\Epic Games\PhoenixPoint\PhoenixPointWin64_Data\Managed</code>.
 # Make sure game is not running.
 # Delete all files in the root folder, including <code>PhoenixPointWin64.exe</code>.
 # Delete all files in the <code>PhoenixPointWin64_Data\Managed</code> folder, including <code>Assembly-CSharp.dll</code>.
