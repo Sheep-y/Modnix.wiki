@@ -1,0 +1,16 @@
+This information is for mod authors.
+
+== Placement ==
+
+Mods must be placed in <code>Documents\My Games\Phoenix Point\Mods\</code>.
+The setup process should migrate all mods from PPML folder to the new mod folder.
+
+By moving mods to My Documents, they will not be affected by file operations on the game,
+such as Verify Files, and mods will not require admin rights to read/write settings and logs.
+This is a lesson learned from BattleTech's official modding tool.
+
+== Structure ==
+
+
+
+== Mod_Info ==
