@@ -13,7 +13,7 @@ Modnix DLL mods are dlls that have one or more of these public methods:
 These mods are displayed as type "DLL" in the GUI.
 The <code>Init</code> and <code>Initialize</code> methods will ''not'' be executed for these mods.
 
-See [[DLL Specs]] for details.
+See [[DLL Specs]] for details of phase and methods.
 
 == PPML v0.1 dll mods ==
 
@@ -26,7 +26,7 @@ roughly the same time as original PPML.
 
 The <code>Initialize</code> methods, if any, will not be executed for these mods.
 
-See [[DLL Specs]] for details.
+See [[DLL Specs]] for details of phase and methods.
 
 == PPML v0.2 dll mods ==
 
@@ -35,8 +35,13 @@ are considered a PPML v0.2 mod.
 
 These mods are displayed as type "PPML+" in the GUI,
 and will be loaded in the MainMod phase.
+See [[DLL Specs]] for details of phase and methods.
 
-See [[DLL Specs]] for details.
+Because Modnix aims to not touch the game in anyway other than loading mods,
+some PPML+ features are not natively supported.
+Specifically, in-game console will not be enabled,
+and console commands will not be scanned.
+A mod may be released in future for full compatibility.
 
 == Everything Else ==
 

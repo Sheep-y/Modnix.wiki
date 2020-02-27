@@ -1,28 +1,36 @@
 This information is for mod authors.
+DLL mods are .Net CLR dlls that expose specific methods.
+These mods will be loaded and called when the game runs.
+
+Most DLL mods will use [https://github.com/pardeike/Harmony Harmony] to patch the game,
+to change the game's behaviour.
+See [[#Libraries]] for version of Harmony and other included libraries.
 
 == Placement ==
 
-Mods must be placed in <code>Documents\My Games\Phoenix Point\Mods\</code>.
-The setup process should migrate all mods from PPML folder to the new mod folder.
+Because mods may be placed in a variety of locations,
+DLL mods should work from the assembly's folder,
+instead of at the absolute Mods folder.
 
-By moving mods to My Documents, they will not be affected by file operations on the game,
-such as Verify Files, and mods will not require admin rights to read/write settings and logs.
-This is a lesson learned from BattleTech's official modding tool.
+The mods may not even be placed in the game's Mods folder,
+in fact, if the user opt to run Modnix and PPML in parallel.
 
-== DLL Mods ==
+Tools provided by Modnix, such as built-in [[DLL Spec|logger]],
+will handle the folder.
+Settings support tool is in the planning stage.
 
-=== Phases ===
+== Phases ==
 
 A DLL Mod may be loaded and called at these phases.
 
-==== SplashMod ====
+== SplashMod ==
 
 Called very early, just after main assemblies are loaded, before logos.
 Virtually all game data are unavailable.
 
 Technically, triggers at the end of first call of <code>Cinemachine.CinemachineBrain.OnEnable</code>.
 
-==== MainMod ====
+=== MainMod ===
 
 Called after data are loaded, before the hottest year cinematic.
 Roughly the same time with PPML v0.1.
@@ -32,7 +40,7 @@ Init and Initialize methods are also called at this phase.
 Technically, triggers at the end of ''second'' call of <code>Cinemachine.CinemachineBrain.OnEnable</code>.
 The exact trigger time may be adjusted if compatibility issue is found.
 
-=== Method Detection ===
+== Method Detection ==
 
 All public methods of all top level classes (i.e. non-nested classes) in parsed dll
 will be scanned to determine [[Mod Types]].
@@ -52,7 +60,7 @@ Technically, PPML v0.1 runs only static <code>Init()</code>, while PPML v0.2 run
 To keep Modnix simple, it will not make a distinction on method binding and signature.
 Only the name matters.  (This may change in the future if it proves to a problem.)
 
-=== Method Parameters ===
+== Method Parameters ==
 
 An initialisation method may accept these parameters.
 Unrecognised parameters will be passed the default value, usually null.
@@ -79,4 +87,36 @@ Modnix type parameters:
 ; ModMeta (any name)
 ; ModEntry (any name)
 : Information of this mod.
-: If you can mod the game, you can mod Modnix, so let's just make it easier.
+: If you can mod the game, you can mod Modnix, so let's make it easy.
+
+== Libraries ==
+
+These libraries are installed by Modnix or come with the game.
+
+=== Harmony ===
+
+[[https://github.com/pardeike/Harmony Harmony] can "patch" methods during runtime,
+thus altering a program's behaviour.
+
+Modnix uses Harmony 1.2.
+Do NOT use Harmony 2.x, because it is incompatible with 1.x.
+Bringing your own Harmony 2 will not work.
+(Well, if you can make it work, please let me know!)
+
+=== JSON.Net ===
+
+Phoenix Point comes with [https://www.newtonsoft.com/json Json.Net], version 9.
+It is used by lots of mods and programs to parse json data, such as mod settings.
+
+Version 9 is a bit old, but serves the purpose.
+So Modnix does not try to upgrade it.
+
+=== Mono.Cecil ==
+
+[https://github.com/jbevain/cecil#cecil Cecil] can parse and modify CLR assemblies without loading them into the CLR.
+
+It is used by the Mod Loader to scan a dll without loading it,
+and used by the Injector to patch the game.
+
+Modnix uses Cecil 0.11, and is expected to update to latest version
+whenever Modnix itself updates.

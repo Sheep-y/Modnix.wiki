@@ -2,15 +2,72 @@ This information is for mod authors.
 
 == Placement ==
 
-Mods must be placed in <code>Documents\My Games\Phoenix Point\Mods\</code>.
-The setup process should migrate all mods from PPML folder to the new mod folder.
+Mods must be placed in <code>Documents\My Games\Phoenix Point\Mods\</code>,
+either at the root or in a subfolder.
 
 By moving mods to My Documents, they will not be affected by file operations on the game,
 such as Verify Files, and mods will not require admin rights to read/write settings and logs.
-This is a lesson learned from BattleTech's official modding tool.
+This is a lesson learned from BattleTech's official modding support.
 
-== Structure ==
+== Single File Mods ==
 
+A single-file mod may be placed in the root mod folder.
 
+For example, a DLL with embedded mod information may be placed at root folder,
+or in a series of subfolder that matches the DLL name.
+
+e.g. For the mod <code>HelloWorldMod.dll</code>,
+it may be placed in these locations:
+
+* <code>Mods\HelloWorldMod.dll
+* <code>Mods\HelloWorldMod\HelloWorldMod.dll
+* <code>Mods\HelloWorld-0-1-123456789\HelloWorld\HelloWorldMod.dll
+
+The name heuristic may be adjusted from version to version.
+To be safe, please make sure the folder has the same name as the mod.
+
+== Multi File Mods ==
+
+Multi-file mods must be placed in a subfolder.
+
+Modnix will first try to find <code>mod_info.js</code>, then <code>mod_info.json</code>.
+
+When one is found, it will be parsed for mod information, and other files and folders will be ignored.
+
+If not found, and if there exists only ''one'' .js, .json, or .dll file (in this order) whose name matches the containing folder, it will be parsed.
+.js and .json will be parsed as <code>mod_info.js</code>.
+
+If dll and it contains any mod initialisers,
+its [https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.fileversioninfo?view=netframework-4.8 file version info] will be parsed,
+and other files and folders will be ignored.
+
+Further more, if the parsed dll contains an embedded resource named "mod_info",
+it will be parsed, but its dll entry points will be ignored.
+(Dll referenced by independent mod_info will not be parsed at all.)
 
 == Mod_Info ==
+
+Quick Example:
+
+({
+   Id : "mod.id.case.insensitive",
+   Version: "1.2",
+   Name : "Name of Mod",
+   Description : "Description of Mod",
+   Author: "Somebody",
+   Url: {
+     "GitHub" : "https://github.com/Sheep-y/Modnix",
+     "NexusMods" : "https://www.nexusmods.com/phoenixpoint/mods/",
+   },
+})
+
+See [[Mod_Info Spec]] for details.
+
+Mod_info contains metadata for a mod, usually information for users,
+but also things like dll entry points.
+
+All fields are optional, but it is strongly advised to specify the mod id,
+used to identify ''your'' mod by Modnix.
+
+If you look at source code, you may find some undocumented fields.
+Do not use them.  They are not finalised and are likely to change in the future.
