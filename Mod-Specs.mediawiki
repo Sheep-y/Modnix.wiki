@@ -41,11 +41,12 @@ When a dll is parsed and it contains any mod initialisers,
 its [https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.fileversioninfo?view=netframework-4.8 file version info] will be used as mod info.
 Further more, if the dll contains an embedded resource named "mod_info",
 its information will be used.
-(Except that the info's dll entry points will be ignored in preference of discovered initialisers.)
+(Except that the info's dll entry points will be ignored, since they have already been scanned.)
 
 Dll referenced by independent mod_info will not be parsed,
-except when the mod_info does not specify any dll in which case
-all dlls whose name match the containing folder will be scanned for mod initialisers.
+except when the mod_info does not specify any dll.
+In the later case, all dlls whose name match the containing folder
+will be scanned for mod initialisers.
 
 == Mod_Info ==
 

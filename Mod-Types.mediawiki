@@ -30,7 +30,9 @@ See [[DLL Specs]] for details of phase and methods.
 
 == PPML v0.2 dll mods ==
 
-Any dlls that do not have the above methods, but have an <code>Initialise</code> method,
+Any dlls that do not have the above methods,
+but have an <code>Initialise</code> method
+in a class that implements <code>PhoenixPointModLoader.IPhoenixPointMod</code>,
 are considered a PPML v0.2 mod.
 
 These mods are displayed as type "PPML+" in the GUI,
