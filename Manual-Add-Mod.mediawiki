@@ -4,4 +4,4 @@ Mods are placed in <code>%UserProfile%\Documents\My Games\Phoenix Point\Mods</co
 * Dlls in subfolders are loaded ''if and only if'' the folder name match the file name, e.g. <code>SkipIntro\SkipIntro.dll</code>
 
 Launch Modnix to see a list of detected mods.
-When you run the game modded, the <code>ModnixLoader.log</code> will also be generated in the mod folder that list what mods are detected and loaded.
+Or run the game, which creates a <code>ModnixLoader.log</code> in the mod folder, that logs what mods are detected and loaded.

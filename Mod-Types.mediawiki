@@ -22,7 +22,7 @@ are considered a PPML v0.1 mod.
 
 These mods are displayed as type "PPML" in the GUI,
 and will be loaded in the <code>MainMod</code> phase,
-roughly the same time as original PPML.
+the same time as original PPML.
 
 The <code>Initialize</code> methods, if any, will not be executed for these mods.
 

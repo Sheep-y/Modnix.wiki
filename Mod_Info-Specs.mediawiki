@@ -1,10 +1,13 @@
+This information is for mod authors.
 <code>mod_info</code> contains metadata for a mod, usually information for users,
 but also things like dll entry points.
 
 .js is the preferred file extension, for better syntax highlight
 and at the same time allowing .json to be reserved for other uses.
 
-Don't included file extension when embedded as a dll resource; just "mod_info" is fine.
+Dlls may embed mod_info as a resource.
+Don't include file extension; just "mod_info", the default, is fine.
+Embedding the mod_info in a dll can keep file count low and easier to manage.
 
 All fields are optional, but <code>Id</code> is strongly advised.
 It gives your mod a stable identity, easily referred by Modnix and other mods.
@@ -176,6 +179,7 @@ and are inclusive.  Both are optional.
 Specify the dlls to be scanned, and optionally their entry points.
 
 If entry points are specified, the dll will not be scanned for initialisers.
+See [Mod Specs] for details.
 
 == Dictionary Type ==
 

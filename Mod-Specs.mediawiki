@@ -1,4 +1,5 @@
 This information is for mod authors.
+Modnix mods must follow a few rules to be recognised.
 
 == Placement ==
 
@@ -46,9 +47,10 @@ its information will be used.
 Dll referenced by independent mod_info will not be parsed,
 except when the mod_info does not specify any dll.
 In the later case, all dlls whose name match the containing folder
-will be scanned for mod initialisers.
+will be scanned for mod initialisers,
+if it is not the root mod folder.
 
-== Mod_Info ==
+== mod_info ==
 
 Quick Example:
 

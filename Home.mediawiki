@@ -2,7 +2,7 @@
 
 Modnix is a mod loader for [https://phoenixpoint.info/ Phoenix Point] ([http://www.snapshotgames.com/ Snapshot Games] 2019).
 
-Installer is available in the [https://github.com/Sheep-y/Modnix/releases Download] section.
+Get Installer from the [https://github.com/Sheep-y/Modnix/releases Download] section.
 Find mods on [https://www.nexusmods.com/phoenixpoint NexusMods].
 
 * [[User Guide]]

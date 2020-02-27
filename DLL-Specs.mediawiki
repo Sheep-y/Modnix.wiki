@@ -33,12 +33,13 @@ Technically, triggers at the end of first call of <code>Cinemachine.CinemachineB
 === MainMod ===
 
 Called after data are loaded, before the hottest year cinematic.
-Roughly the same time with PPML v0.1.
+Virtually the same time as PPML.
 
 Init and Initialize methods are also called at this phase.
 
-Technically, triggers at the end of ''second'' call of <code>Cinemachine.CinemachineBrain.OnEnable</code>.
-The exact trigger time may be adjusted if compatibility issue is found.
+Technically, triggers at the end of the first call of <code>PhoenixPoint.Common.Game.MenuCrt</code>,
+'''after''' the SplashMod phase.
+Modnix loads before the call returns, while PPML loads right after the call returns.
 
 == Method Detection ==
 
