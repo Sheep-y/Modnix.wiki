@@ -167,6 +167,18 @@ or one of these special ids:
 Min and Max must be a valid Version,
 and are inclusive.  Both are optional.
 
+=== Conflicts ===
+
+* Type: AppVer<code>[]</code>
+* Default: null
+* Example: "evil.mod"
+* Example: { Id: "legacy.mod", Min: "0.75", Max: "0.99" }
+* Example: [ "Big", "Bad", "Outdated" ]
+* Example: [ "mod.buggy", { Id: "old.mod", Max: "2.99" } ]
+
+A list of mod that conflicts with this mod.
+All matched mods will be disabled, and your mod will be noted as the cause.  
+
 === Dlls ===
 
 * Type: DllMeta<code>[]</code>
