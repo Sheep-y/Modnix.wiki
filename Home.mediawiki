@@ -1,6 +1,7 @@
-== Mod Users ==
+Modnix is a mod loader for [https://phoenixpoint.info/ Phoenix Point] ([http://www.snapshotgames.com/ Snapshot Games] 2019),
+Windows Epic Game Store version.
 
-Modnix is a mod loader for [https://phoenixpoint.info/ Phoenix Point] ([http://www.snapshotgames.com/ Snapshot Games] 2019).
+== Mod Users ==
 
 Get Installer from the [https://github.com/Sheep-y/Modnix/releases Download] section.
 Find mods on [https://www.nexusmods.com/phoenixpoint NexusMods].
