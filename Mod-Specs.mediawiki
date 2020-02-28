@@ -40,8 +40,7 @@ and if any success, other ''type'' of files and folders will be ignored.
 
 When a dll is parsed and it contains any mod initialisers,
 its [https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.fileversioninfo?view=netframework-4.8 file version info] will be used as mod info.
-Further more, if the dll contains an embedded resource named "mod_info",
-its information will be used.
+Further more, if the dll contains embedded mod_info, its information will be used.
 (Except that the info's dll entry points will be ignored, since they have already been scanned.)
 
 Dll referenced by independent mod_info will not be parsed,
