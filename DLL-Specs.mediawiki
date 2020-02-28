@@ -75,7 +75,7 @@ General parameters (No Modnix dependency):
 : Invoke( "PhoenixPoint" ) => Game Version
 : Invoke( "Modnix" ) => Modnix Version
 : Invoke( "PPML" ) => Supported PPML Version
-: Invoke( mod_id ) => Version of mod with matching id. Null if not found or not enabled.
+: Invoke( mod_id ) => Version of mod with matching id. Null if not found or not enabled. 0.0 if version unspecified.
 ; Func&lt; object &gt; *log*
 ; Func&lt; SourceLevels, object &gt; *log*
 ; Func&lt; object, object[] &gt; *log*
@@ -89,10 +89,14 @@ Modnix type parameters:
 ; ModEntry (any name)
 : Information of this mod.
 : If you can mod the game, you can mod Modnix, so let's make it easy.
+; Func&lt; string, ModEntry &gt; (any name)
+: A query function to retrieve a mod entry by its id.
 
 == Libraries ==
 
 These libraries are installed by Modnix or come with the game.
+
+If you reference them, make sure you use the right version.
 
 === Harmony ===
 
@@ -106,7 +110,7 @@ Bringing your own Harmony 2 will not work.
 
 === JSON.Net ===
 
-Phoenix Point comes with [https://www.newtonsoft.com/json Json.Net], version 9.
+Phoenix Point comes with [https://www.newtonsoft.com/json Json.Net], version 9.0.x.
 It is used by lots of mods and programs to parse json data, such as mod settings.
 
 Version 9 is a bit old, but serves the purpose.

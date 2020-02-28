@@ -1,10 +1,11 @@
 Before you follow these steps, please make sure you've [[reset Phoenix Point]].
+Also try [[Troubleshooting Modnix]] to see whether you can solve the issue(s) you have.
 
-# Find game dll folder.  Default <code>C:\Program Files\Epic Games\PhoenixPoint\PhoenixPointWin64_Data\Managed</code>.  You can find "Assembly-CSharp.dll" in it.
-# In <code>%UserProfile%\Documents</code>, create <code>My Games\Phoenix Point\Mods</code>.  This is the mod folder.
-# Download manual setup package from [https://github.com/Sheep-y/Modnix/releases release page] and extract somewhere.
-# Move "Modnix.exe" to mod folder.
-# Find a few more exe and dlls in the extracted <code>Managed</code> folder, and move them to game dll folder.
+# Find "game code folder".  Default <code>C:\Program Files\Epic Games\PhoenixPoint\PhoenixPointWin64_Data\Managed</code>.  You can find "Assembly-CSharp.dll" in it.
+# Open <code>%UserProfile%\Documents</code>, create <code>My Games\Phoenix Point\Mods</code>.  This is the "mod folder".
+# Download a [https://github.com/Sheep-y/Modnix/releases manual setup package] and extract somewhere.
+# Move extracted "Modnix.exe" to mod folder.
+# Find a exe and a few dlls in the extracted <code>Managed</code> folder, and move them to "game code folder".
 # Double-click <code>ModnixInjector.exe</code>, which has just been moved.  It should says "Injection complete!"
 
 Basic installation is complete.
@@ -13,11 +14,13 @@ Old PPML mods may also be moved to the new folder to be managed by Modnix.
 
 Some mods may read or write to the game's Mods folder, such as PPDefModifier.
 
-For compatibility with these mods, you may either create a symbolic link (default), or keep using PPML.
+For compatibility with these mods, you can create a symbolic link (default), or keep using PPML.
 
 == Symbolic link ==
 
-A symbolic link can "connect" the mod folders on system level, allowing one folder to appears at two locations.
+A symbolic link can "connect" the mod folders on the system level,
+allowing one folder to appears at multiple locations.
+Like making the mod folder magically shows up under the game.
 
 To create a symbolic link:
 
@@ -32,19 +35,23 @@ Note: Because mklink is a not an executable, PowerShell must call it through cmd
 == Keep PPML ==
 
 You may use Modnix and PPML together if you ''really'' want to.
-But neither are designed for this, so you need to be very careful.
+Neither are designed for this, so you need to be very careful.
 
-Modnix's injector will revert PPML to be safe,
-so you need to re-run PPML's injector after manual setup.
+# Setup Modnix.  Modnix will revert PPML, so it must be done first.
+# Do ''not'' create symbolic link.  If created, delete it.
+# Setup PPML 0.1 and/or 0.2, in this order.
 
 If you run <code>ModnixInjector.exe /d</code> now, it should answers "both".
-It means both PPML and Modnix are injected.
+It means both Modnix and PPML are injected.
 
 The mod folders '''must''' be kept separate.
 Symbolic link '''must not''' be used to connect the mod folders,
-or mods may be loaded twice, once by PPML and once by Modnix.
-Virtually no mods are designed to be loaded twice.
+or mods may be loaded twice.
 Your game can be messed up without immediate symptoms.
 
-You also need to avoid using Modnix's installer, setup button, or future updaters.
-If you use them, PPML may be un-injected, mods mixed up, and the folders combined.
+PPML 0.1 and 0.2 mods can both be placed in the game's Mods folder
+and run in parallel without being loaded twice.
+This cannot be guaranteed on later PPML versions.
+
+You also need to avoid using Modnix's installer, setup button, or updaters.
+If you use them, PPML may be un-injected, mods migrated, and the folders linked up.
