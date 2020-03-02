@@ -1,4 +1,3 @@
-This information is for mod authors.
 Modnix mods must follow a few rules to be recognised.
 
 == Placement ==
@@ -20,9 +19,9 @@ or in a series of subfolder that matches the DLL name.
 e.g. For the mod <code>HelloWorldMod.dll</code>,
 it may be placed in these locations:
 
-* <code>Mods\HelloWorldMod.dll
-* <code>Mods\HelloWorldMod\HelloWorldMod.dll
-* <code>Mods\HelloWorld-0-1-123456789\HelloWorld\HelloWorldMod.dll
+* Mods\HelloWorldMod.dll
+* Mods\HelloWorldMod\HelloWorldMod.dll
+* Mods\HelloWorld-0-1-123456789\HelloWorld\HelloWorldMod.dll
 
 The name heuristic may be adjusted from version to version.
 To be safe, please make sure the folder has the same name as the mod.
@@ -53,16 +52,16 @@ if it is not the root mod folder.
 
 Quick Example:
 
-({
-   Id : "mod.id.case.insensitive",
-   Version: "1.2",
-   Name : "Name of Mod",
-   Description : "Description of Mod",
-   Author: "Somebody",
-   Url: {
-     "GitHub" : "https://github.com/Sheep-y/Modnix",
-     "NexusMods" : "https://www.nexusmods.com/phoenixpoint/mods/",
-   },
-})
+    ({
+       Id : "mod.id.case.insensitive",
+       Version: "1.2",
+       Name : "Name of Mod",
+       Description : "Description of Mod",
+       Author: "Somebody",
+       Url: {
+         "GitHub" : "https://github.com/Sheep-y/Modnix",
+         "NexusMods" : "https://www.nexusmods.com/phoenixpoint/mods/",
+       },
+    })
 
 See [[Mod_Info Specs]] for details.
