@@ -2,25 +2,25 @@ This information is for mod authors.
 <code>mod_info.js</code> contains metadata for a mod, usually information for users,
 but also things like dll entry points.
 
-.json may also be used.
+It may also be named <code>mod_info.json</code>.
 Both extensions will be parsed with the same loose js syntax.
 
-Dlls may embed <code>mod_info.js</code>.
+Dlls may embed this info file.
 (mod_info.js > Properties > Build Action > Embedded Resource)
 Embedding mod info in a dll can keep file count low and easy to manage.
 The file may be placed at any path, for example at the project's root or Properties folder.
 
 All fields are optional, but <code>Id</code> is strongly advised.
-It gives your mod a stable identity, easily referred by Modnix and other mods.
+It gives your mod a stable identity, easily referred to by Modnix and other mods.
 
 == Container ==
 
 mod_info is one big object, js style, optionally wrapped by a pair of brackets.
 JavaScript comments are allowed, and fields does not need to be quoted.
 
-Strict json syntax also works.
+Strict json syntax also works.  New ECMAScript 5 syntax does not.
 
-The content should be encoded as UTF-8.
+The content ''must be'' encoded in '''UTF-8'''.
 
 == Fields ==
 
@@ -38,7 +38,7 @@ Id is used to identify your mod.
 Other mods can query you or refer to you using this id.
 If there are multiple mods with same Id, only the latest one will be loaded.
 
-Id is case-insensitive, and must not be one of these reserved ids:
+Id is case-insensitive, and must ''not'' be a reserved id:
 
 * Modnix
 * NonModnix
@@ -50,7 +50,7 @@ Id is case-insensitive, and must not be one of these reserved ids:
 * PhoenixPointModLoader
 * Phoenix Point Mod Loader
 
-Mods that use any of these Ids will be ignored.
+Mods that use any of these Ids will be dropped.
 
 === Version ===
 
@@ -64,15 +64,14 @@ Mods that use any of these Ids will be ignored.
 Version is displayed to users, and may be queried and depended on by other mods.
 
 Version must be one to four positive integers joined by dots.
-See [https://docs.microsoft.com/en-us/dotnet/api/system.version System.Version] for what the number means and how they are compared.
+See [https://docs.microsoft.com/en-us/dotnet/api/system.version System.Version] for what the number means and how versions are compared.
 
 === Name ===
 
 * Type: Dictionary (Multilingual)
 * Default: "Title" if dll, or same as Id
 
-Name is displayed to user.
-That is all.
+Fill this field to display mod name to mod user.
 
 === Langs ===
 
@@ -81,28 +80,24 @@ That is all.
 * Example: "*"
 * Example: &#91; "en", "de" &#93;
 
-A list of supported game language (ISO 639-1).
-Supported values are "en", "de", "es", "fr", "it", "pl", "ru", "zh".
-May also be the special value "*" which means all languages are supported.
+Fill this field to display supported game languages to mod user.
 
-This information is displayed to user.
-That is all.
+Supported values are "en", "de", "es", "fr", "it", "pl", "ru", "zh", and "*",
+where "*" means all languages are supported.
 
 === Description ===
 
 * Type: Dictionary (Multilingual)
 * Default: "Description" if dll, or same as Id
 
-Description is displayed to user.
-That is all.
+Fill this field to display mod description to mod user.
 
 === Author ===
 
 * Type: Dictionary (Multilingual)
 * Default: "Company" if dll, or same as Id
 
-This information is displayed to user.
-That is all.
+Fill this field to display links to mod user.
 
 === Urls ===
 
@@ -111,11 +106,9 @@ That is all.
 * Example: "https://sheepy.example.com/phoenixpt/hello_world_mod"
 * Example: { GitHub: "https://...", NexusMods: "https://..." }
 
-Related urls.
+Fill this field to display links to mod user.
 Keys will not be translated.
 
-This information is displayed to user.
-That is all.
 
 === Contact ===
 
@@ -124,16 +117,14 @@ That is all.
 * Example: "sheepy@example.com"
 * Example: { Email: "sheepy@example.com", Nexus: "https://..." }
 
-This information is displayed to user.
-That is all.
+Fill this field to display copyright to mod user.
 
 === Copyright ===
 
 * Type: Dictionary (Multilingual)
-* Default: null
+* Default: "Copyright" if dll, or null
 
-This information is displayed to user.
-That is all.
+Fill this field to display copyright to mod user.
 
 === Requires ===
 
@@ -145,7 +136,7 @@ That is all.
 * Example: &#91; "mod.first", { Id: "mod.second", Max: "2.99" } &#93;
 
 A list of requirements of this mod.
-If any requirement is not met, the mod will not be loaded.
+If any requirement is not met, this mod will be disabled and not loaded.
 
 The id may be a mod id (case-insensitive),
 or one of these special ids:
@@ -165,8 +156,9 @@ or one of these special ids:
 ; Phoenix Point Mod Loader
 : Checked against bundled PPML (Ijwu) version.
 
-Min and Max must be a valid Version,
-and are inclusive.  Both are optional.
+Min and Max are optional.
+If provided, must be a valid Version,
+and are inclusive.
 
 === Conflicts ===
 
@@ -180,7 +172,9 @@ and are inclusive.  Both are optional.
 A list of mod that conflicts with this mod.
 All matched mods will be disabled, and your mod will be noted as the cause.
 
-Min and Max are inclusive, if specified.
+Min and Max are optional.
+If provided, must be a valid Version,
+and are inclusive.
 
 === Dlls ===
 
@@ -191,10 +185,12 @@ Min and Max are inclusive, if specified.
 * Example: &#91; "ModA.dll", "ModB.dll" &#93;
 * Example: &#91; { Id: ... }, { Id: ... } &#93;
 
-Specify the dlls to be scanned, and optionally their entry points.
+Specify the dlls to be scanned, and optionally their entry points
+in form of MethodName : &#91; FullClassName1, FullClassName1 &#93.
 
 If entry points are specified, the dll will not be scanned for initialisers.
-See &#91;Mod Specs&#93; for details.
+Method names much match a mod loading phase, case-sensitive.
+See &#91;Mod Specs&#93; for list of phases.
 
 == Dictionary Type ==
 
