@@ -1,3 +1,6 @@
+This page is about Modnix's mod manager.
+Modnix's [[injector]] and mod loader can also be used independently, without mod manager.
+
 == Setup ==
 
 Modnix offers one-click setup by default.
