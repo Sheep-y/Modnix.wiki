@@ -60,9 +60,10 @@ Quick Example:
        Name : "Name of Mod",
        Description : "Description of Mod",
        Author: "Somebody",
-       Url: {
+       Copyright: "Public Domain",
+       Urls: {
          "GitHub" : "https://github.com/Sheep-y/Modnix",
-         "NexusMods" : "https://www.nexusmods.com/phoenixpoint/mods/",
+         "NexusMods" : "https://www.nexusmods.com/phoenixpoint/mods/43",
        },
     })
 

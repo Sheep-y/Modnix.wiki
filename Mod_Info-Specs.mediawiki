@@ -16,11 +16,30 @@ It gives your mod a stable identity, easily referred to by Modnix and other mods
 == Container ==
 
 mod_info is one big object, js style, optionally wrapped by a pair of brackets.
-JavaScript comments are allowed, and fields does not need to be quoted.
+JavaScript comments are allowed.
+Field names does not need to be quoted and are case-insensitive.
+Field order does not matter.
 
 Strict json syntax also works.  New ECMAScript 5 syntax does not.
 
 The content ''must be'' encoded in '''UTF-8'''.
+
+=== Example ===
+
+    ({
+       Id : "mod.id.case.insensitive",
+       Version: "1.2",
+       Name : "Name of Mod",
+       Description : "Description of Mod",
+       Author: "Somebody",
+       Contact: "#mods on PP discord",
+       Copyright: "Public Domain",
+       Urls: {
+         "GitHub" : "https://github.com/Sheep-y/Modnix",
+         "NexusMods" : "https://www.nexusmods.com/phoenixpoint/mods/43",
+         "Changelog" : "https://github.com/Sheep-y/Modnix/blob/master/change_log.md",
+       },
+    })
 
 == Fields ==
 
