@@ -34,7 +34,7 @@ The content ''must be'' encoded in '''UTF-8'''.
        Author: "Somebody",
        Contact: "#mods on PP discord",
        Copyright: "Public Domain",
-       Urls: {
+       Url: {
          "GitHub" : "https://github.com/Sheep-y/Modnix",
          "NexusMods" : "https://www.nexusmods.com/phoenixpoint/mods/43",
          "Changelog" : "https://github.com/Sheep-y/Modnix/blob/master/change_log.md",
@@ -92,7 +92,7 @@ See [https://docs.microsoft.com/en-us/dotnet/api/system.version System.Version] 
 
 Fill this field to display mod name to mod user.
 
-=== Langs ===
+=== Lang ===
 
 * Type: string&#91;&#93;
 * Default: null
@@ -118,7 +118,7 @@ Fill this field to display mod description to mod user.
 
 Fill this field to display links to mod user.
 
-=== Urls ===
+=== Url ===
 
 * Type: Dictionary (Freestyle)
 * Default: null
@@ -127,7 +127,6 @@ Fill this field to display links to mod user.
 
 Fill this field to display links to mod user.
 Keys will not be translated.
-
 
 === Contact ===
 
