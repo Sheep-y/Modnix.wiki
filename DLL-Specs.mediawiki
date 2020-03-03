@@ -116,7 +116,7 @@ It is used by lots of mods and programs to parse json data, such as mod settings
 Version 9 is a bit old, but serves the purpose.
 So Modnix does not try to upgrade it.
 
-=== Mono.Cecil ==
+=== Mono.Cecil ===
 
 [https://github.com/jbevain/cecil#cecil Cecil] can parse and modify CLR assemblies without loading them into the CLR.
 
@@ -125,3 +125,17 @@ and used by the Injector to patch the game.
 
 Modnix uses Cecil 0.11, and is expected to update to latest version
 whenever Modnix itself updates.
+
+=== .Net Framework ===
+
+Phoenix Points runs a custom .Net Framework 4.6, which lacks some system libraries such as
+[https://docs.microsoft.com/en-us/dotnet/api/system.numerics System.Numerics]
+or
+[https://docs.microsoft.com/en-us/dotnet/api/system.xml.linq System.Xml.Linq].
+Modnix will monitor missing libraries and try to load them from the .Net Framework installed on the computer.
+
+Thus, Modnix mods are free to use all standard .Net Framework features.
+There is no way to override this behaviour; some Json.Net features depend on it.
+
+However, other mod loaders may not offer this safety net.
+For example, you really need to test PPML (without Modnix) to see that your mod is truly compatible with PPML.
