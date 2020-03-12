@@ -30,18 +30,19 @@ To be safe, please make sure the folder has the same name as the mod.
 
 Multi-file mods must be placed in a subfolder.
 
-Modnix will first try to find <code>mod_info.js</code>, then <code>mod_info.json</code>.
-When one is found, it will be parsed for mod information,
+Modnix will first try to find <code>mod_info.js</code>.
+If found, it will be parsed for mod information,
 such as what code to run.
 All other files and folders will be ignored.
 
-If not found, all .js whose name matches the containing folder will be parsed,
-and if any success, other ''type'' of files and folders will be ignored.
-.json are tried next, finally .dll.
+If not found, all .js whose name matches the containing folder will be parsed one by one.
+Upon any success, other files and folders will be ignored.
+Otherwise, .dll files will be parsed.
+If nothing can be parsed, all subfolders whose name matches the containing folder will be scanned.
 
 When a dll is parsed and it contains any mod initialisers,
 its [https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.fileversioninfo?view=netframework-4.8 file version info] will be used as mod info.
-Further more, if the dll contains an embedded mod_info, its will have priority.
+Further more, if the dll contains an embedded mod_info, the mod_info will have priority.
 (Except that the info's dll entry points will be ignored, since they have already been scanned.)
 
 When a stand-alone mod_info specifies dll to load,
