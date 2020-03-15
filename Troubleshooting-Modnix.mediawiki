@@ -19,31 +19,34 @@ First, make sure you can launch Phoenix Point, unmodded.
 Modnix shares a few requirements with it.
 If you can't launch the game, fix that first!
 
-Second, you must be running Windows.
-Mac / Wine / Xamarin / Mono are not supported, because [https://en.wikipedia.org/wiki/Windows_Presentation_Foundation WPF].
+Second, Modnix requires .Net Framework 4.5 or above, with 4.8 recommended.
+Mac / Linux / Wine / Xamarin / Mono are ''not'' supported, because [https://en.wikipedia.org/wiki/Windows_Presentation_Foundation WPF]
+and embedded [https://7-zip.org 7-zip].
 (Not even sure whether the Mac Phoenix Point is moddable.
-Apple take prides on being a walled garden.)
+Apple takes pride on being a walled garden.)
 
 On Windows, launch the </code>Command Prompt</code>,
 go to the folder of the installer or program,
 and launch Modnix while directing its outputs to a log.
 Example:
 
-    C:\Users\Sheepy\Downloads> ModnixSetup.exe > Startup.log
+    C:\Users\Sheepy\Downloads> ModnixInstaller.exe > Startup.log
     C:\Users\Sheepy\Documents\My Games\Phoenix Point\Mods> Modnix.exe > Startup.log
 
 This should capture the startup messages and save them in the file "Startup.log".
 Check this log for startup errors.
 
-Command line switches (see [[User Guide]]) can also help you bypass some startup issues.
+Command line switches (see [[User Guide]]) may also help you bypass some startup issues.
 
 == Game Not Found ==
 
-Currently, game can only be detected at
-<code>C:\Program Files\Epic Games\PhoenixPoint\</code>.
-(D and E drives are also checked with the same path.)
+Currently, game are detected at:
 
-For other game paths, please do [[Manual Setup]] (with symbolic link),
+* Same folder as or one to two folders above Modnix's folder.
+* Game path recorded by Windows 10's game bar.
+* Program Files\Epic Games\PhoenixPoint\ of every harddisk.
+
+If game is not detected, please do [[Manual Setup]] (with symbolic link),
 and launch Modnix from the game folder.
 
 i.e. If game path is <code>F:\Games\Phoenix Point</code>,
@@ -63,7 +66,7 @@ On main program, please switch to the Log tab on the top.
 Either way, read the log for errors.
 
 Some actions may take a while to timeout.
-Please at least give the setup a few minutes.
+Please at least give the setup a minute.
 
 == Fails to Launch Game ==
 

@@ -1,4 +1,4 @@
-Modnix mods must follow a few rules to be recognised.
+Modnix mods, regardless of [[Mod Types|types]], must follow a few rules to be recognised.
 
 == Placement ==
 
@@ -7,7 +7,7 @@ either at the root or in a subfolder.
 
 By moving mods to My Documents, they will not be affected by file operations on the game,
 such as Verify Files, and mods will not require admin rights to read/write settings and logs.
-This is a lesson learned from BattleTech's official modding support.
+This lesson is learned from BattleTech's official modding support.
 
 == Single File Mods ==
 
@@ -28,21 +28,21 @@ To be safe, please make sure the folder has the same name as the mod.
 
 == Multi File Mods ==
 
-Multi-file mods must be placed in a subfolder.
+Multi-file mods should be placed in a subfolder.
 
-Modnix will first try to find <code>mod_info.js</code>.
+Modnix will first try to find [[Mod_Info Specs|mod_info.js]].
 If found, it will be parsed for mod information,
 such as what code to run.
 All other files and folders will be ignored.
 
-If not found, all .js whose name matches the containing folder will be parsed one by one.
+If not found, each .js whose name matches the containing folder will be parsed.
 Upon any success, other files and folders will be ignored.
 Otherwise, .dll files will be parsed.
-If nothing can be parsed, all subfolders whose name matches the containing folder will be scanned.
+If nothing can be parsed, all subfolders whose name matches the current folder will be scanned.
 
 When a dll is parsed and it contains any mod initialisers,
 its [https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.fileversioninfo?view=netframework-4.8 file version info] will be used as mod info.
-Further more, if the dll contains an embedded mod_info, the mod_info will have priority.
+Further more, if the dll contains an embedded mod_info, this mod_info will have priority.
 (Except that the info's dll entry points will be ignored, since they have already been scanned.)
 
 When a stand-alone mod_info specifies dll to load,
@@ -50,6 +50,26 @@ it will be trusted and the dlls will not be parsed.
 When the mod_info does not specify any dll,
 all dlls whose name match the containing folder
 will be scanned for mod initialisers.
+
+== Config Files ==
+
+Mod configs are supported since Modnix 0.90.
+
+A mod may have a DefaultConfig field in mod_info,
+or a dll mod may ''embed'' a <code>mod_init.conf</code> file.
+
+Users may reset such a mod's config, creating a user-editable config file
+from either of these templates, and then hand-edit it.
+The config file has the same name and path as the mod,
+but with a .conf extension, except when the mod is mod_info
+in which case the config isnmod_init.conf.
+The file will be created in strict json format.
+
+When a mod initialiser takes a config or settings parameter,
+this config file will be read, or the default config will be used.
+
+Do ''not'' include a config file with your mods,
+because that will override user changes on upgrade or reinstall.
 
 == mod_info ==
 
