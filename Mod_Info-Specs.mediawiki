@@ -113,10 +113,12 @@ Fill this field to display supported game languages to mod user.
 
 Fill this field to declare how the mod affect campaign and save games.
 
+In order of least to most impact:
+
 ; temp
-: This mean the mod only has a temporary effect, and is not expected to impact save games.
+: This mean the mod has temporary effects, and is not expected to impact save games.
 : New and existing campaigns may be saved with this mod on, and the save can be loaded when this mod is absent without any side effects.
-: Example: Skip intro, Weapon damage tuning, Full mutation
+: Example: No ambush, Weapon damage tuning, Full mutation
 ; newgame
 : This mean the mod only applies on game start, like a new game option.
 : After a campaign is started with this mod on, its save can be loaded when this mod is absent without any side effects.
@@ -131,7 +133,7 @@ Fill this field to declare how the mod affect campaign and save games.
 : Example: New equipments, Weapon clip adjustment, Aeroplane capacity expansion.
 
 If the mod's effect varies by config, use the default.
-If the mod has multiple effects, use the most serious one.
+If the mod has multiple effects, use the one with most impact.
 
 === Description ===
 
