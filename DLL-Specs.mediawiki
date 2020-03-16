@@ -4,7 +4,7 @@ These mods will be loaded and called when the game runs.
 
 Most DLL mods (but not all) use [https://github.com/pardeike/Harmony Harmony] to patch the game,
 to change the game's behaviour.
-See [[#Libraries]] for version of Harmony and other included libraries.
+See Libraries section for version of Harmony and other included libraries.
 
 == Placement ==
 

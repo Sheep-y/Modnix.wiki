@@ -49,7 +49,8 @@ Known anti-virus that doesn't care:
 * Windows Defender
 
 Individual mods, please see log for error.
-You can always try to [[Manual Add Mod]].
+You can always try to manually [[Add Mod]].
+Everyone did that in the good old PPML days.
 
 == Game Not Found ==
 
