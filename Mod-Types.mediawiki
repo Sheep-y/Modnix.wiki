@@ -37,6 +37,9 @@ These mods are displayed as type "PPML+" in the GUI,
 and will be loaded in the MainMod phase.
 Modnix Loader embeds PPML v0.2, so the extra dll is not needed.
 
+Modnix's mod loader bundles PPML v0.2,
+so there is no need to include it to prevent the game from crashing.
+
 Because Modnix aims to not touch the game in anyway other than loading mods,
 some PPML+ features are not natively supported.
 Specifically, in-game console will not be enabled,
@@ -46,5 +49,4 @@ A mod may be released in future for full compatibility.
 == Everything Else ==
 
 More mod types are planned in the future,
-that modify data and add or replace assets without coding,
 but they will take time to implement.

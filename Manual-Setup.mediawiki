@@ -1,5 +1,6 @@
 Before you follow these steps, please make sure you've [[reset Phoenix Point]].
-Also try [[Troubleshooting Modnix]] to see whether you can solve the issue(s) you have.
+Resetting Phoenix Point and disabling anti-virus may allow you to use the Installer
+and avoid manual installation.
 
 # Find "game code folder".  Default <code>C:\Program Files\Epic Games\PhoenixPoint\PhoenixPointWin64_Data\Managed</code>.  You can find "Assembly-CSharp.dll" in it.
 # Open <code>%UserProfile%\Documents</code>, create <code>My Games\Phoenix Point\Mods</code>.  This is the "mod folder".
@@ -18,13 +19,13 @@ For compatibility with these mods, you can create a symbolic link (default), or 
 
 == Symbolic link ==
 
-A symbolic link can "connect" the mod folders on the system level,
+A symbolic link can "connect" folders at the OS level,
 allowing one folder to appears at multiple locations.
-Like making the mod folder magically shows up under the game.
+Like making the mod folder, under Documents, magically shows up under the game folder.
 
 To create a symbolic link:
 
-# Right click Start Menu, select "Command Prompt (Admin)" (If you use PowerShell, see note below)
+# Right click Start Menu, select "Command Prompt (Admin)" (PowerShell users, see note below)
 # Navigate to game root folder, e.g. <code>cd "\Program Files\Epic Games\PhoenixPoint\"</code>
 # Run this command: <code>mklink /d Mods "%UserProfile%\My Games\Phoenix Point\Mods"</code>
 
@@ -34,12 +35,14 @@ Note: Because mklink is a not an executable, PowerShell must call it through cmd
 
 == Keep PPML ==
 
-You may use Modnix and PPML together if you ''really'' want to.
-Neither are designed for this, so you need to be very careful.
+You may use Modnix and PPML together if you really, ''really'', ''r.e.a.l.l.y'' want to.
+Neither are designed for this, so you need to be ''very'' careful.
 
 # Setup Modnix.  Modnix will revert PPML, so it must be done first.
 # Do ''not'' create symbolic link.  If created, delete it.
+# Make a copy of <code>Mono.Cecil.dll</code>.
 # Setup PPML 0.1 and/or 0.2, in this order.
+# Restore the <code>Mono.Cecil.dll</code> from Modnix.
 
 If you run <code>ModnixInjector.exe /d</code> now, it should answers "both".
 It means both Modnix and PPML are injected.
@@ -55,3 +58,6 @@ This cannot be guaranteed on later PPML versions.
 
 You also need to avoid using Modnix's installer, setup button, or updaters.
 If you use them, PPML may be un-injected, mods migrated, and the folders linked up.
+
+In other words, you are just laying a trap to try yourself.
+Seek help if you seriously need the function rather than the thrills.

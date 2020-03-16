@@ -1,6 +1,11 @@
 This page is about Modnix's injector.
 See [[User Guide]] for using the mod manager.
 
+The main purpose of the injector is to modify game code to make it call the mod loader.
+Setup will call it, and it will need permission to modify game files.
+
+The injector can also detect injection status of the game, and the game's version.
+
 == Setup ==
 
 Place in the game's <code>Managed</code> folder and run.

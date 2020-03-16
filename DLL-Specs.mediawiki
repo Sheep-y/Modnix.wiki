@@ -2,7 +2,7 @@ This information is for mod authors.
 DLL mods are .Net CLR dlls that expose specific methods.
 These mods will be loaded and called when the game runs.
 
-Most DLL mods will use [https://github.com/pardeike/Harmony Harmony] to patch the game,
+Most DLL mods (but not all) use [https://github.com/pardeike/Harmony Harmony] to patch the game,
 to change the game's behaviour.
 See [[#Libraries]] for version of Harmony and other included libraries.
 
@@ -15,13 +15,14 @@ instead of at the absolute Mods folder.
 The mods may not even be placed in the game's Mods folder,
 in fact, if the user opt to run Modnix and PPML in parallel.
 
-Tools provided by Modnix, such as built-in [[DLL Spec|logger]],
+Tools provided by Modnix, such as built-in [[DLL Spec|logger and config reading]],
 will handle the folder.
-Settings support tool is in the planning stage.
 
 == Phases ==
 
 A DLL Mod may be loaded and called at these phases.
+Write a public method with the same name as the phase,
+and it will be called at that phase.
 
 == SplashMod ==
 
@@ -32,45 +33,56 @@ Technically, triggers at the end of first call of <code>Cinemachine.CinemachineB
 
 === MainMod ===
 
-Called after data are loaded, before the hottest year cinematic.
+Called after basic assets are loaded, before the hottest year cinematic.
 Virtually the same time as PPML.
 
-Init and Initialize methods are also called at this phase.
+PPML mods are also loaded at this phase.
+Init goes first, then Initialize, then MainMod.
 
 Technically, triggers at the end of the first call of <code>PhoenixPoint.Common.Game.MenuCrt</code>,
 '''after''' the SplashMod phase.
-Modnix loads before the call returns, while PPML loads right after the call returns.
+Modnix loads right before the call returns, while PPML loads right after the call returns.
 
 == Method Detection ==
 
 All public methods of all top level classes (i.e. non-nested classes) in parsed dll
 will be scanned to determine [[Mod Types]].
 
-The method name determines when the method will be called.
-Multiple methods from multiple classes can exists.
+The method name decides the phase it will be called.
+Multiple methods from same or multiple classes can exists.
 You may specify the order of call with mod_json,
-otherwise the discovery order is the call order.
+otherwise the discovery order will be the call order.
 
 The methods may be static or non-static.
 If non-static, an instance will be created through [https://docs.microsoft.com/en-us/dotnet/api/system.activator.createinstance?#System_Activator_CreateInstance_System_Type_ Activator.CreateInstance].
-Methods must not be overloaded.
-If overloaded, all overloaded methods will be ignored,
-because Modnix cannot determine which method to call.
+If method is overloaded, the first one will be called.
 
-Technically, PPML v0.1 runs only static <code>Init()</code>, while PPML v0.2 runs only non-static <code>Initialise()</code>.
+Class hierarchy will not be checked.
+If you write a method and override it in another public class, both will be called.
+
+Technically, PPML v0.1 runs only static <code>Init()</code>,
+while PPML v0.2 runs only non-static <code>Initialise()</code>.
 To keep Modnix simple, it will not make a distinction on method binding and signature.
-Only the name matters.  (This may change in the future if it proves to a problem.)
+Only the name matters.  (This may change in the future if it proves to be a problem.)
 
 == Method Parameters ==
 
 An initialisation method may accept these parameters.
 Unrecognised parameters will be passed the default value, usually null.
 
-General parameters (No Modnix dependency):
+General parameters (No Modnix dependency, name is case-insensitive):
 
-; Assembly (any name)
+; string *conf* ''or'' string *setting*
+: Config string, either config file read as UTF-8, or serialised DefaultConfig.
+; string ModsRoot
+: Root Mods folder (without trailing slash)
+; string ModPath
+: Path of mod (with filename)
+; string AssemblyPath
+: Path of dll (with filename)
+; [https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly Assembly] (any name)
 : Mod loader assembly
-; Func&lt; string, Version &gt; (any name)
+; [https://docs.microsoft.com/en-us/dotnet/api/system.func-2 Func]&lt; string, Version &gt; (any name)
 : A query function to retrieve version of the game, mod loaders, or mods.
 : Invoke( "PhoenixPoint" ) => Game Version
 : Invoke( "Modnix" ) => Modnix Version
@@ -82,6 +94,8 @@ General parameters (No Modnix dependency):
 ; Func&lt; SourceLevels, object, object[] &gt; *log*
 : Logger function.  Entries are formatted and written to the mod loader log asynchronously in a background thread.
 : Parameter name must contains "log", case insensitive.
+; (any non-string)  *conf* ''or'' *setting*
+: Config object. The config string will (above) be deserialised into a new object.
 
 Modnix type parameters:
 
@@ -126,6 +140,10 @@ and used by the Injector to patch the game.
 Modnix uses Cecil 0.11, and is expected to update to latest version
 whenever Modnix itself updates.
 
+Note that Modnix's Cecil is newer than and incompatible with PPML's.
+Modnix requires Cecil to parse mods without really loading them,
+for example to determine which mods should be disabled and not loaded.
+
 === .Net Framework ===
 
 Phoenix Points runs a custom .Net Framework 4.6, which lacks some system libraries such as
@@ -135,7 +153,7 @@ or
 Modnix will monitor missing libraries and try to load them from the .Net Framework installed on the computer.
 
 Thus, Modnix mods are free to use all standard .Net Framework features.
-There is no way to override this behaviour; some Json.Net features depend on it.
+There is no way to override this behaviour; Json.Net deserialisation depends on it.
 
-However, other mod loaders may not offer this safety net.
-For example, you really need to test PPML (without Modnix) to see that your mod is truly compatible with PPML.
+Note that other mod loaders may not offer this safety net.
+For example, you really need to test PPML (without Modnix) to see that your mod is truly compatible with it.

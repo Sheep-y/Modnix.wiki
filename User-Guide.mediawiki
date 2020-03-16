@@ -6,9 +6,9 @@ Modnix's [[injector]] and mod loader can also be used independently, without mod
 Modnix offers one-click setup by default.
 
 # Download installer from [https://github.com/Sheep-y/Modnix/releases release page].
-# Run the installer.  It will find the game and, if found, allows you to proceed.
-# If installation fails, try re-run the installer as administrator.
-# After setup, it will report what have been done, and offers to show the installed Modnix.
+# Run the installer and click Setup.  If game is not found, click Browser to locate the game first.
+# If installation fails, try restart pc, disable anti-virus (important), then re-run the installer as administrator.
+# After setup, it will report what have been done, and open File Explorer on the installed Modnix.
 # You may want to right-click the Modnix.exe to pin it to Start or Taskbar, or right-click-drag it to Desktop to create a shortcut.
 
 If installation fails, or if you are scared of installers, try [[Manual Setup]].
@@ -21,7 +21,7 @@ When you run Modnix, you should see a GUI with lots of stuffs.
 === Mods Tab (Left) ===
 
 The left side of the Mods tab shows app, game, and mod status,
-and various related actions.
+and their related actions.
 
 On the top left you can see the version and status of Modnix,
 with buttons to revert or re-setup Modnix.
@@ -30,8 +30,9 @@ Revert will not delete Modnix or its mods.
 What it does is it will revert Modnix's injection,
 to make the game Modnix-free.
 
-Re-setup works the same as the Installer or the manual setup.
-There is no need to re-run the installer.
+Re-setup works the same as the Installer or the manual setup,
+typically used after game patch.
+There is no need to re-run the original installer.
 
 The other buttons lead to this guide or the fan-made wiki of the game.
 
@@ -39,13 +40,24 @@ Middle left shows the Phoenix Point's location and version.
 Below it are buttons to launch the game and to visit the various ''official'' communities.
 
 Bottom left will show the information of the mod selected on the right,
-with buttons to open it in Explorer or to delete it.
+with buttons to open it in Explorer, to configure, or to delete it.
+
+Mod descriptions such as name, version, and languages are declared by the mod author.
+They may be inconsistent, for example PPDefModifier 1.3's declared version is 1.0.
+Path and file list are exception; they are reported by Modnix for your reference.
+
+As this moment, the only supported config action is to reset config.
+This will erase and recreate the mod's config file.
+Only compatible mods have this action, such as Skip Intro.
 
 === Mods Tab (Right) ===
 
 The right side of the Mods tab is the mod list.
 It includes all mods that are recognised by Modnix,
 and basic information such as version, author, type, and status.
+
+PPDefModifier extensions are not currently recognised by Modnix,
+so they will not be displayed.
 
 On the top is a count and a button to refresh the list,
 while the bottom has buttons to open the mod folder and to open NexusMods.

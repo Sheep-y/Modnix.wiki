@@ -11,9 +11,9 @@ This lesson is learned from BattleTech's official modding support.
 
 == Single File Mods ==
 
-A single-file mod may be placed in the root mod folder.
+A single-file mod should be a single .dll placed in the mod folder.
 
-For example, a DLL with embedded mod information may be placed at root folder,
+For example, a DLL with embedded mod information may be placed at root mod folder,
 or in a series of subfolder that matches the DLL name.
 
 e.g. For the mod <code>HelloWorldMod.dll</code>,
@@ -21,7 +21,7 @@ it may be placed in these locations:
 
 * Mods\HelloWorldMod.dll
 * Mods\HelloWorldMod\HelloWorldMod.dll
-* Mods\HelloWorld-0-1-123456789\HelloWorld\HelloWorldMod.dll
+* Mods\HelloWorld-0-1\HelloWorld\HelloWorldMod.dll
 
 The name heuristic may be adjusted from version to version.
 To be safe, please make sure the folder has the same name as the mod.
@@ -50,6 +50,26 @@ it will be trusted and the dlls will not be parsed.
 When the mod_info does not specify any dll,
 all dlls whose name match the containing folder
 will be scanned for mod initialisers.
+
+== Mod Packages ==
+
+Mod may be zipped, 7-zipped, or x-zipped.
+The extension must be .zip, .7z, or .xz.
+(rar/gz/bz2 are ''not'' supported.)
+
+The name of the zip, and its top folder (if any), must match the name of the mod file.
+e.g. SkipIntro.7z should contain <code>SkipIntro.dll</code> or <code>SkipIntro/SkipIntro.dll</code>
+
+Putting mod files at the root will result in a flatter folder structure, but is not required.
+
+The exception is PPDefModifier extensions, which must be packed in a PPDefModifier top-level folder.
+When Modnix sees it, the package will be extracted at mod root.
+
+.conf, .cs, .csproj files will ''not'' be extracted.
+.conf because it would overwrite user config, which they can reset through Modnix.
+.cs and .csproj because they are source code.
+
+Mod collection is planned in the future, that allow one folder / zip to contain mods of different names.
 
 == Config Files ==
 

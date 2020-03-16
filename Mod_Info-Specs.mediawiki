@@ -2,8 +2,10 @@ This information is for mod authors.
 <code>mod_info.js</code> contains metadata for a mod, usually information for users,
 but also things like dll entry points.
 
+<!--
 It may also be named <code>mod_info.json</code>.
 Both extensions will be parsed with the same loose js syntax.
+-->
 
 Dlls may embed this info file.
 (mod_info.js > Properties > Build Action > Embedded Resource)
@@ -55,7 +57,7 @@ Do not use them.  They are not finalised and are likely to change in the future.
 Id is used to identify your mod.
 
 Other mods can query you or refer to you using this id.
-If there are multiple mods with same Id, only the latest one will be loaded.
+If there are multiple mods with same Id, all will be disabled except the latest one.
 
 Id is case-insensitive, and must ''not'' be a reserved id:
 
@@ -100,7 +102,7 @@ Fill this field to display mod name to mod user.
 * Example: "*"
 * Example: &#91; "en", "de" &#93;
 
-Fill this field to display supported game languages to mod user.
+Fill this field to display supported game language(s) to mod user.
 
 "-" means mod is language-independent (no text).
 "*" means all official languages are translated.
@@ -116,13 +118,13 @@ Fill this field to declare how the mod affect campaign and save games.
 In order of least to most impact:
 
 ; temp
-: This mean the mod has temporary effects, and is not expected to impact save games.
+: This mean the mod only have temporary effects, and is not expected to impact save games.
 : New and existing campaigns may be saved with this mod on, and the save can be loaded when this mod is absent without any side effects.
 : Example: No ambush, Weapon damage tuning, Full mutation
 ; newgame
 : This mean the mod only applies on game start, like a new game option.
 : After a campaign is started with this mod on, its save can be loaded when this mod is absent without any side effects.
-: Example: Random starting location / equipment
+: Example: Random site location / equipment
 ; dlc
 : This mean the mod only applies to new campaign, like a dlc.
 : If a campaign is started with this mod on, its saves may fail to load when this mod is absent, or loaded with serious side effects.
@@ -147,14 +149,14 @@ Fill this field to display mod description to mod user.
 * Type: Dictionary (Multilingual)
 * Default: "Company" if dll, or same as Id
 
-Fill this field to display links to mod user.
+Fill this field to display mod author(s) to mod user.
 
 === Url ===
 
 * Type: Dictionary (Freestyle)
 * Default: null
 * Example: "https://sheepy.example.com/phoenixpt/hello_world_mod"
-* Example: { GitHub: "https://...", NexusMods: "https://..." }
+* Example: { GitHub: "https://github.com/...", Nexus: "https://nexusmods.com/..." }
 
 Fill this field to display links to mod user.
 Keys will not be translated.
@@ -166,7 +168,9 @@ Keys will not be translated.
 * Example: "sheepy@example.com"
 * Example: { Email: "sheepy@example.com", Nexus: "https://..." }
 
-Fill this field to display copyright to mod user.
+Fill this field to display contact information to mod user.
+
+Contact are currently displayed as text, but may be linkified in future release.
 
 === Copyright ===
 
@@ -194,7 +198,7 @@ or one of these special ids:
 : Checked against Modnix version.
 ; NonModnix
 ; Non-Modnix
-: Any requirement of these Id will fails, regardless of version.
+: Any requirement of these Id will fails with Modnix, regardless of version.
 : This allows a mod to "exclude" itself form Modnix.
 ; PhoenixPoint
 ; Phoenix Point
@@ -225,21 +229,25 @@ Min and Max are optional.
 If provided, must be a valid Version,
 and are inclusive.
 
+This can be used to disable old (pre-Modnix) mods that have a different default id,
+for example.
+
 === Dlls ===
 
 * Type: DllMeta&#91;&#93;
 * Default: null
 * Example: "ExampleMod.dll"
-* Example: { Id: "mod.dll", "MainMod": &#91; "namespace.SomeClass", "namespace.AnotherClass" &#93; }
 * Example: &#91; "ModA.dll", "ModB.dll" &#93;
-* Example: &#91; { Id: ... }, { Id: ... } &#93;
+* Example: &#91; { Path: ... }, { Path: ... } &#93;
+* Example: { Path: "mod.dll", "MainMod": &#91; "namespace.SomeClass", "namespace.AnotherClass" &#93; }
 
-Specify the dlls to be scanned, and optionally their entry points
-in form of MethodName : &#91; FullClassName1, FullClassName1 &#93.
+Specify the dlls and their entry points in form of
+MethodName : &#91; FullClassName1, FullClassName1 &#93.
 
-If entry points are specified, the dll will not be scanned for initialisers.
+If entry points are not specified, the dll will be scanned for initialisers.
+
 Method names much match a mod loading phase, case-sensitive.
-See &#91;Mod Specs&#93; for list of phases.
+See [[Mod Specs]] for a list of phases.
 
 === DefaultConfig ===
 
@@ -250,7 +258,7 @@ This is the object that will be passed to a dll's initialisers' "config" or "set
 It can be any mod-defined object type.
 
 Technically, it will be parsed as part of mod_info, usually a JObject,
-then serialised to a json string.
+then serialised to a json string when necessary.
 If the param is string, this is the string.
 Otherwise, the string will be deserialised to the type of the param.
 
@@ -263,7 +271,7 @@ Dictionary fields maps string keys to string values.
 A multilingual dictionary will map language code to content,
 such as <code>{ en: "English", fr: "Français" }</code>.
 English is the preferred fallback, if exists,
-otherwise will use first value as fallback.
+otherwise the first value is the fallback.
 
 A freestyle dictionary maps any key to any value,
 and both will be displayed to the user.

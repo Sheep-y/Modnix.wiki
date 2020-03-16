@@ -1,7 +1,8 @@
 Through modding done wrong, accidents, or other act of Windows,
 Phoenix Point and its mod loaders may not behave as intended.
 
-Follow these steps to "reset" the game.
+Follow these steps to "reset" the game,
+if it does not run or a mod shows up in mod list but mod log says it cannot be loaded.
 Your mods and saves will be kept, and download will be minimum.
 
 # Reboot the computer.

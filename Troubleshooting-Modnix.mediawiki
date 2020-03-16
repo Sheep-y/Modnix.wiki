@@ -38,9 +38,22 @@ Check this log for startup errors.
 
 Command line switches (see [[User Guide]]) may also help you bypass some startup issues.
 
+== Fails to Add Mods ==
+
+If Modnix can't add or delete ''any'' mods, please whitelist it in anti-virus.
+
+Known anti-virus that hates Modnix:
+* Bitdefender
+
+Known anti-virus that doesn't care:
+* Windows Defender
+
+Individual mods, please see log for error.
+You can always try to [[Manual Add Mod]].
+
 == Game Not Found ==
 
-Currently, game are detected at:
+Currently, game is detected at:
 
 * Same folder as or one to two folders above Modnix's folder.
 * Game path recorded by Windows 10's game bar.
