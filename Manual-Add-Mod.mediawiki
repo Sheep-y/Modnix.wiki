@@ -18,6 +18,10 @@ If you would rather trust the anti-virus, you can install mods manually one by o
 == Manual Add Mod ==
 
 Mods are placed in <code>%UserProfile%\Documents\My Games\Phoenix Point\Mods</code>.
+Open File Explorer, copy and paste the path in the address bar, and press enter to see the folder.
+(If the folder does not exists, Modnix is not installed.)
+
+Modnix also has a button to open the folder. Yup.
 
 * All dlls in the root folder will be parsed as a mod.
 * Dlls in subfolders are loaded ''if and only if'' the folder name match the file name, e.g. <code>SkipIntro\SkipIntro.dll</code>
