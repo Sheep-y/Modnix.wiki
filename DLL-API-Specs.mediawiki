@@ -3,21 +3,20 @@ This information is for mod authors.
 DLL mods may have a <code>Func<string,object,object></code> parameter
 in their initialisers.  If found, it will be passed a delegate to server as the api.
 
+First parameter is the action, while second parameter and return value varies by action.
+
 Example:
 
     public void MainMod ( Func<string,object,object> api ) {
        // Read mod config into a JObject
        var conf = api( "config", typeof( JObject ) );
-       // Query mod list
+       // Get a list of Sheepy's mods
        foreach ( string id in api( "mod_list", "Sheepy." ) as IEnumerable<string> ) {
-          // Log mod name and version
-          api( "log", api( "mod", id ) );
+          // Log mod id and its version
+          api( "log", id + " " + api( "version", id )?.toString() );
        }
     }
 
-* First parameter is string, and decides the action.
-* Type and meaning of second parameter varies by action.
-* Type and meaning of return value varies by action.
 
 The api should never throw exception.
 When it run into issues, it will log the problem and return null.
@@ -95,7 +94,7 @@ You may cast and save the returned delegate, and call it to add entry to log que
 
 Example:
 
-    var log = (Action<TraceEventType,object,object[]>) api( "logger", "TraceEventType" );
+    var log = api( "logger", "TraceEventType" ) as Action<TraceEventType,object,object[]>;
     log( TraceEventType.Verbose, "Time: {0}", DateTime.Now );
 
 == mod_info ==
