@@ -1,10 +1,12 @@
 Before you follow these steps, please make sure you've [[reset Phoenix Point]].
 Resetting Phoenix Point and disabling anti-virus may allow you to use the Installer
-and avoid manual installation.
+and avoid manual installation, avoiding manual setup.
+
+Manual setup requires a certain level of computer literacy.
 
 # Find "game code folder".  Default <code>C:\Program Files\Epic Games\PhoenixPoint\PhoenixPointWin64_Data\Managed</code>.  You can find "Assembly-CSharp.dll" in it.
 # Open <code>%UserProfile%\Documents</code>, create <code>My Games\Phoenix Point\Mods</code>.  This is the "mod folder".
-# Download a [https://github.com/Sheep-y/Modnix/releases manual setup package] and extract somewhere.
+# Download a [https://github.com/Sheep-y/Modnix/releases manual setup package] and [https://www.7-zip.org/ extract] somewhere.
 # Move extracted "Modnix.exe" to mod folder.
 # Find a exe and a few dlls in the extracted <code>Managed</code> folder, and move them to "game code folder".
 # Double-click <code>ModnixInjector.exe</code>, which has just been moved.  It should says "Injection complete!"
@@ -36,10 +38,10 @@ Note: Because mklink is a not an executable, PowerShell must call it through cmd
 == Keep PPML ==
 
 You may use Modnix and PPML together if you really, ''really'', ''r.e.a.l.l.y'' want to.
-Neither are designed for this, so you need to be ''very'' careful.
+Neither are designed for this, so you need to be ''extremely'' careful.
 
 # Setup Modnix.  Modnix will revert PPML, so it must be done first.
-# Do ''not'' create symbolic link.  If created, delete it.
+# Do ''not'' create symbolic link.  If created, delete it from the game folder.
 # Make a copy of <code>Mono.Cecil.dll</code>.
 # Setup PPML 0.1 and/or 0.2, in this order.
 # Restore the <code>Mono.Cecil.dll</code> from Modnix.
@@ -60,4 +62,4 @@ You also need to avoid using Modnix's installer, setup button, or updaters.
 If you use them, PPML may be un-injected, mods migrated, and the folders linked up.
 
 In other words, you are just laying a trap to try yourself.
-Seek help if you seriously need the function rather than the thrills.
+Seek help on Discord if you need the functions, rather than the thrills.

@@ -9,17 +9,18 @@ Both extensions will be parsed with the same loose js syntax.
 
 Dlls may embed this info file.
 (mod_info.js > Properties > Build Action > Embedded Resource)
-Embedding mod info in a dll can keep file count low and easy to manage.
+Embedding mod info in a dll can keep file count low and easy to manage,
+and prevents average users from modifying it.
 The file may be placed at any path, for example at the project's root or Properties folder.
 
-All fields are optional, but <code>Id</code> is strongly advised.
+All fields are optional, but <code>Id</code> is *strongly* advised.
 It gives your mod a stable identity, easily referred to by Modnix and other mods.
 
 == Container ==
 
 mod_info is one big object, js style, optionally wrapped by a pair of brackets.
-JavaScript comments are allowed.
-Field names does not need to be quoted and are case-insensitive.
+JavaScript comments *allowed*.
+Field names may be unquoted and are case-insensitive.
 Field order does not matter.
 
 Strict json syntax also works.  New ECMAScript 5 syntax does not.
@@ -210,10 +211,10 @@ or one of these special ids:
 : Checked against bundled PPML (Ijwu) version.
 
 Min and Max are optional.
-If provided, must be a valid Version,
+If provided, each must be a valid Version,
 and are inclusive.
 
-=== Conflicts ===
+=== Disables ===
 
 * Type: AppVer&#91;&#93;
 * Default: null
@@ -222,15 +223,16 @@ and are inclusive.
 * Example: &#91; "Big", "Bad", "Outdated" &#93;
 * Example: &#91; "mod.buggy", { Id: "old.mod", Max: "2.99" } &#93;
 
-A list of mod that conflicts with this mod.
+A list of mod to be disabled by this mod.
 All matched mods will be disabled, and your mod will be noted as the cause.
 
 Min and Max are optional.
-If provided, must be a valid Version,
+If provided, each must be a valid Version,
 and are inclusive.
 
 This can be used to disable old (pre-Modnix) mods that have a different default id,
-for example.
+for example,
+or outdated mods from another author that your mod replaces.
 
 === Dlls ===
 
@@ -254,11 +256,11 @@ See [[Mod Specs]] for a list of phases.
 * Type: object
 * Default: null
 
-This is the object that will be passed to a dll's initialisers' "config" or "settings" params.
-It can be any mod-defined object type.
+This is the object that will be passed back from the mod api's "config" query.
+It can be any mod-defined class or struct.
 
-Technically, it will be parsed as part of mod_info, usually a JObject,
-then serialised to a json string when necessary.
+Technically, it will be parsed as part of mod_info, usually as a JObject,
+then serialised to a json string when needed.
 If the param is string, this is the string.
 Otherwise, the string will be deserialised to the type of the param.
 

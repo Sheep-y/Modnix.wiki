@@ -10,13 +10,13 @@ See Libraries section for version of Harmony and other included libraries.
 
 Because mods may be placed in a variety of locations,
 DLL mods should work from the assembly's folder,
-instead of at the absolute Mods folder.
+instead of at game folder (working directory) or its Mods folder.
 
-The mods may not even be placed in the game's Mods folder,
-in fact, if the user opt to run Modnix and PPML in parallel.
+The mods may not even be placed in the game's Mods folder, in fact.
+If the user opt to do manual setup or run Modnix and PPML in parallel, for example.
 
-Tools provided by Modnix, such as built-in [[DLL Spec|logger and config reading]],
-will handle the folder.
+Api provided by Modnix, such as built-in [[DLL API Specs|logger and config reader]],
+will handle the folder path.
 
 == Phases ==
 
@@ -45,12 +45,13 @@ Modnix loads right before the call returns, while PPML loads right after the cal
 
 == Method Detection ==
 
-All public methods of all top level classes (i.e. non-nested classes) in parsed dll
+All public methods of top level public classes in parsed dll
 will be scanned to determine [[Mod Types]].
+The class can be static or non-static, but must be non-abstract and non-nested.
 
 The method name decides the phase it will be called.
 Multiple methods from same or multiple classes can exists.
-You may specify the order of call with mod_json,
+You may specify the order of call with mod_info.js,
 otherwise the discovery order will be the call order.
 
 The methods may be static or non-static.
@@ -58,53 +59,25 @@ If non-static, an instance will be created through [https://docs.microsoft.com/e
 If method is overloaded, the first one will be called.
 
 Class hierarchy will not be checked.
-If you write a method and override it in another public class, both will be called.
+If you write a method and override it in another public class, both may be called.
 
 Technically, PPML v0.1 runs only static <code>Init()</code>,
 while PPML v0.2 runs only non-static <code>Initialise()</code>.
 To keep Modnix simple, it will not make a distinction on method binding and signature.
 Only the name matters.  (This may change in the future if it proves to be a problem.)
 
-== Method Parameters ==
+== API ==
 
-An initialisation method may accept these parameters.
+An initialisation method may accept a delegate parameters that acts as mod API.
 Unrecognised parameters will be passed the default value, usually null.
 
-General parameters (No Modnix dependency, name is case-insensitive):
+Type is <code>Func<string,object,object></code>.
+First param (string) is the query/action.
+Second param (object) and result (object) varies.
 
-; string *conf* ''or'' string *setting*
-: Config string, either config file read as UTF-8, or serialised DefaultConfig.
-; string ModsRoot
-: Root Mods folder (without trailing slash)
-; string ModPath
-: Path of mod (with filename)
-; string AssemblyPath
-: Path of dll (with filename)
-; [https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly Assembly] (any name)
-: Mod loader assembly
-; [https://docs.microsoft.com/en-us/dotnet/api/system.func-2 Func]&lt; string, Version &gt; (any name)
-: A query function to retrieve version of the game, mod loaders, or mods.
-: Invoke( "PhoenixPoint" ) => Game Version
-: Invoke( "Modnix" ) => Modnix Version
-: Invoke( "PPML" ) => Supported PPML Version
-: Invoke( mod_id ) => Version of mod with matching id. Null if not found or not enabled. 0.0 if version unspecified.
-; Func&lt; object &gt; *log*
-; Func&lt; SourceLevels, object &gt; *log*
-; Func&lt; object, object[] &gt; *log*
-; Func&lt; SourceLevels, object, object[] &gt; *log*
-: Logger function.  Entries are formatted and written to the mod loader log asynchronously in a background thread.
-: Parameter name must contains "log", case insensitive.
-; (any non-string)  *conf* ''or'' *setting*
-: Config object. The config string will (above) be deserialised into a new object.
-
-Modnix type parameters:
-
-; ModMeta (any name)
-; ModEntry (any name)
-: Information of this mod.
-: If you can mod the game, you can mod Modnix, so let's make it easy.
-; Func&lt; string, ModEntry &gt; (any name)
-: A query function to retrieve a mod entry by its id.
+The api can be used to get a unified logger, read mod settings,
+query game version, get mod list, and more.
+See [[DLL API Specs]] for details.
 
 == Libraries ==
 
@@ -119,13 +92,13 @@ thus altering a program's behaviour.
 
 Modnix uses Harmony 1.2.
 Do NOT use Harmony 2.x, because it is incompatible with 1.x.
-Bringing your own Harmony 2 will not work.
+Bringing your own Harmony 2 will *not* work.
 (Well, if you can make it work, please let me know!)
 
 === JSON.Net ===
 
 Phoenix Point comes with [https://www.newtonsoft.com/json Json.Net], version 9.0.x.
-It is used by lots of mods and programs to parse json data, such as mod settings.
+It is used by Modnix to parse json data, including modnix's own config.
 
 Version 9 is a bit old, but serves the purpose.
 So Modnix does not try to upgrade it.
@@ -134,7 +107,7 @@ So Modnix does not try to upgrade it.
 
 [https://github.com/jbevain/cecil#cecil Cecil] can parse and modify CLR assemblies without loading them into the CLR.
 
-It is used by the Mod Loader to scan a dll without loading it,
+It is used by the Mod Loader to scan mods,
 and used by the Injector to patch the game.
 
 Modnix uses Cecil 0.11, and is expected to update to latest version
@@ -142,7 +115,9 @@ whenever Modnix itself updates.
 
 Note that Modnix's Cecil is newer than and incompatible with PPML's.
 Modnix requires Cecil to parse mods without really loading them,
-for example to determine which mods should be disabled and not loaded.
+for example to determine which mods should be disabled and thus should not be loaded.
+
+If you replaced Modnix's Cecil, Modnix's Mod Loader will cease to work.
 
 === .Net Framework ===
 
@@ -154,6 +129,4 @@ Modnix will monitor missing libraries and try to load them from the .Net Framewo
 
 Thus, Modnix mods are free to use all standard .Net Framework features.
 There is no way to override this behaviour; Json.Net deserialisation depends on it.
-
-Note that other mod loaders may not offer this safety net.
-For example, you really need to test PPML (without Modnix) to see that your mod is truly compatible with it.
+(I don't think the game itself really use Json.Net.)

@@ -5,13 +5,13 @@ which makes adding mods easy and quick.
 
 # Download mods from Nexus Mods, GitHub, or other locations.
 # No need to extract them.  Put them all in a folder.
-# In Modnix, click Add Mod.  Find the folder and select all mods you want to add. (Hold Shift to select a range, hold Ctrl to select one by one.)
+# In Modnix, click Add Mod.  Find the folder and select all mods you want to add.
 # Click Open.  Modnix will determine where they should go and place them correctly.  Magic!
 
 Note that .json files for PPDefModifiers will not appear in the mod list,
 but Modnix can put them in the right folder if it is zip or 7z and its structure follows the convention.
 
-Because Modnix need to extract or copy the mods into your Documents folder,
+Because Modnix needs to extract or copy the mods into your Documents folder,
 some anti-virus may cry foul.  You'll get a scary looking error.
 If you would rather trust the anti-virus, you can install mods manually one by one.
 

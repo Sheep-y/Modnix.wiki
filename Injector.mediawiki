@@ -34,4 +34,4 @@ the injector need to be re-run.
 ; <code>/version</code> or <code>/v</code>
 : Print mod injector version.
 ; <code>/y</code>
-: Skip "press any key" for all operations.
+: Skip "press any key" for setup and restore operations.

@@ -1,8 +1,7 @@
-Through modding done wrong, accidents, or other act of Windows,
+Through modding done wrong, accidents, out-of-control programs, or other acts of Windows,
 Phoenix Point and its mod loaders may not behave as intended.
 
-Follow these steps to "reset" the game,
-if it does not run or a mod shows up in mod list but mod log says it cannot be loaded.
+Follow these steps to "reset" the game.
 Your mods and saves will be kept, and download will be minimum.
 
 # Reboot the computer.
@@ -14,11 +13,13 @@ Your mods and saves will be kept, and download will be minimum.
 # Launch the game and play a bit to make sure it works.
 # Keep playing if you want to, like load a save, or quit game and setup a mod loader.
 
-Always reboot first.
-Some weird bugs in Modnix's development has been [https://github.com/Sheep-y/Modnix/commit/e6b3c4a2a11ffa13b5f9869d4ad2874f2dd669b0 solved] by reboot.
+All steps are important.
 
-It is important to delete all files in the two folders.
-This make sure that no extra or unintended dll would override and interfere the game or mod loader's operation.
+Rebooting will kill all zombie process, release file locks,
+finish any pending or partial updates, restart system services, and give you a break.
+
+Deleting all files in the two folders will make sure that
+no extra or unintended dll would override and interfere the game or mod loader.
 
 If problem persists on a clean Phoenix Point without any mod loader,
-in a new game, you should contact Snapshot for support.
+in a new game, press F12 to report it to Snapshot and help everyone.

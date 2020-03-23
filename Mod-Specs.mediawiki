@@ -37,16 +37,16 @@ All other files and folders will be ignored.
 
 If not found, each .js whose name matches the containing folder will be parsed.
 Upon any success, other files and folders will be ignored.
-Otherwise, .dll files will be parsed.
-If nothing can be parsed, all subfolders whose name matches the current folder will be scanned.
+Otherwise, .dll files (whose name matches) will be parsed.
+If no mod found, all subfolders whose name matches the current folder will be scanned.
 
 When a dll is parsed and it contains any mod initialisers,
 its [https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.fileversioninfo?view=netframework-4.8 file version info] will be used as mod info.
 Further more, if the dll contains an embedded mod_info, this mod_info will have priority.
 (Except that the info's dll entry points will be ignored, since they have already been scanned.)
 
-When a stand-alone mod_info specifies dll to load,
-it will be trusted and the dlls will not be parsed.
+When a stand-alone mod_info specifies dll(s) to load,
+it will be trusted and the dlls will not be tested or parsed.
 When the mod_info does not specify any dll,
 all dlls whose name match the containing folder
 will be scanned for mod initialisers.
@@ -55,18 +55,18 @@ will be scanned for mod initialisers.
 
 Mod may be zipped, 7-zipped, or x-zipped.
 The extension must be .zip, .7z, or .xz.
-(rar/gz/bz2 are ''not'' supported.)
+(rar/gz/bz2 are ''not'' currently supported.)
 
 The name of the zip, and its top folder (if any), must match the name of the mod file.
 e.g. SkipIntro.7z should contain <code>SkipIntro.dll</code> or <code>SkipIntro/SkipIntro.dll</code>
 
 Putting mod files at the root will result in a flatter folder structure, but is not required.
 
-The exception is PPDefModifier extensions, which must be packed in a PPDefModifier top-level folder.
+The exception is PPDefModifier extensions, which must be packed in a "PPDefModifier" top-level folder.
 When Modnix sees it, the package will be extracted at mod root.
 
 .conf, .cs, .csproj files will ''not'' be extracted.
-.conf because it would overwrite user config, which they can reset through Modnix.
+.conf because it would overwrite user config, which user can reset through Modnix.
 .cs and .csproj because they are source code.
 
 Mod collection is planned in the future, that allow one folder / zip to contain mods of different names.
@@ -75,21 +75,19 @@ Mod collection is planned in the future, that allow one folder / zip to contain 
 
 Mod configs are supported since Modnix 0.90.
 
-A mod may have a DefaultConfig field in mod_info,
-or a dll mod may ''embed'' a <code>mod_init.conf</code> file.
+A mod may have a DefaultConfig field in mod_info.
 
-Users may reset such a mod's config, creating a user-editable config file
-from either of these templates, and then hand-edit it.
+Users may reset such a mod's config, creating a user-editable config file.
 The config file has the same name and path as the mod,
-but with a .conf extension, except when the mod is mod_info
-in which case the config isnmod_init.conf.
-The file will be created in strict json format.
+but with a .conf extension.
+The file will be created in strict json format, without comment.
 
 When a mod initialiser takes a config or settings parameter,
 this config file will be read, or the default config will be used.
 
-Do ''not'' include a config file with your mods,
-because that will override user changes on upgrade or reinstall.
+Modnix will ignore .conf files in a mod package,
+because they will override user changes on upgrade or reinstall.
+You may include them for PPML.
 
 == mod_info ==
 

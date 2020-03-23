@@ -1,7 +1,8 @@
-This page is for troubleshooting Modnix's installer and main program.
+This page is for troubleshooting Modnix's installer and mod manager.
 
 For troubleshooting issues that happens when you run the game,
 such as mods not working, see [[Troubleshooting Mods]].
+Also check [https://github.com/Sheep-y/Modnix/issues issue list] for known bugs.
 
 Most steps will give you a log.
 Find a "Sheepy" on the [https://discordapp.com/invite/phoenixpoint official Discord]'s #mods channel,
@@ -17,7 +18,7 @@ Then follow these steps.
 
 First, make sure you can launch Phoenix Point, unmodded.
 Modnix shares a few requirements with it.
-If you can't launch the game, fix that first!
+If you can't launch the game, [[Reset Phoenix Point|fix that first]]!
 
 Second, Modnix requires .Net Framework 4.5 or above, with 4.8 recommended.
 Mac / Linux / Wine / Xamarin / Mono are ''not'' supported, because [https://en.wikipedia.org/wiki/Windows_Presentation_Foundation WPF]
@@ -34,7 +35,7 @@ Example:
     C:\Users\Sheepy\Documents\My Games\Phoenix Point\Mods> Modnix.exe > Startup.log
 
 This should capture the startup messages and save them in the file "Startup.log".
-Check this log for startup errors.
+Open this log and check whether there are errors.
 
 Command line switches (see [[User Guide]]) may also help you bypass some startup issues.
 
@@ -42,49 +43,44 @@ Command line switches (see [[User Guide]]) may also help you bypass some startup
 
 If Modnix can't add or delete ''any'' mods, please whitelist it in anti-virus.
 
-Known anti-virus that hates Modnix:
-* Bitdefender
-
-Known anti-virus that doesn't care:
+Known friendly anti-virus:
 * Windows Defender
 
-Individual mods, please see log for error.
+Known serious anti-virus:
+* Bitdefender
+
+If Modnix cannot add or delete individual mods, please see log for error.
 You can always try to manually [[Add Mod]].
 Everyone did that in the good old PPML days.
 
 == Game Not Found ==
 
-Currently, game is detected at:
+Game will be automatically detected at:
 
 * Same folder as or one to two folders above Modnix's folder.
 * Game path recorded by Windows 10's game bar.
 * Program Files\Epic Games\PhoenixPoint\ of every harddisk.
 
-If game is not detected, please do [[Manual Setup]] (with symbolic link),
-and launch Modnix from the game folder.
-
-i.e. If game path is <code>F:\Games\Phoenix Point</code>,
-now you launch <code>F:\Games\Phoenix Point\Mods\Modnix.exe</code>,
-instead of <code>Documents\My Games\Phoenix Point\Mods\Modnix.exe</code>.
-(The two should be the same, if the symbolic link is correct).
-
-In effect, this would change Modnix's working directory to the game folder,
-allowing it to find the files.
+If game is not detected, you should be able to select game path
+and continue with the setup.
+To change game path manually, edit <code>Modnix.conf</code>.
 
 == Fails to Setup ==
 
 If you can click the Setup button but it says error, there should be a log.
-On installer, the log shows up when you click Setup.
+On installer, the log shows itself when you click Setup.
 On main program, please switch to the Log tab on the top.
 
 Either way, read the log for errors.
 
-Some actions may take a while to timeout.
-Please at least give the setup a minute.
+Also, please double check your anti-virus.
 
 == Fails to Launch Game ==
 
 The main program has buttons to launch Phoenix Point,
 but they are just for convenience, ''not'' mandatory.
-The mod loader is independent from the main program,
+I earn no money by keeping you on Modnix.
+Poor sheep.  Human are so cruel.
+
+The mod loader is [[Manual Setup|independent]] from the main program,
 and the (modded) game may be launched outside of Modnix.
