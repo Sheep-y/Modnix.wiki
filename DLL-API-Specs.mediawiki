@@ -1,0 +1,166 @@
+This information is for mod authors.
+
+DLL mods may have a <code>Func<string,object,object></code> parameter
+in their initialisers.  If found, it will be passed a delegate to server as the api.
+
+Example:
+
+    public void MainMod ( Func<string,object,object> api ) {
+       // Read mod config into a JObject
+       var conf = api( "config", typeof( JObject ) );
+       // Query mod list
+       foreach ( string id in api( "mod_list", "Sheepy." ) as IEnumerable<string> ) {
+          // Log mod name and version
+          api( "log", api( "mod", id ) );
+       }
+    }
+
+* First parameter is string, and decides the action.
+* Type and meaning of second parameter varies by action.
+* Type and meaning of return value varies by action.
+
+The api should never throw exception.
+When it run into issues, it will log the problem and return null.
+
+== config ==
+
+Read config text or object from this mod's config file.
+
+* Action : "config"
+* Param  : null, typeof( string ), Type, or any object
+* Return : deserialised object of same type
+
+This action will take the parsed DefaultConfig from mod_info,
+and stringify it to get config string.
+
+If parameter is typeof( string ), this string will be returned.
+
+If the parameter is a other Type,
+it will be deserialised into a new instance of the type.
+
+If the parameter is null,
+it will be deserialised into a JObject.
+
+Otherwise, it will be deserialised into the provided object,
+reusing it and populating its matching public fields,
+and the object will be returned.
+
+== log ==
+
+Add a string or object to mod log.
+
+* Action : "log"
+* Param  : any object
+* Return : true
+
+The provided object will be added to the log queue.
+
+Its ToString will be asynchronously called in a background thread,
+and the result written to log with timestamp and mod id.
+
+If the object is an exception, the entry level is Error.
+Otherwise it will be information.
+Duplicate exceptions with same type, message, and stacktrace will be discarded.
+
+If there are lots of logs, the logger action will be more efficient.
+It also provides more control on the entry.
+
+Compatibility:
+Returns null on Modnix version 1.0.
+
+== logger ==
+
+Get a logger delegate.
+
+* Action : "logger"
+* Param  : Type or string
+* Return : Action<T,object,object[]>
+
+This will return a delegate function to serve as a logger.
+The parameter determines the type, and may be either the Type or the type's name.
+It must be either:
+
+* TraceEventType (preferred),
+* TraceLevel, or
+* SourceLevels
+
+Other parameters will return null.
+The absent of a default is intentional.
+
+You may cast and save the returned delegate, and call it to add entry to log queue.
+
+* The first param of the logger will have the specified type.
+* Second param is the message body, usually a string in pre-format form.
+* Third param is the parameters passed to run string.Format on the entry.
+
+Example:
+
+    var log = (Action<TraceEventType,object,object[]>) api( "logger", "TraceEventType" );
+    log( TraceEventType.Verbose, "Time: {0}", DateTime.Now );
+
+== mod_info ==
+
+Query mod info
+
+* Action : "mod_info"
+* Param  : null or string
+* Return : info object
+
+This action will find a mod of the given id,
+or use the calling mod if null,
+and return its info object.
+
+This object has the same fields as [[Mod_Info Specs|mod_info]],
+and can be read with [https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/reflection reflection].
+
+== mod_list ==
+
+Query list of mods.
+
+* Action : "mod_list"
+* Param  : null, string, or Regex
+* Return : IEnumerable<string>
+
+This action returns a list of id of enabled mods,
+which can be used in other queries.
+
+* Pass null to get the full list.
+* Pass a string to get only ids containing the substring, case insensitive.
+* Pass a Regex to get only ids that match the pattern.
+
+Other parameters give you null.
+
+If no matches, an empty enumerable will be returned.
+
+== path ==
+
+Query mod folder and mod paths.
+
+* Action : "version"
+* Param  : null or string
+* Return : string
+
+This action returns absolute file path as string.
+
+* null - return file path of the calling mod.
+* "mods_root" - return mod folder.
+* other string - find mod by id and return its file path, or null if not found.
+
+== version ==
+
+Query game / loader / mod version.
+
+* Action : "version"
+* Param  : null or string
+* Return : Version object
+
+This action try to find a matching mod and returns its version.
+
+* Pass null to get the version of the calling mod.
+* Non-nulls will be casted ToString.
+* Pass "game", "phoenixpoint", or "phoenix point" to get game version.
+* Pass "loader" or "modnix" to get Modnix version.
+* Other strings will be regarded as mod id.
+
+If a mod is found but it has no version, it will default to "0.0.0.0".
+If a mod is not found, null will be returned.

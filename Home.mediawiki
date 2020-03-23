@@ -22,4 +22,5 @@ Find mods on [https://www.nexusmods.com/phoenixpoint NexusMods].
 * [[Mod Types]]
 * [[Mod Specs]]
 ** [[DLL Specs]]
+** [[DLL API Specs]]
 ** [[Mod_Info Specs]]
