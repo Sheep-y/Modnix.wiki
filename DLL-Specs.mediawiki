@@ -24,7 +24,7 @@ A DLL Mod may be loaded and called at these phases.
 Write a public method with the same name as the phase,
 and it will be called at that phase.
 
-== SplashMod ==
+=== SplashMod ===
 
 Called very early, just after main assemblies are loaded, before logos.
 Virtually all game data are unavailable.
