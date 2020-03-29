@@ -11,60 +11,16 @@ First, head over to C#'s owner, Microsoft, to get your feet wet:
 https://docs.microsoft.com/en-us/dotnet/csharp/
 
 Follow the "Get Started" section until you completed "Create C# apps with Visual Studio",
-because Visual Studio s the easiest way to write and compile dlls.
+because Visual Studio is the easiest way to write and build mods.
 
 Now you may look at some tiny mods, and perhaps load their source code into Visual Studio and try to compile them.
 A project type of "Class Library" will compile the code into dll, saved in the bin folder.
 All mods depends on game dlls, called References, which you can find in the game's Managed folder.
 
-You may  check out other official tutorials if you wish to,
+You may check out other official tutorials if you wish to,
 but keep in mind that .Net Core is different from .Net Framework.
 Features like C# 8.0 will not work when we targets .Net Framework, like when we make mods.
 If that make your head spin, I suggest you to move on.
-
-== Key Concepts ==
-
-Assuming you've installed visual studio and built your Hello World,
-here are some .Net programming concepts, that few C# tutorials would explain.
-
-(In alphabetical order)
-
-; Assembly
-: Compiled .Net code, usually a EXE or DLL.  Each assembly is its own little country, a little world.
-: Example: Each mod is an Assembly. They can have same named code without mixing up, like many countries have a Newcastle.
-: Once an Assembly is loaded into a program, it cannot be unloaded or reloaded until the program exits.
-; CLR, Common Language Runtime
-: The name for all "environment" that runs .Net code, such as .Net Framework, .Net Core, Mono, etc.
-; DLL
-: A Dynamic Linked Library, with the .dll extension.  Users cannot run it, but other Assemblies can refer to the code in it by Referencing it.
-: Example: The modnix loader is a dll.  When user runs a modded game, the game loads it and calls it, which in turn loads and calls the dll mods.
-; EXE
-: An EXEcutable file, with the .exe extension.  Users can double click it and run it.
-: Example: The modnix injector is a exe.  When user run it, it modifies the game.
-: To see extensions, open Window Explorer, click View tab > Options > (Folder Options popup) View > ''Uncheck'' Hide extensions for known file types.
-; Mono
-: An open source version of .Net Framework that can run on Linux.
-; .Net
-: Microsoft's attempt to ride the waves of the interNET and eat Delphi and Java for breakfast.
-: Generally refer to .Net Framework, but can also encompass .Net Core and Mono, and related technologies such as decompilers.
-; .Net Core
-: A new cross-platform CLR intended to replace .Net Framework.
-: Not installed by default.  Apps need to bundle their own Core, which also happens if you use Core packages in a Framework project.
-; .Net Framework
-: The "default" CLR installed on every Windows, partly because of its long history.
-: Has Framework-only features like WPF, used by Modnix, not suppored anywhere else.
-; NuGet
-: Microsoft's official library manager that let you download and use .Net libraries easily and without mess.
-: For example, you can add a Lib.Harmony dependency with a few clicks, no need to download or manage reference.
-; Package
-: Have many meanings, but here I'll say it means a NuGet Package, a library you can get from NuGet.  Example: Harmony.
-; Project
-: A set of code and resources to build an Assembly.  Also specify which CLR the code "targets", i.e. depends on.
-; Reference
-: A Project may reference a library to learn and call its code.  Right-click "References" in a Project in Visual Studio to add them.
-: Example: Add a reference to the game's Assembly-CSharp.dll allows you to call the game's code.
-; Solution
-: A set of related Projects in Visual Studio.  For example the Modnix solution contains the Injector, Loader, Manager projects.
 
 == Language Features ==
 
@@ -81,6 +37,9 @@ https://docs.microsoft.com/en-us/dotnet/csharp/tutorials/working-with-linq
 
 I quoted finish, because it is ok to not master all the new concepts.
 The important part is have an idea of them and know where to look, what terms to google, when you are lost.
+
+Also check out the "Key Concepts" at the end of this page,
+which you'll need to know for making real mods.
 
 == Practice ==
 
@@ -132,3 +91,47 @@ so the easiest way to start is to read existing mods and modify them.
 There is no shame in that.  Mods are open sourced for a reason.
 
 Happy Modding!
+
+== Key Concepts ==
+
+Assuming you've installed visual studio and built your Hello World,
+here are some .Net programming concepts, that few C# tutorials would explain.
+
+(In alphabetical order)
+
+; Assembly
+: Compiled .Net code, usually a EXE or DLL.  Each assembly is its own little country, a little world.
+: Example: Each mod is an Assembly. They can have same named code without mixing up, like many countries have a Newcastle.
+: Once an Assembly is loaded into a program, it cannot be unloaded or reloaded until the program exits.
+; CLR, Common Language Runtime
+: The name for all "environment" that runs .Net code, such as .Net Framework, .Net Core, Mono, etc.
+; DLL
+: A Dynamic Linked Library, with the .dll extension.  Users cannot run it, but other Assemblies can refer to the code in it by Referencing it.
+: Example: The modnix loader is a dll.  When user runs a modded game, the game loads it and calls it, which in turn loads and calls the dll mods.
+; EXE
+: An EXEcutable file, with the .exe extension.  Users can double click it and run it.
+: Example: The modnix injector is a exe.  When user run it, it modifies the game.
+: To see extensions, open Window Explorer, click View tab > Options > (Folder Options popup) View > ''Uncheck'' Hide extensions for known file types.
+; Mono
+: An open source version of .Net Framework that can run on Linux.
+; .Net
+: Microsoft's attempt to ride the waves of the interNET and eat Delphi and Java for breakfast.
+: Generally refer to .Net Framework, but can also encompass .Net Core and Mono, and related technologies such as decompilers.
+; .Net Core
+: A new cross-platform CLR intended to replace .Net Framework.
+: Not installed by default.  Apps need to bundle their own Core, which also happens if you use Core packages in a Framework project.
+; .Net Framework
+: The "default" CLR installed on every Windows, partly because of its long history.
+: Has Framework-only features like WPF, used by Modnix, not suppored anywhere else.
+; NuGet
+: Microsoft's official library manager that let you download and use .Net libraries easily and without mess.
+: For example, you can add a Lib.Harmony dependency with a few clicks, no need to download or manage reference.
+; Package
+: Have many meanings, but here I'll say it means a NuGet Package, a library you can get from NuGet.  Example: Harmony.
+; Project
+: A set of code and resources to build an Assembly.  Also specify which CLR the code "targets", i.e. depends on.
+; Reference
+: A Project may reference a library to learn and call its code.  Right-click "References" in a Project in Visual Studio to add them.
+: Example: Add a reference to the game's Assembly-CSharp.dll allows you to call the game's code.
+; Solution
+: A set of related Projects in Visual Studio.  For example the Modnix solution contains the Injector, Loader, Manager projects.
