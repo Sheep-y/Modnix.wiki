@@ -6,6 +6,9 @@ Windows Epic Game Store version.
 Get Installer from the [https://github.com/Sheep-y/Modnix/releases Download] section.
 Find mods on [https://www.nexusmods.com/phoenixpoint NexusMods].
 
+3 minutes modding tutorial:
+https://youtu.be/lNn5KfW__TA
+
 * [[Add Mod]]
 * [[User Guide]]
 * [[Manual Setup]]
