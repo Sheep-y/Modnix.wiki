@@ -275,5 +275,8 @@ such as <code>{ en: "English", fr: "Français" }</code>.
 English is the preferred fallback, if exists,
 otherwise the first value is the fallback.
 
+At of writing the mod manager is not multilingual,
+and there is no time table to make use of multiple languages in mod info.
+
 A freestyle dictionary maps any key to any value,
 and both will be displayed to the user.
