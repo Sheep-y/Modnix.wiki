@@ -1,7 +1,7 @@
 This information is for mod authors.
 
 DLL mods may have a <code>Func<string,object,object></code> parameter
-in their initialisers.  If found, it will be passed a delegate to server as the api.
+in their initialisers.  If found, it will be passed a delegate to serve as the api.
 
 First parameter is the action, while second parameter and return value varies by action.
 
@@ -17,9 +17,8 @@ Example:
        }
     }
 
-
 The api should never throw exception.
-When it run into issues, it will log the problem and return null.
+When it runs into issues, it will log the problem and return null.
 
 == config ==
 

@@ -3,6 +3,7 @@ C# is a programming language, like English but with very simple grammar and fixe
 that we use to tell computers what to do.
 
 Here I will try to list the steps you may take to learn C#, in order to read game code and to write dll mods.
+You will need a computer, preferably Windows.
 
 == Get Started ==
 

@@ -4,19 +4,24 @@ These mods will be loaded and called when the game runs.
 
 Most DLL mods (but not all) use [https://github.com/pardeike/Harmony Harmony] to patch the game,
 to change the game's behaviour.
-See Libraries section for version of Harmony and other included libraries.
+Harmony 1.x must be used; 2.x is incompatible.
+For details see Libraries section, at the end of this page.
 
-== Placement ==
+== File Locations ==
 
-Because mods may be placed in a variety of locations,
-DLL mods should work from the assembly's folder,
-instead of at game folder (working directory) or its Mods folder.
+Mods may be placed in a variety of locations,
+possibly not even in the game's Mods folder.
 
-The mods may not even be placed in the game's Mods folder, in fact.
-If the user opt to do manual setup or run Modnix and PPML in parallel, for example.
+Ways to find folders in mod code, by [[DLL API Specs|API]] and .Net:
 
-Api provided by Modnix, such as built-in [[DLL API Specs|logger and config reader]],
-will handle the folder path.
+; Mod folder, e.g. C:\...\Mods\MyMod-1-2\MyMod
+: api( "dir" )?.ToString()
+: Path.GetDirectoryName( Assembly.GetExecutingAssembly().Location )
+; Mod root folder, i.e. C:\...\Mods
+: api( "dir", "mods_root" )?.ToString()
+; Game Folder, i.e. C:\...\PhoenixPoint
+: api( "dir", "game" )?.ToString()
+; Path.GetDirectoryName( Process.GetCurrentProcess().MainModule?.FileName )
 
 == Phases ==
 
@@ -41,16 +46,18 @@ Init goes first, then Initialize, then MainMod.
 
 Technically, triggers at the end of the first call of <code>PhoenixPoint.Common.Game.MenuCrt</code>,
 '''after''' the SplashMod phase.
-Modnix loads right before the call returns, while PPML loads right after the call returns.
+Modnix loads right before the call returns, while PPML 0.1 loads right after the call returns.
+PPML 0.2 and 0.3 triggers somewhere between SplashMod and MainMod,
+but are merged with PPMK for simplicity.
 
 == Method Detection ==
 
-All public methods of top level public classes in parsed dll
+All public methods of top level public classes in a parsed dll
 will be scanned to determine [[Mod Types]].
 The class can be static or non-static, but must be non-abstract and non-nested.
 
 The method name decides the phase it will be called.
-Multiple methods from same or multiple classes can exists.
+Multiple methods from same or different classes can co-exists.
 You may specify the order of call with mod_info.js,
 otherwise the discovery order will be the call order.
 
@@ -68,20 +75,19 @@ Only the name matters.  (This may change in the future if it proves to be a prob
 
 == API ==
 
-An initialisation method may accept a delegate parameters that acts as mod API.
-Unrecognised parameters will be passed the default value, usually null.
+An initialisation method may accept a delegate parameter that acts as mod API.
 
 Type is <code>Func<string,object,object></code>.
 First param (string) is the query/action.
-Second param (object) and result (object) varies.
+Second param (object) and result (object) varies by action.
 
-The api can be used to get a unified logger, read mod settings,
-query game version, get mod list, and more.
+The api can be used to log messages, read mod configs,
+query game version, get mod list, and even to register your own extensions.
 See [[DLL API Specs]] for details.
 
 == Libraries ==
 
-These libraries are installed by Modnix or come with the game.
+A few libraries are installed by Modnix or come with the game.
 
 If you reference them, make sure you use the right version.
 
@@ -105,7 +111,7 @@ So Modnix does not try to upgrade it.
 
 === Mono.Cecil ===
 
-[https://github.com/jbevain/cecil#cecil Cecil] can parse and modify CLR assemblies without loading them into the CLR.
+[https://github.com/jbevain/cecil#cecil Cecil] can parse and modify CLR assemblies.
 
 It is used by the Mod Loader to scan mods,
 and used by the Injector to patch the game.
