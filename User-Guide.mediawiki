@@ -24,8 +24,8 @@ When you run Modnix, you should see a GUI with lots of stuffs.
 The left side of the Mods tab shows app, game, and mod status,
 and their related actions.
 
-On the top left you can see the version and status of Modnix,
-with buttons to revert or re-setup Modnix.
+On the top left you can see the version and status of Modnix.
+When expanded, there will be buttons to revert or re-setup Modnix.
 
 Revert will not delete Modnix or mods.
 What it does is it will revert Modnix's injection,
@@ -38,7 +38,8 @@ There is no need to re-run the original installer.
 The other buttons lead to this guide or the fan-made wiki of the game.
 
 Middle left shows the Phoenix Point's location and version.
-Below it are buttons to launch the game and to visit the various ''official'' communities.
+Below it are buttons to launch the game.
+When expanded, there will be buttons to visit the various ''official'' communities.
 
 Bottom left will show the information of the mod selected on the right,
 with buttons to open it in Explorer, to configure, or to delete it.

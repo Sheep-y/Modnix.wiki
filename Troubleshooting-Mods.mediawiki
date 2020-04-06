@@ -1,25 +1,34 @@
 Modnix is only for managing and loading mods.
-It does not (should not) modify the game in any way other than loading mods.
+It does not (should not) modify the game in any way other than managing and loading mods.
 
 If mods are construction workers that modify the building known as Phoenix Point,
 Modnix would be the one who creates a backdoor to let them in.
 Issues that happen at this door is Modnix-related.
 Issues that happen after they were in, you need to contact the mod author.
 
+## Loader Log
+
 When you run the game with Modnix installed,
-Modnix will create a log of which mods are discovered and how they are loaded.
+Modnix will create a log of which mods are discovered, how they are loaded,
+and whatever info the mods want to a log.
 
 # Run Modnix and launch the game.  This should create a new log.
 # Start or load a game.  May be enter a combat.  Exit game.
 # In Modnix, switch to Log tab and click the "Loader Log" button.
 # Verify that the time on the first line matches the time you launched the game.
-# (Click the button again to refresh the log.)
 
-If the button is disabled, that means the log does not exist, Modnix is '''not''' working.
+If the button is disabled or the time does not match, the Mod Loader is '''not''' working.
 Usually this happens after the game is patched, which undo many changes made to the game.
-In this case, go to the Mods tab and re-run "Setup", the first button on top-left.
 
-If the log is correct, look for "exception", "error", and/or "fail", in this order.
+# Switch back to Mods tab.
+# If first button says "Revert", click it.
+# Otherwise, or after revert, it should says "Setup". click it.
+# If first button is "Launch", click the expand button next to "Status" text to see setup button.
+# Re-launch the game after setup and check the log again.
+
+## Reading the Log
+
+If the log's timestamp is correct, look for "exception", "error", and/or "fail", in this order.
 You may find the log in the Mods folder, if you prefer.
 If some lines are found, read the lines.
 

@@ -6,7 +6,7 @@ Mods must be placed in <code>Documents\My Games\Phoenix Point\Mods\</code>,
 either at the root or in a subfolder.
 
 By moving mods to My Documents, they will not be affected by file operations on the game,
-such as Verify Files, and mods will not require admin rights to read/write settings and logs.
+such as Verify Files, and Modnix will not require admin rights to manage them.
 This lesson is learned from BattleTech's official modding support.
 
 == Single File Mods ==
@@ -28,11 +28,12 @@ To be safe, please make sure the folder has the same name as the mod.
 
 == Multi File Mods ==
 
-Multi-file mods should be placed in a subfolder.
+Multi-file mods should be placed in a subfolder,
+one folder for each mod.
 
 Modnix will first try to find [[Mod_Info Specs|mod_info.js]].
 If found, it will be parsed for mod information,
-such as what code to run.
+such as which dll to load and in what order.
 All other files and folders will be ignored.
 
 If not found, each .js whose name matches the containing folder will be parsed.
@@ -42,8 +43,8 @@ If no mod found, all subfolders whose name matches the current folder will be sc
 
 When a dll is parsed and it contains any mod initialisers,
 its [https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.fileversioninfo?view=netframework-4.8 file version info] will be used as mod info.
-Further more, if the dll contains an embedded mod_info, this mod_info will have priority.
-(Except that the info's dll entry points will be ignored, since they have already been scanned.)
+Further more, if the dll contains an embedded mod_info, this mod_info will override version info.
+(Except that mod_info's dll entry points will be ignored, since they have already been scanned.)
 
 When a stand-alone mod_info specifies dll(s) to load,
 it will be trusted and the dlls will not be tested or parsed.
@@ -69,15 +70,16 @@ When Modnix sees it, the package will be extracted at mod root.
 .conf because it would overwrite user config, which user can reset through Modnix.
 .cs and .csproj because they are source code.
 
-Mod collection is planned in the future, that allow one folder / zip to contain mods of different names.
+Mod collection is planned in the future, that allow one folder / zip to contain multiple pre-configured mods.
 
 == Config Files ==
 
 Mod configs are supported since Modnix 0.90.
 
-A mod may have a DefaultConfig field in mod_info.
+A mod_info may declare a DefaultConfig in mod_info before 2.0,
+or ConfigType since Modnix 2.0.
 
-Users may reset such a mod's config, creating a user-editable config file.
+Users may create and edit such a mod's config.
 The config file has the same name and path as the mod,
 but with a .conf extension.
 The file will be created in strict json format, without comment.
@@ -85,9 +87,31 @@ The file will be created in strict json format, without comment.
 When a mod initialiser takes a config or settings parameter,
 this config file will be read, or the default config will be used.
 
-Modnix will ignore .conf files in a mod package,
-because they will override user changes on upgrade or reinstall.
-You may include them for PPML.
+Modnix 1.0 would ignore .conf files in a mod package,
+in fear of overriding user changes on upgrade or reinstall.
+They are allowed since 2.0 to allow pre-configured mods.
+
+== Supporting Documents ==
+
+Supporting documents are supported since Modnix 2.0.
+
+A mod may embed or packed with three type of files as support document.
+Here is the list of the docs and detected filenames, in order:
+
+; Readme
+: readme.rtf, readme.txt, readme.md, read.me, readme, note, notes
+; History
+: changelog.rtf, changelog.txt, changelog.md
+: history.rtf, history.txt, history.md
+: changelog, change.log
+; License
+: license.rtf, license.txt, license.md, license, unlicense
+: copyright.rtf, copyright.txt, copyright.md, copyright
+
+File names are case-insensitive.
+
+When a doc is detected, a tab will show up in the mod info panel in the mod manager.
+This makes it easy for users to discover and read these docs.
 
 == mod_info ==
 
@@ -102,7 +126,7 @@ Quick Example:
        Copyright: "Public Domain",
        Url: {
          "GitHub" : "https://github.com/Sheep-y/Modnix",
-         "NexusMods" : "https://www.nexusmods.com/phoenixpoint/mods/43",
+         "NexusMods" : "https://nexusmods.com/phoenixpoint/mods/43",
        },
     })
 

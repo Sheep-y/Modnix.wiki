@@ -58,7 +58,7 @@ Everyone did that in the good old PPML days.
 Game will be automatically detected at:
 
 * Same folder as or one to two folders above Modnix's folder.
-* Game path recorded by Windows 10's game bar.
+* Game paths recorded by Windows 10's game bar.
 * Program Files\Epic Games\PhoenixPoint\ of every harddisk.
 
 If game is not detected, you should be able to select game path
@@ -82,5 +82,5 @@ but they are just for convenience, ''not'' mandatory.
 I earn no money by keeping you on Modnix.
 Poor sheep.  Human are so cruel.
 
-The mod loader is [[Manual Setup|independent]] from the main program,
+The mod loader is [[Manual Setup|independent]] from the fancy mod manager,
 and the (modded) game may be launched outside of Modnix.

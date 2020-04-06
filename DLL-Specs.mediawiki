@@ -29,10 +29,21 @@ A DLL Mod may be loaded and called at these phases.
 Write a public method with the same name as the phase,
 and it will be called at that phase.
 
+Mod within the same phase will be loaded in this order:
+
+# By the mod's LoadIndex, smaller index first, then
+# By the mod's normalised Id, lower ASCII and shorter first, then
+# By the mod's version, higher version first, then
+# By the mod's last modified time, latest first, then
+# By the mod's path, lower ASCII and shorter first, then
+# By order of adding.
+
+Only the mod file is checked; sub-mods and mod dlls are not checked for ordering.
+
 === SplashMod ===
 
 Called very early, just after main assemblies are loaded, before logos.
-Virtually all game data are unavailable.
+Saves have not been scanned and most game data are unavailable.
 
 Technically, triggers at the end of first call of <code>Cinemachine.CinemachineBrain.OnEnable</code>.
 

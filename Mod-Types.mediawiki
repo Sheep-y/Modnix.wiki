@@ -1,5 +1,5 @@
 This information is for mod authors.
-Modnix supports three types of Mods.
+Modnix supports three types of Mods:
 
 <!-- TOC goes here -->
 
@@ -15,7 +15,7 @@ The <code>Init</code> and <code>Initialize</code> methods will ''not'' be execut
 
 See [[DLL Specs]] for details of phase and methods.
 
-== PPML v0.1 dll mods ==
+== PPML dll mods ==
 
 Any dlls that do not have the above methods, but have an <code>Init</code> method,
 are considered a PPML v0.1 mod.
@@ -26,27 +26,33 @@ the same time as original PPML.
 
 The <code>Initialize</code> methods, if any, will not be executed for these mods.
 
-== PPML v0.2 dll mods ==
+Note:
+PPML 0.1 Mods does not necessary require specific dll to run.
+PPML 0.1 only load the dlls, same for Modnix.
+
+== PPML+ dll mods ==
 
 Any dlls that do not have the above methods,
 but have an <code>Initialise</code> method
 in a class that implements <code>PhoenixPointModLoader.IPhoenixPointMod</code>,
-are considered a PPML v0.2 mod.
+are considered a PPML v0.2 or v0.3 mod.
 
 These mods are displayed as type "PPML+" in the GUI,
-and will be loaded in the MainMod phase.
-Modnix Loader embeds PPML v0.2, so the extra dll is not needed.
-
-Modnix's mod loader bundles PPML v0.2,
-so there is no need to include it to prevent the game from crashing.
+and they requires special support from Modnix or the correct PPML version to run.
+They will be loaded in the <code>MainMod</code> phase,
+Modnix Loader embeds PPML+, so PPML+ should ''not'' be installed.
+(If PPML is installed, .Net may run it rather than Modnix's bundle.
+This may cause PPML(+) mods to be loaded twice, if the Mods folder is not kept separate.)
 
 Because Modnix aims to not touch the game in anyway other than loading mods,
-some PPML+ features are not natively supported.
-Specifically, in-game console will not be enabled,
-and console commands will not be scanned.
-A mod may be released in future for full compatibility.
+console-related PPML+ features are not natively supported.
+Instead, use [https://www.nexusmods.com/phoenixpoint/mods/44 Debug Console] to enable console commands and more.
+
+Support table:
+* Modnix 2.0 supports PPML 0.3 and 0.2
+* Modnix 1.0 supports PPML 0.2
 
 == Everything Else ==
 
-More mod types are planned in the future,
+More mod types are planned,
 but they will take time to implement.
