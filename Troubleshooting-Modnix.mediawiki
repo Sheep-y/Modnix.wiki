@@ -51,7 +51,7 @@ Known serious anti-virus:
 
 If Modnix cannot add or delete individual mods, please see log for error.
 You can always try to manually [[Add Mod]].
-Everyone did that in the good old PPML days.
+Everyone did that in good old PPML days.
 
 == Game Not Found ==
 

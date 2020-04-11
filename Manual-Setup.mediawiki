@@ -43,7 +43,7 @@ Neither are designed for this, so you need to be ''extremely'' careful.
 # Setup Modnix.  Modnix will revert PPML, so it must be done first.
 # Do ''not'' create symbolic link.  If created, delete it from the game folder.
 # Make a copy of <code>Mono.Cecil.dll</code>.
-# Setup PPML 0.1 and/or 0.2, in this order.
+# Setup PPML 0.1 and/or 0.2, in this order, or setup 0.3+ alone.
 # Restore the <code>Mono.Cecil.dll</code> from Modnix.
 
 If you run <code>ModnixInjector.exe /d</code> now, it should answers "both".
@@ -55,8 +55,9 @@ or mods may be loaded twice.
 Your game can be messed up without immediate symptoms.
 
 PPML 0.1 and 0.2 mods can both be placed in the game's Mods folder
-and run in parallel without being loaded twice.
-This cannot be guaranteed on later PPML versions.
+and run in parallel without being loaded twice,
+when and only when you are using PPML 0.2.
+Later PPML supports 0.1 mods and will load them twice.
 
 You also need to avoid using Modnix's installer, setup button, or updaters.
 If you use them, PPML may be un-injected, mods migrated, and the folders linked up.

@@ -24,7 +24,7 @@ Open File Explorer, copy and paste the path in the address bar, and press enter 
 Modnix also has a button to open the folder. Yup.
 
 * All dlls in the root folder will be parsed as a mod.
-* Dlls in subfolders are loaded ''if and only if'' the folder name match the file name, e.g. <code>SkipIntro\SkipIntro.dll</code>
+* Dlls in subfolders are loaded ''if and only if'' the folder name matches the file, e.g. <code>SkipIntro-3-0\SkipIntro.dll</code>
 * Refresh mod list in Modnix to see newly added mods.
 
 If a mod does not show up on mod list, or shows up but is not loaded, read [[Troubleshooting Mods]].

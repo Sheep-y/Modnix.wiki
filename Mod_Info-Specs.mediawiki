@@ -1,17 +1,16 @@
-This information is for mod authors.
-<code>mod_info.js</code> contains metadata for a mod, usually information for users,
-but also things like dll entry points.
+This page is for mod authors.
+<code>mod_info.js</code> contains metadata for a mod, mostly cosmetic information,
+but also Modnix features like managed config and load order.
 
 <!--
 It may also be named <code>mod_info.json</code>.
 Both extensions will be parsed with the same loose js syntax.
 -->
 
-Dlls may embed this info file.
-(mod_info.js > Properties > Build Action > Embedded Resource)
+Dlls may embed this info file with the "Embedded Resource" build action.
 Embedding mod info in a dll can keep file count low and easy to manage,
-and prevents average users from modifying it.
-The file may be placed at any path, for example at the project's root or Properties folder.
+and prevents most users from modifying (and breaking) it.
+When embedded, the file may be placed at any path, e.g. at the project's root or in the Properties folder.
 
 All fields are optional, but <code>Id</code> is *strongly* advised.
 It gives your mod a stable identity, easily referred to by Modnix and other mods.
@@ -22,10 +21,11 @@ mod_info is one big object, js style, optionally wrapped by a pair of brackets.
 JavaScript comments *allowed*.
 Field names may be unquoted and are case-insensitive.
 Field order does not matter.
+Unknown fields are ignored.
+Incompatible values and syntax errors will abort the whole file.
 
-Strict json syntax also works.  New ECMAScript 5 syntax does not.
-
-The content ''must be'' encoded in '''UTF-8'''.
+The content ''must be'' encoded in '''UTF-8''' without BOM.
+Since Modnix 2.0, other Unicode with Byte Order Mark are also allowed.
 
 === Example ===
 
@@ -37,6 +37,7 @@ The content ''must be'' encoded in '''UTF-8'''.
        Author: "Somebody",
        Contact: "#mods on PP discord",
        Copyright: "Public Domain",
+       LoadIndex: 50,
        Url: {
          "GitHub" : "https://github.com/Sheep-y/Modnix",
          "NexusMods" : "https://www.nexusmods.com/phoenixpoint/mods/43",
@@ -46,8 +47,8 @@ The content ''must be'' encoded in '''UTF-8'''.
 
 == Fields ==
 
-If you look at source code, you may find some undocumented fields.
-Do not use them.  They are not finalised and are likely to change in the future.
+If you look at source code, you may find undocumented fields.
+Do not use them.  They are not finalised and may change in the future.
 
 === Id ===
 
@@ -180,6 +181,27 @@ Contact are currently displayed as text, but may be linkified in future release.
 
 Fill this field to display copyright to mod user.
 
+=== LoadIndex ===
+
+* Type: signed int32
+* Default: 0
+* Example: 50
+
+The load order of this mod.
+
+Mods with a lower index are processed and loaded first in a phase,
+and vice versa.
+
+Suggestion:
+
+* 300 - Very Low Priority
+* 200 - Low Priority
+* 100 - Below Average
+* 0 - Normal
+* -100 - Above Average
+* -200 - High Priority
+* -300 - Very High Priority
+
 === Requires ===
 
 * Type: AppVer&#91;&#93;
@@ -251,20 +273,44 @@ If entry points are not specified, the dll will be scanned for initialisers.
 Method names much match a mod loading phase, case-sensitive.
 See [[Mod Specs]] for a list of phases.
 
+=== ConfigType ===
+
+* Type: string
+* Default: null
+* Example: "Sheepy.HelloWorldMod.ModConfig"
+
+This is the Type that Modnix uses to create, reset, and load your mod's configuration.
+It must be the fullname (with namespace), and it will round trip to and from json.
+
+When a config read is requested,
+the mod's dll will be scanned for the type.
+The first match will be used for the whole mod.
+
+If config file does not exist,
+a new instance of this type will be used as the default value.
+This also happens when the default value is explicitly requested,
+such as when a user resets config to default.
+
+If config file does exist, it will be read as text.
+If requested through api, the text will be deserialised into
+a new instance of this Type by default.
+
 === DefaultConfig ===
 
 * Type: object
 * Default: null
+* Example: { Config_Version : 2, Setting_A : "A", Setting_B : "B" }
 
-This is the object that will be passed back from the mod api's "config" query.
-It can be any mod-defined class or struct.
+This is a legacy field supported by Modnix 1.
+It will be ignored when ConfigType is set.
+Avoid this field except for Modnix 1 compatibility.
 
-Technically, it will be parsed as part of mod_info, usually as a JObject,
-then serialised to a json string when needed.
-If the param is string, this is the string.
-Otherwise, the string will be deserialised to the type of the param.
-
-When user resets the mos's config, the string will be written to the config file.
+Since Modnix 2, when this field is used without ConfigType,
+and a config type is provided through api,
+the mod loader will compare the field's value with a new instance of the type.
+If mismatch, a warning will be logged.
+This is to make sure the field will not be out of sync with the code,
+a bug that is bound to happen when the same code happens at two places.
 
 == Dictionary Type ==
 

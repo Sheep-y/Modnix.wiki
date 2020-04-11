@@ -1,5 +1,5 @@
 This information is for mod authors.
-DLL mods are .Net CLR dlls that expose specific methods.
+DLL mods are .Net Framework libraries that expose specific methods.
 These mods will be loaded and called when the game runs.
 
 Most DLL mods (but not all) use [https://github.com/pardeike/Harmony Harmony] to patch the game,
@@ -9,8 +9,8 @@ For details see Libraries section, at the end of this page.
 
 == File Locations ==
 
-Mods may be placed in a variety of locations,
-possibly not even in the game's Mods folder.
+Mods may be placed in a various of locations,
+usually in their own subfolder under the Mods folder.
 
 Ways to find folders in mod code, by [[DLL API Specs|API]] and .Net:
 
@@ -23,13 +23,15 @@ Ways to find folders in mod code, by [[DLL API Specs|API]] and .Net:
 : api( "dir", "game" )?.ToString()
 ; Path.GetDirectoryName( Process.GetCurrentProcess().MainModule?.FileName )
 
+
 == Phases ==
 
 A DLL Mod may be loaded and called at these phases.
 Write a public method with the same name as the phase,
 and it will be called at that phase.
 
-Mod within the same phase will be loaded in this order:
+Mod within the same phase will be processed and loaded by their LoadIndex (,
+then by their 
 
 # By the mod's LoadIndex, smaller index first, then
 # By the mod's normalised Id, lower ASCII and shorter first, then

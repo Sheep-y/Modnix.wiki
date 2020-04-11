@@ -131,3 +131,19 @@ Quick Example:
     })
 
 See [[Mod_Info Specs]] for details.
+
+== Load Order ==
+
+When mod loader initiates, the Mods folder is scanned for mods.
+Qualified dlls and their embedded mod_info will be parsed with Cecil,
+without loading their code into memory.
+
+All mods are enabled by default, and resolved in five phases:
+
+# Sort - All enabled mods are sorted by LoadIndex, then by normalised Id, then by path.
+# Manual - Manually disabled mods are disabled.
+# Duplicates - Mods with same normalised Ids are disabled except the latest version.
+# Requires - Mods with unmet requirements are disabled.
+# Disables - Mods that disables other mods are processed. If the mod is later disabled, these mods will not be restored.
+
+Mods that survives will be loaded when and only when the game reaches the phase they mod.

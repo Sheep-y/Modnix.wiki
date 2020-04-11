@@ -1,9 +1,10 @@
-This information is for mod authors.
+This page is for mod authors.
 
 DLL mods may have a <code>Func<string,object,object></code> parameter
 in their initialisers.  If found, it will be passed a delegate to serve as the api.
 
-First parameter is the action, while second parameter and return value varies by action.
+First parameter is the action and optional specifier,
+while second parameter and return value varies by action.
 
 Example:
 

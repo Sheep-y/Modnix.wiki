@@ -1,8 +1,10 @@
+Aspiring mod authors, check this out!
+
 Assuming you are interested in being a Coder type modder, most Unity games' dll mods are coded in C#.
 C# is a programming language, like English but with very simple grammar and fixed vocabulary,
 that we use to tell computers what to do.
 
-Here I will try to list the steps you may take to learn C#, in order to read game code and to write dll mods.
+Here I will list the steps you may take to learn C#, in order to read game code and to write dll mods.
 You will need a computer, preferably Windows.
 
 == Get Started ==
@@ -14,14 +16,10 @@ https://docs.microsoft.com/en-us/dotnet/csharp/
 Follow the "Get Started" section until you completed "Create C# apps with Visual Studio",
 because Visual Studio is the easiest way to write and build mods.
 
-Now you may look at some tiny mods, and perhaps load their source code into Visual Studio and try to compile them.
-A project type of "Class Library" will compile the code into dll, saved in the bin folder.
-All mods depends on game dlls, called References, which you can find in the game's Managed folder.
-
-You may check out other official tutorials if you wish to,
-but keep in mind that .Net Core is different from .Net Framework.
-Features like C# 8.0 will not work when we targets .Net Framework, like when we make mods.
-If that make your head spin, I suggest you to move on.
+Do not read other official tutorials,
+because they draw you toward the latest .Net technologies
+that you ''cannot'' use in your mods, at least not easily.
+.Net Core, C# 8.0, and UWP are just tips of the iceberg.
 
 == Language Features ==
 
@@ -29,10 +27,10 @@ After Hello World, you can switch to tutorial point for a crash course on langua
 
 https://www.tutorialspoint.com/csharp/index.htm
 
-Language features are like prepositions, and is very important for reading real code.
+Language features are like prepositions, and are very important for reading real code.
 At least "finish" the Advanced Tutorial, because you will see those features in game code and in many mods.
 
-You also need to "finish" Linq, which tutorial point does not teach:
+You also need to "finish" Linq, which tutorial point does not include:
 
 https://docs.microsoft.com/en-us/dotnet/csharp/tutorials/working-with-linq
 
@@ -62,7 +60,7 @@ There are a few, but I prefer dnSpy.
 
 https://github.com/0xd4d/dnSpy
 
-After you downloaded it, launch it and  open "Assembly-CSharp.dll"
+After you downloaded it, launch it and open "Assembly-CSharp.dll"
 in the game's <code>PhoenixPointWin64_Data\Managed</code> folder.
 
 Press Ctrl+Shift+K to start searching the code.
@@ -83,9 +81,9 @@ Most mods modify game logic is with the Harmony patcher.
 
 https://github.com/pardeike/Harmony/wiki
 
-It can adds *your* methods as "Prefix" to run before other (game) methods, and/or as "Postfix" to run after another methods,
+It can adds *your* methods as "Prefix" to run before existing (game) methods, and/or as "Postfix" to run after existing methods,
 including property setter and getter (but not fields), to change its input/output or even totally overriding it.
-(Leave transpiler are for masters. Like when you think you've transcended human and claim to be an AI sheep.)
+(Leave transpiler for masters. Like when you think you've transcended human and claim to be an AI sheep.)
 
 In the beginning, it is easier to copy than to create,
 so the easiest way to start is to read existing mods and modify them.

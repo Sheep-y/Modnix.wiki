@@ -1,4 +1,5 @@
-Through modding done wrong, accidents, out-of-control programs, or other acts of Epic / Steam / Windows (pick your God),
+Through modding done wrong, accidents, out-of-control programs,
+or other acts of Epic / Steam / Windows (pick your God),
 Phoenix Point and its mod loader may not behave as intended.
 
 Follow these steps to "reset" the game.

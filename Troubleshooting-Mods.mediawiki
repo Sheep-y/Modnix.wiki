@@ -14,7 +14,7 @@ and whatever info the mods want to a log.
 
 # Run Modnix and launch the game.  This should create a new log.
 # Start or load a game.  May be enter a combat.  Exit game.
-# In Modnix, switch to Log tab and click the "Loader Log" button.
+# In Modnix, switch to Logs tab and click "Loader Log".
 # Verify that the time on the first line matches the time you launched the game.
 
 If the button is disabled or the time does not match, the Mod Loader is '''not''' working.
