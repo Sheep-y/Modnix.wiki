@@ -26,44 +26,105 @@ When it runs into issues, it will log the problem and return null.
 Read config text or object from this mod's config file.
 
 * Action : "config"
+* Spec   : ""
 * Param  : null, typeof( string ), [https://docs.microsoft.com/en-us/dotnet/api/system.type Type], or any object
 * Return : deserialised object of same type
 
-This action will take the parsed DefaultConfig from mod_info,
-and stringify it to get config string.
+For "config save" and "config write", see below.
 
-If parameter is typeof( string ), this string will be returned.
+This action will read config and shape it into the provided Type or object.
 
-If the parameter is a other Type,
-it will be deserialised into a new instance of the type.
+   api( "config" ); // Read config as json and return an instance of ConfigType or JObject
+   api( "config", new ModConf() ); // Read config as json, update the given ModConf instance, and return it.
+   api( "config", typeof( ModConf ) ); // Read config as json and return a ModConf instance.
+   api( "config", typeof( string ) ); // Read config as text and return it.
+   api( "config", "default text" ); // Read config as text and, if not exists, return "default text".
 
-If the parameter is null,
-it will be deserialised into a new [https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_Linq_JObject.htm JObject].
+<!--
+   api( "config default" ); // Read default config as json and return an instance of ConfigType or JObject
+   api( "config default", typeof( string ) ); // Read default config as text and return, and so on
+-->
 
-Otherwise, it will be deserialised into the provided object,
-reusing it and populating its matching public fields,
-and the object will be returned.
+If something goes wrong - locked file, syntax error, deserialisation error, create instance error -
+the action will return null.  Easily caused by user edits.  So make sure to handle null!
+
+== config save ==
+
+* Action : "config"
+* Spec   : "save", "write"
+* Param  : typeof( string ), or any object
+* Return : A [https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.task Task] that completes when the config is written.
+
+If config action's spec is "save" or "write", the parameter object will be
+serialised as json (if not string) and written to the mod's config file.
+
+    api( "config save", "text to be written" );
+    api( "config write", ConfigObjToBeSavedAsJson );
+
+Both the serialisation and the write is done in a background thread,
+thus the provided object must not be modified after the call,
+including all objects that it references.
+
+If parameter is null, nothing will be done and null will be returned.
+Otherwise, a Task will be returned that completes when the config is saved,
+or fails when the save process throws an error.
+Either way, you'll be free to change the config.
+
+Compatibility:
+
+* Added in Modnix 2.
+
+== dir ==
+
+Query mod folder.
+
+* Action : "dir"
+* Param  : null or string (case-insensitive)
+* Return : string
+
+This action returns absolute directory path as string.
+Parameter is case-insensitive.
+
+* null - return directory path of the calling mod.
+* "mods_root" - return Mods folder.
+* "loader", "modnix" - return folder of Modnix.
+* "game", "phoenix point", "phoenix point" - return game folder.
+* other string - find mod by id and return its directory, or null if not found.
+
+Compatibility:
+
+* Added in Modnix 2.
 
 == log ==
 
 Add a string or object to mod log.
 
 * Action : "log"
-* Param  : any object
+* Spec   : "", "crit", "error", "warn", "info", "verbose", "flush" 
+* Param  : any object, Func<string>, or exception
 * Return : true
 
 The provided object will be added to the log queue.
 
 Its ToString will be asynchronously called in a background thread,
-and the result written to log with timestamp and mod id.
+and the result written to log with timestamp, message level, and mod id.
+Func<string> will also be resolved in the background thread,
+suitable for heavy string conversion.
 
-If the object is an Exception, its log level is Error, otherwise Information.
-Duplicate exceptions with same type, message, and stacktrace will be discarded.
+When spec is unspecified (empty),
+message level is Error for Exception and Information for everything else.
 
-If there are lots of logs, the logger action provides more control and is slightly more efficient.
+Regardless of level, duplicate exceptions with same type, message, and stacktrace will be discarded.
+
+"flush" is a special action that immediately format and write all queued entries.
+A note will be logged before the flush and the param, if any, will be included as the reason.
+
+For serious logging, the logger action provides more control and can be more efficient.
 
 Compatibility:
-Returns null on Modnix version 1.0.
+
+* Message level and "flush" specifiers added in Modnix 2.
+* Returns null instead of true in Modnix 1.
 
 == logger ==
 
@@ -133,15 +194,22 @@ If no matches, an empty enumerable will be returned.
 
 Query mod folder and mod paths.
 
-* Action : "version"
+* Action : "path"
 * Param  : null or string
 * Return : string
 
 This action returns absolute file path as string.
+Parameter is case-insensitive.
 
 * null - return file path of the calling mod.
 * "mods_root" - return mod folder.
+* "loader", "modnix" - return file path of Modnix.
+* "game", "phoenix point", "phoenix point" - return file path of game exe.
 * other string - find mod by id and return its file path, or null if not found.
+
+Compatibility:
+
+* "loader" and "modnix" param added in Modnix 2.
 
 == version ==
 
@@ -160,4 +228,4 @@ This action try to find a matching mod and returns its version.
 * Other strings will be regarded as mod id.
 
 If a mod is found but it has no version, it will default to "0.0.0.0".
-If a mod is not found, null will be returned.
+If the mod is not found, null will be returned.
