@@ -1,10 +1,11 @@
 This page is for mod authors.
 
-DLL mods may have a <code>Func<string,object,object></code> parameter
-in their initialisers.  If found, it will be passed a delegate to serve as the api.
+DLL mods may have a parameter of type <code>Func<string,object,object></code> in their initialisers.
+If found, it will be passed a delegate to serve as the api.
 
-First parameter is the action and optional specifier,
+First parameter is the action and an optional specifier,
 while second parameter and return value varies by action.
+The name does not matter, but should contains "api" for future compatibility.
 
 Example:
 
@@ -13,13 +14,140 @@ Example:
        var conf = api( "config", typeof( JObject ) ) as JObject;
        // Get a list of Sheepy's mods
        foreach ( string id in api( "mod_list", "Sheepy." ) as IEnumerable<string> ) {
-          // Log mod id and its version
-          api( "log", id + " " + api( "version", id )?.toString() );
+          // Log mod id and its version. "log" = action, "verbose" = spec.
+          api( "log verbose", id + " " + api( "version", id )?.toString() );
        }
     }
 
 The api should never throw exception.
 When it runs into issues, it will log the problem and return null.
+
+== Notes ==
+
+Do not put the api parameter in <code>Init()</code> or <code>Initialize()</code>.
+PPML does not expect it, and may fail to run, even if it is default to null.
+(Default parameter does not work this way.)
+
+All native APIs listed here are thread-safe.
+Extensions added by mods may or may not be thread-safe.
+
+
+== api_add ==
+
+Register an api extension.
+
+* Action : "api_add"
+* Spec   : Name of api to add.
+* Param  : Func&lt;object,object&gt; or Func&lt;string,object,object&gt;
+* Return : true on success
+
+This action registers an api, allowing it to be called by other mods like a Modnix api.
+
+   api( "api_add your.api2", (Func&lt;object,object&gt;) ApiFunction2 ); // Register "ApiFunction2" method as "your.api2"
+   api( "api_add your.api3", (Func&lt;string,object,object&gt;) ApiFunction3 ); // Register "ApiFunction3" method as "your.api3"
+
+Name requirements:
+
+* At least three characters.
+* Must contain at least a dot / period.
+* Must not contain space.
+
+Compatibility:
+
+* Name must not contain space since Modnix 2.2.
+* Added in Modnix 2.
+
+== api_info ==
+
+Query api information.
+
+* Action : "api_info"
+* Spec   : ""
+* Param  : string (Name of api to query)
+* Return : MethodInfo
+
+This action returns the [https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo MethodInfo] of a registered api.
+
+This can be used to find its name and the owning class, for example.
+In future version, more api information may be available through attributes.
+
+Compatibility:
+
+* Added in Modnix 2.2.
+
+== api_list ==
+
+List api actions.
+
+* Action : "api_info"
+* Spec   : ""
+* Param  : null, string, or [https://docs.microsoft.com/en-us/dotnet/api/system.text.regularexpressions.regex Regex]
+* Return : IEnumerable&lt;string&gt;
+
+This action returns an api, native api in order, then extensions in no particular order.
+
+* Pass null to get full list.
+* Pass a string to get only ids containing the substring, case insensitive.
+* Pass a Regex to get only matching ids.
+
+Other parameters returns null.
+
+If no matches, an empty enumerable will be returned.
+
+Compatibility:
+
+* Added in Modnix 2.2.
+
+== api_remove ==
+
+Unregister an api extension.
+
+* Action : "api_remove"
+* Spec   : Name of api to remove.
+* Param  : null
+* Return : true on success
+
+This action allows the owner of an extension to unregistered it.
+
+Compatibility:
+
+* Added in Modnix 2.
+
+== assembly ==
+
+Get the Assembly of a mod.
+
+* Action : "assembly"
+* Spec   : ""
+* Param  : null, string
+* Return : [https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly Assembly]
+
+This action get the Assembly of the given mod.
+
+If param is null, the mod's own Assembly is returned.
+If param is "loader" or "modnix", the modnix mod loader Assembly is returned.
+If param is "game" or "phoenix point", the game's Assembly-CSharp is returned.
+
+If a mod has multiple assemblies, the first one loaded will be returned.
+
+== assemblies ==
+
+Get all Assemblies of a mod.
+
+* Action : "assemblies"
+* Spec   : ""
+* Param  : null, string
+* Return : IEnumerable&lt;[https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly Assembly]&gt;
+
+This action get all Assembly of the given mod.
+
+If param is null, the mod's own assemblies are returned.
+If param is "loader" or "modnix", the modnix mod loader Assembly is returned (and nothing else).
+If param is "game" or "phoenix point", the game's Assembly-CSharp is returned (and nothing else).
+
+Compatibility:
+
+* Added in Modnix 2.
 
 == config ==
 
@@ -58,8 +186,8 @@ the action will return null.  Easily caused by user edits.  So make sure to hand
 If config action's spec is "save" or "write", the parameter object will be
 serialised as json (if not string) and written to the mod's config file.
 
-    api( "config save", "text to be written" );
-    api( "config write", ConfigObjToBeSavedAsJson );
+api( "config save", "text to be written" );
+api( "config write", ConfigObjToBeSavedAsJson );
 
 Both the serialisation and the write is done in a background thread,
 thus the provided object must not be modified after the call,
@@ -118,6 +246,9 @@ Regardless of level, duplicate exceptions with same type, message, and stacktrac
 
 "flush" is a special action that immediately format and write all queued entries.
 A note will be logged before the flush and the param, if any, will be included as the reason.
+
+Technically, except for "flush", the api only check the first character of the spec.
+i.e. "log w" is the same as "log warn" and "log warning".
 
 For serious logging, the logger action provides more control and can be more efficient.
 
@@ -210,6 +341,20 @@ Parameter is case-insensitive.
 Compatibility:
 
 * "loader" and "modnix" param added in Modnix 2.
+
+== stacktrace ==
+
+* Action : "log"
+* Spec   : "", "crit", "error", "warn", "info", "verbose"
+* Param  : null
+* Return : true
+
+Log a stacktrace with the specified log level,
+or "information" if unspecified.
+
+Compatibility:
+
+* Added in Modnix 2.
 
 == version ==
 
