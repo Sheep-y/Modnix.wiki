@@ -3,10 +3,6 @@ This page is for mod authors.
 DLL mods may have a parameter of type <code>Func<string,object,object></code> in their initialisers.
 If found, it will be passed a delegate to serve as the api.
 
-First parameter is the action and an optional specifier,
-while second parameter and return value varies by action.
-The name does not matter, but should contains "api" for future compatibility.
-
 Example:
 
     public void MainMod ( Func<string,object,object> api ) {
@@ -19,10 +15,14 @@ Example:
        }
     }
 
+== Details ==
+
+First parameter is the action and an optional specifier,
+while second parameter and return value varies by action.
+The name does not matter, but should contains "api" for future compatibility.
+
 The api should never throw exception.
 When it runs into issues, it will log the problem and return null.
-
-== Notes ==
 
 Do not put the api parameter in <code>Init()</code> or <code>Initialize()</code>.
 PPML does not expect it, and may fail to run, even if it is default to null.
@@ -30,7 +30,6 @@ PPML does not expect it, and may fail to run, even if it is default to null.
 
 All native APIs listed here are thread-safe.
 Extensions added by mods may or may not be thread-safe.
-
 
 == api_add ==
 
@@ -43,8 +42,11 @@ Register an api extension.
 
 This action registers an api, allowing it to be called by other mods like a Modnix api.
 
-   api( "api_add your.api2", (Func&lt;object,object&gt;) ApiFunction2 ); // Register "ApiFunction2" method as "your.api2"
-   api( "api_add your.api3", (Func&lt;string,object,object&gt;) ApiFunction3 ); // Register "ApiFunction3" method as "your.api3"
+    // Register "ApiFunction2" method as "your.api2"
+    api( "api_add your.api2", (Func&lt;object,object&gt;) ApiFunction2 );
+    
+    // Register "ApiFunction3" method as "your.api3"
+    api( "api_add your.api3", (Func&lt;string,object,object&gt;) ApiFunction3 );
 
 Name requirements:
 
@@ -84,7 +86,8 @@ List api actions.
 * Param  : null, string, or [https://docs.microsoft.com/en-us/dotnet/api/system.text.regularexpressions.regex Regex]
 * Return : IEnumerable&lt;string&gt;
 
-This action returns an api, native api in order, then extensions in no particular order.
+This action returns a list of api.
+Native api goes first (in order), then extensions (in no particular order).
 
 * Pass null to get full list.
 * Pass a string to get only ids containing the substring, case insensitive.
@@ -142,8 +145,8 @@ Get all Assemblies of a mod.
 This action get all Assembly of the given mod.
 
 If param is null, the mod's own assemblies are returned.
-If param is "loader" or "modnix", the modnix mod loader Assembly is returned (and nothing else).
-If param is "game" or "phoenix point", the game's Assembly-CSharp is returned (and nothing else).
+If param is "loader" or "modnix", the modnix mod loader Assembly is returned.
+If param is "game" or "phoenix point", the game's Assembly-CSharp is returned.
 
 Compatibility:
 
@@ -154,7 +157,7 @@ Compatibility:
 Read config text or object from this mod's config file.
 
 * Action : "config"
-* Spec   : ""
+* Spec   : "", "default"
 * Param  : null, typeof( string ), [https://docs.microsoft.com/en-us/dotnet/api/system.type Type], or any object
 * Return : deserialised object of same type
 
@@ -176,7 +179,11 @@ This action will read config and shape it into the provided Type or object.
 If something goes wrong - locked file, syntax error, deserialisation error, create instance error -
 the action will return null.  Easily caused by user edits.  So make sure to handle null!
 
+The "default" spec will load the default config instead of current config.
+
 == config save ==
+
+Save the provided object to the mod's config file.
 
 * Action : "config"
 * Spec   : "save", "write"
@@ -186,8 +193,8 @@ the action will return null.  Easily caused by user edits.  So make sure to hand
 If config action's spec is "save" or "write", the parameter object will be
 serialised as json (if not string) and written to the mod's config file.
 
-api( "config save", "text to be written" );
-api( "config write", ConfigObjToBeSavedAsJson );
+    api( "config save", "text to be written" );
+    api( "config write", ConfigObjToBeSavedAsJson );
 
 Both the serialisation and the write is done in a background thread,
 thus the provided object must not be modified after the call,
@@ -213,7 +220,7 @@ Query mod folder.
 This action returns absolute directory path as string.
 Parameter is case-insensitive.
 
-* null - return directory path of the calling mod.
+* null - return full directory path of the calling mod.
 * "mods_root" - return Mods folder.
 * "loader", "modnix" - return folder of Modnix.
 * "game", "phoenix point", "phoenix point" - return game folder.
@@ -239,7 +246,7 @@ and the result written to log with timestamp, message level, and mod id.
 Func<string> will also be resolved in the background thread,
 suitable for heavy string conversion.
 
-When spec is unspecified (empty),
+When spec is unspecified (empty / null),
 message level is Error for Exception and Information for everything else.
 
 Regardless of level, duplicate exceptions with same type, message, and stacktrace will be discarded.
