@@ -6,9 +6,7 @@ Windows Epic Game Store version.
 Get Installer from the [https://github.com/Sheep-y/Modnix/releases Download] section.
 Find mods on [https://www.nexusmods.com/phoenixpoint NexusMods].
 
-3 minutes modding tutorial:
-https://youtu.be/lNn5KfW__TA
-
+* '''[https://youtu.be/lNn5KfW__TA Quick Start]'''
 * [[Disclaimer]]
 * [[Add Mod]]
 * [[User Guide]]
@@ -29,7 +27,7 @@ scan mods for console commands,
 add a command to call Modnix API from console<!--,
 and provide useful APIs such as dumping Unity's component tree-->.
 
-* [[DLL Mod Quick Start|Quick Start]]
+* '''[[DLL Mod Quick Start|Quick Start]]'''
 * [[Mod Types]]
 * [[Mod Specs]]
 ** [[DLL Specs]]
