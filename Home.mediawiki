@@ -23,6 +23,12 @@ https://youtu.be/lNn5KfW__TA
 
 == Mod Authors ==
 
+Developers should check out [https://www.nexusmods.com/phoenixpoint/mods/44 Debug Console].
+It can direct game log and modnix log to the in-game console,
+scan mods for console commands,
+add a command to call Modnix API from console<!--,
+and provide useful APIs such as dumping Unity's component tree-->.
+
 * [[Mod Types]]
 * [[Mod Specs]]
 ** [[DLL Specs]]
