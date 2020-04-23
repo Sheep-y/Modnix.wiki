@@ -29,6 +29,7 @@ scan mods for console commands,
 add a command to call Modnix API from console<!--,
 and provide useful APIs such as dumping Unity's component tree-->.
 
+* [[DLL Mod Quick Start|Quick Start]]
 * [[Mod Types]]
 * [[Mod Specs]]
 ** [[DLL Specs]]

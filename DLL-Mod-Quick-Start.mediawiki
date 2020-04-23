@@ -1,0 +1,263 @@
+This short tutorial goes through how to create a DLL mod for Phoenix Point.
+
+You are assumed to have mastered [https://www.tutorialspoint.com/csharp/index.htm C#].
+If not, learn [[C# Programming]] first.
+
+= How Mod Works =
+
+Most dll mods do either or both of the following:
+
+# On initialisation, change some game data.
+# On initialisation, change some game code.
+
+The first is simple.  Find the data and change it.  Plain data manipulation.
+
+For the second almost everyone use [https://github.com/pardeike/Harmony/wiki Harmony],
+which allows code to be changed on-the-fly and more than once.
+The later is what makes it possible for multiple mods to modify the same method.
+Harmony has two main types of patches: Prefix and Postfix.
+
+'''Prefix''' runs ''before'' the patched method.
+It is mainly used to change input parameters and object states,
+but can also totally override/bypass the method, preventing it and other prefixes from being executed.
+
+'''Postfix''' runs ''after'' the patched method.
+It is mainly used to change outputs, append logic, or clean up after Prefix.
+Postfix patches ''always'' run and cannot be disabled by Prefix patches.
+
+= Playing Detective =
+
+Date or Code, you need to know how the game works to change it.
+
+Use [https://github.com/0xd4d/dnSpy#readme dnSpy] to read game code.
+Game code is in Assembly-CSharp.dll.
+Search "Assembly" in game folder and you will find it.
+
+There is no best place to start; it all depends on what you want to change.
+For example if you want to mess with air vehicles, start with <code>GeoVehicle</code>.
+Use the Search function in dnSpy to find types and members and manually check them.
+
+Example:
+
+# We want to change home screen version text.
+# We search "version" and found <code>RuntimeBuildInfo.Version</code> prpoerty.
+# We "Analyse" it in dnSpy, and found it is used by <code>UIModuleBuildRevision.SetRevisionNumber</code> which set the version text.
+# We now have a few options:
+## Override the return value of RuntimeBuildInfo.Version, which also affect telemetry, bug reporting, and other subsystems.
+## Override SetRevisionNumber with our own code. (A prefix patch)
+## Let SetRevisionNumber runs its course, then override (re-set) the version text. (A postfix patch.)
+# Each approach have their pros and cons, something only you can decide.
+
+= New Solution, New Project, New Mod =
+
+Install and launch [https://visualstudio.microsoft.com/ Visual Studio] (''not'' VS Code).
+During setup, pick the ".NET desktop development" workload (''not'' Game development).
+
+Create a new project of type "Class Library (.NET Framework)".
+(Not WPF, not App, not Control, not .NET Standard, not .NET Core.)
+When done, you should see a vanilla Class1.
+
+On the left, in Solution Explorer, right-click "References", "Browse" Assembly-CSharp.dll and add it.
+Select the new reference and set "Copy Local" to False.
+
+Still in Solution Explorer, right-click the project, select "Manage NuGet Packages".
+Find "Lib.Harmony" and Install v1.2.x.  (v2 is incompatible.)
+Again set its Copy Local to False.
+
+Optionally, rename Class1, change namespace, and fill in Assembly Information, such as mod title, your name, copyright etc.
+Build the project once to make sure it is all green.
+Either right-click the project and "Build", or press Ctrl+Shift+B.
+
+Canvas ready. Coding time.
+
+= Mod Initialisers =
+
+Add this method to your class.  You will need to add Harmony to using directives.
+
+   public static void MainMod ( Func<string,object,object> api ) {
+      HarmonyInstance.Create( "your.mod.id" ).PatchAll();
+      api( "log verbose", "Mod Initialised." );
+   }
+
+This method will be called by Modnix when the game launch.
+It asks Harmony to find and apply all patches in your mod, which we will create soon,
+and then log a verbose level message.
+
+If you want to be compatible with PPML, use this code instead:
+
+   
+   // PPML entry point
+   public static void Init () => MainMod();
+   
+   // Modnix entry point
+   public static void MainMod ( Func<string,object,object> api = null ) {
+      HarmonyInstance.Create( "your.mod.id" ).PatchAll();
+      api?.Invoke( "log verbose", "Mod Initialised." );
+   }
+
+This will work with PPML 0.1, PPML 0.3, and Modnix (all versions).
+This tutorial will keep things simple and not add the extra complexity.
+
+= Harmony Patches =
+
+The "easy" way to create a Harmony Patch is to create one class for each patched method
+and annotate them.
+
+Assuming we choose to do a Postfix patch for <code>UIModuleBuildRevision.SetRevisionNumber</code>,
+this would be the code:
+
+   
+   // This "tag" allows Harmony to find this class and apply it as a patch.
+   [ HarmonyPatch( typeof( UIModuleBuildRevision ), "SetRevisionNumber" ) ]
+   internal static class UIModuleBuildRevision_SetRevisionNumber { // Class can be any name.
+   
+      // Change version text _after_ SetRevisionNumber exits.
+      private static void Postfix ( UIModuleBuildRevision __instance ) =>
+         __instance.BuildRevisionNumber.text = "Hello World!";
+   
+   }
+
+You will need to add the game class to using directives.
+Once done, the mod is functionally complete.
+
+* <code>__instance</code> is a magic parameter to get the instance of the called method.
+* <code>__result</code> is another magic parameter, typically used with <code>ref</code> for modification.
+* To learn more, read [https://github.com/pardeike/Harmony/wiki Harmony documentation].
+
+If you need to patch more methods, simply create more patch classes.
+
+= Full Code =
+
+   
+   using Harmony;
+   using PhoenixPoint.Home.View.ViewModules;
+   using System;
+   
+   namespace JohnDoe.QuickStartMod {
+   
+      public static class MyMod {
+   
+         public static void MainMod ( Func<string,object,object> api ) {
+            HarmonyInstance.Create( "john.doe.quick.start" ).PatchAll();
+            api( "log verbose", "Mod Initialised." );
+         }
+   
+      }
+   
+      [ HarmonyPatch( typeof( UIModuleBuildRevision ), "SetRevisionNumber" ) ]
+      internal static class UIModuleBuildRevision_SetRevisionNumber {
+   
+         private static void Postfix ( UIModuleBuildRevision __instance ) =>
+            __instance.BuildRevisionNumber.text = "Hello World!";
+   
+      }
+   
+   }
+
+= Deploy =
+
+In Visual Studio's toolbar, change build config from "Debug" to "Release".
+This helps make your mod smaller and faster.
+
+Build the project.
+If nothing goes wrong, right-click the project and open in File Explorer.
+Go to <code>bin\Release</code>, and you should see your mod in form of a DLL file.
+
+This is your mod.
+
+Add this file to Modnix and launch the game to see it works.
+
+= Mod Info =
+
+A few mod information will help Modnix and users to identify and use your mod.
+It is done by adding a file to the mod.
+
+Back in Visual Studio, press Ctrl+Shift+A to add a new "Text File" named "mod_info.js".
+
+Here is a template:
+
+   {
+      Id : "JohnDoe.QuickStart",
+      Lang : "en",
+      Name : "Quick Start Hello World",
+      Url  : "https://github.com/Sheep-y/Modnix/wiki/DLL-Mod-Quick-Start",
+      Description : "This is my first mod. Please be gentle!",
+   }
+
+Check the new file's "Properties" and set "Build Action" to "Embedded Resource".
+Then rebuild the project and (re)add the new DLL to Modnix.
+
+If the steps are correct, and there is no typo, the mod info will be displayed in Modnix.
+
+= Mod Config =
+
+Modnix make it easy to configure a mod.  It takes only three steps:
+
+# Create a config class and add to mod.
+# Read config with api.
+# Add config class to mod_info.
+
+All public fields of the config class will be saved and read.
+You can use a hierarchy of classes, but stick with simple types for the leaf fields.
+Don't use KeyValuePair or Regex or Buffer.
+
+Example mod code. 4 places changed.
+
+   
+   using Harmony;
+   using PhoenixPoint.Home.View.ViewModules;
+   using System;
+   
+   namespace JohnDoe.QuickStartMod {
+   
+      // New config class.
+      internal class ModConfig {
+         public string Version_Text = "Hello World!";
+         public uint Config_Version = 1;
+      }
+   
+      public static class MyMod {
+   
+         // New config field.
+         internal static ModConfig Config;
+   
+         public static void MainMod ( Func<string,object,object> api ) {
+            // Read config and assign to field.
+            Config = api( "config" ) as ModConfig ?? new ModConfig();
+            HarmonyInstance.Create( "john.doe.quick.start" ).PatchAll();
+            api( "log verbose", "Mod Initialised." );
+         }
+   
+      }
+   
+      [ HarmonyPatch( typeof( UIModuleBuildRevision ), "SetRevisionNumber" ) ]
+      internal static class UIModuleBuildRevision_SetRevisionNumber {
+   
+         // Rewrite to use configured value. Value may be null.
+         private static void Postfix ( UIModuleBuildRevision __instance ) =>
+            __instance.BuildRevisionNumber.text = MyMod.Config.Version_Text ?? "Hello!";
+   
+      }
+   }
+
+Example mod_info.js.  Added "ConfigType" and "Requires".
+
+   {
+      Id : "JohnDoe.QuickStart",
+      Lang : "en",
+      Name : "Quick Start Hello World",
+      Url  : "https://github.com/Sheep-y/Modnix/wiki/DLL-Mod-Quick-Start",
+      Description : "This is my first mod. Please be gentle!",
+      Requires : { Id: "Modnix", Min: "2.0" },
+      ConfigType : "JohnDoe.QuickStartMod.ModConfig", // Fullname with namespace is required.
+   }
+
+= Final Notes =
+
+* The code on this page is untested.  I am not always by a moddable computer when I have time.
+* The log goes to modnix's Loader Log.  Level can be "error", "warn", "info", "verbose".  Default "info".
+* The config code assumes Modnix 2 or above, thus the Requires.  Remove it to support Modnix 1, but not configurable.
+* "Config_Version" is unused here, but will make it easy for your mod to detect and upgrade config in the future.
+* Harmony's `PatchAll` will crash on error, and its patch order is not obvious.  Use the <code>Patch</code> method for more control.
+* PPML compatibility is hell.  You must pick between 0.1, 0.2, ''or'' 0.3, and the last two will ''crash'' 0.1.
+* Most mods are open source, which you can copy and learn from or improve.  [https://github.com/Sheep-y/PhoenixPt-Mods/ Here are my mods.]
