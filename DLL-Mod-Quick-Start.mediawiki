@@ -27,7 +27,7 @@ Postfix patches ''always'' run and cannot be disabled by Prefix patches.
 
 = Playing Detective =
 
-Date or Code, you need to know how the game works to change it.
+Data or Code, you need to know how the game works to change it.
 
 Use [https://github.com/0xd4d/dnSpy#readme dnSpy] to read game code.
 Game code is in Assembly-CSharp.dll.
@@ -41,12 +41,11 @@ Example:
 
 # We want to change home screen version text.
 # We search "version" and found <code>RuntimeBuildInfo.Version</code> prpoerty.
-# We "Analyse" it in dnSpy, and found it is used by <code>UIModuleBuildRevision.SetRevisionNumber</code> which set the version text.
-# We now have a few options:
-## Override the return value of RuntimeBuildInfo.Version, which also affect telemetry, bug reporting, and other subsystems.
+# We "Analyse" it in dnSpy, found out it is used by <code>UIModuleBuildRevision.SetRevisionNumber</code>, which sets the version text.
+# Our options:
+## Override the return value of RuntimeBuildInfo.Version, which also affects telemetry, bug reporting, and other subsystems. (A prefix or postfix patch on the getter.)
 ## Override SetRevisionNumber with our own code. (A prefix patch)
 ## Let SetRevisionNumber runs its course, then override (re-set) the version text. (A postfix patch.)
-# Each approach have their pros and cons, something only you can decide.
 
 = New Solution, New Project, New Mod =
 
@@ -102,8 +101,7 @@ This tutorial will keep things simple and not add the extra complexity.
 The "easy" way to create a Harmony Patch is to create one class for each patched method
 and [https://github.com/pardeike/Harmony/wiki/Target-Method-Annotations annotate] them.
 
-Assume we choose to do a Postfix patch for <code>UIModuleBuildRevision.SetRevisionNumber</code>,
-this is how:
+This is how to do a Postfix patch for <code>UIModuleBuildRevision.SetRevisionNumber</code>:
 
    
    // This "tag" allows Harmony to find this class and apply it as a patch.
@@ -160,11 +158,12 @@ This helps make your mod smaller and faster.
 
 Build the project.
 If nothing goes wrong, right-click the project and open in File Explorer.
-Go to <code>bin\Release</code>, and you should see your mod in form of a DLL file.
+Go to <code>bin\Release</code>, and you should see a DLL file.
 
 This is your mod.
 
 Add this file to Modnix and launch the game to see it works.
+(If there are lots of DLLs, you forgot to set Copy Local to False.)
 
 = Mod Info =
 
@@ -232,14 +231,14 @@ Example mod code. 4 places changed.
       [ HarmonyPatch( typeof( UIModuleBuildRevision ), "SetRevisionNumber" ) ]
       internal static class UIModuleBuildRevision_SetRevisionNumber {
    
-         // Rewrite to use configured value. Value may be null.
+         // Rewrite to use configured value. User may set value to null.
          private static void Postfix ( UIModuleBuildRevision __instance ) =>
             __instance.BuildRevisionNumber.text = MyMod.Config.Version_Text ?? "Hello!";
    
       }
    }
 
-Example mod_info.js.  Added "ConfigType" and "Requires".
+Example mod_info.js.  Added [[Mod_Info Specs#ConfigType|"ConfigType"]] and [[Mod_Info Specs#Requires|"Requires"]].
 
    {
       Id : "JohnDoe.QuickStart",
@@ -248,14 +247,20 @@ Example mod_info.js.  Added "ConfigType" and "Requires".
       Url  : "https://github.com/Sheep-y/Modnix/wiki/DLL-Mod-Quick-Start",
       Description : "This is my first mod. Please be gentle!",
       Requires : { Id: "Modnix", Min: "2.0" },
-      ConfigType : "JohnDoe.QuickStartMod.ModConfig", // Fullname with namespace is required.
+      ConfigType : "JohnDoe.QuickStartMod.ModConfig", // Fullname with namespace
    }
+
+That's it!  Rebuild, re-add, and Modnix should show a "Config" tab.
 
 = Final Notes =
 
+Hope you are happy with your new little mod!
+[https://github.com/Sheep-y/PhoenixPt-Mods/blob/master/Unpublished/VersionText/Mod.cs Here is a grown-up version.] ;)
+
 * The code on this page is untested.  I am not always by a moddable computer when I have time.
-* The config code assumes Modnix 2 or above, thus the [[Mod_Info Specs#Requires|Requires]].  Remove it to support Modnix 1, but no config there.
-* "Config_Version" is unused here, but will make it easy for your mod to detect and upgrade config in the future.
-* Harmony's `PatchAll` will crash on error, and its patch order is not obvious.  Use the <code>Patch</code> method for more control.
+* The config code needs Modnix 2+.  Remove "Requires" to support Modnix 1, but no config there.
+* "Config_Version" is unused now, but will make it easy to detect and upgrade config in the future.
+* Harmony's <code>PatchAll</code> throws on error.  Use <code>Patch</code> method to control patch order and try catch.
 * PPML compatibility is hell.  You must pick between 0.1, 0.2, ''or'' 0.3, and the last two will ''crash'' 0.1.
+* You can also embed [https://github.com/Sheep-y/Modnix/wiki/Mod-Specs#Supporting_Documents readme, history, and license docs]. File types can be .txt, .md, or .rtf.
 * Most mods are open source, which you can copy and learn from or improve.  [https://github.com/Sheep-y/PhoenixPt-Mods/#readme Here are my mods.]
