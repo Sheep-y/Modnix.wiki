@@ -75,6 +75,7 @@ In future version, more api information may be available through attributes.
 
 Compatibility:
 
+* Return original method instead of wrapper methods since Modnix 2.3.
 * Added in Modnix 2.2.
 
 == api_list ==
