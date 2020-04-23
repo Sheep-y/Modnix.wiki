@@ -15,7 +15,7 @@ The first is simple.  Find the data and change it.  Plain data manipulation.
 For the second almost everyone use [https://github.com/pardeike/Harmony/wiki Harmony],
 which allows code to be changed on-the-fly and more than once.
 The later is what makes it possible for multiple mods to modify the same method.
-Harmony has two main types of patches: Prefix and Postfix.
+Harmony has two main types of patches: [https://github.com/pardeike/Harmony/wiki/Execution-Flow Prefix and Postfix].
 
 '''Prefix''' runs ''before'' the patched method.
 It is mainly used to change input parameters and object states,
@@ -57,7 +57,7 @@ Create a new project of type "Class Library (.NET Framework)".
 (Not WPF, not App, not Control, not .NET Standard, not .NET Core.)
 When done, you should see a vanilla Class1.
 
-On the left, in Solution Explorer, right-click "References", "Browse" Assembly-CSharp.dll and add it.
+On the left, in Solution Explorer, [https://docs.microsoft.com/en-us/visualstudio/ide/managing-references-in-a-project right-click "References"], "Browse" Assembly-CSharp.dll and add it.
 Select the new reference and set "Copy Local" to False.
 
 Still in Solution Explorer, right-click the project, select "Manage NuGet Packages".
@@ -65,8 +65,7 @@ Find "Lib.Harmony" and Install v1.2.x.  (v2 is incompatible.)
 Again set its Copy Local to False.
 
 Optionally, rename Class1, change namespace, and fill in Assembly Information, such as mod title, your name, copyright etc.
-Build the project once to make sure it is all green.
-Either right-click the project and "Build", or press Ctrl+Shift+B.
+[https://docs.microsoft.com/en-us/visualstudio/ide/building-and-cleaning-projects-and-solutions-in-visual-studio Build the project] to make sure there is no error.
 
 Canvas ready. Coding time.
 
@@ -81,7 +80,7 @@ Add this method to your class.  You will need to add Harmony to using directives
 
 This method will be called by Modnix when the game launch.
 It asks Harmony to find and apply all patches in your mod, which we will create soon,
-and then log a verbose level message.
+and then [[DLL API Specs#log|log]] a verbose level message.
 
 If you want to be compatible with PPML, use this code instead:
 
@@ -95,16 +94,16 @@ If you want to be compatible with PPML, use this code instead:
       api?.Invoke( "log verbose", "Mod Initialised." );
    }
 
-This will work with PPML 0.1, PPML 0.3, and Modnix (all versions).
+This will work with [https://github.com/RealityMachina/PhoenixPointModInjector/ PPML 0.1], [https://github.com/Ijwu/PhoenixPointModLoader/releases/tag/0.3 PPML 0.3], and [https://github.com/Sheep-y/Modnix/ Modnix] (all versions).
 This tutorial will keep things simple and not add the extra complexity.
 
 = Harmony Patches =
 
 The "easy" way to create a Harmony Patch is to create one class for each patched method
-and annotate them.
+and [https://github.com/pardeike/Harmony/wiki/Target-Method-Annotations annotate] them.
 
-Assuming we choose to do a Postfix patch for <code>UIModuleBuildRevision.SetRevisionNumber</code>,
-this would be the code:
+Assume we choose to do a Postfix patch for <code>UIModuleBuildRevision.SetRevisionNumber</code>,
+this is how:
 
    
    // This "tag" allows Harmony to find this class and apply it as a patch.
@@ -120,9 +119,9 @@ this would be the code:
 You will need to add the game class to using directives.
 Once done, the mod is functionally complete.
 
-* <code>__instance</code> is a magic parameter to get the instance of the called method.
+* <code>__instance</code> is a [https://github.com/pardeike/Harmony/wiki/Patching#patch-parameters magic parameter] to get the instance of the called method.
 * <code>__result</code> is another magic parameter, typically used with <code>ref</code> for modification.
-* To learn more, read [https://github.com/pardeike/Harmony/wiki Harmony documentation].
+* Other params allow you to access private fields, or pass info between Prefix and Postfix.
 
 If you need to patch more methods, simply create more patch classes.
 
@@ -169,22 +168,22 @@ Add this file to Modnix and launch the game to see it works.
 
 = Mod Info =
 
-A few mod information will help Modnix and users to identify and use your mod.
-It is done by adding a file to the mod.
+Mod information helps Modnix, users, and other mod authors to identify your mod.
+It is done by adding an [[Mod_Info Specs|info file]] to the mod.
 
 Back in Visual Studio, press Ctrl+Shift+A to add a new "Text File" named "mod_info.js".
 
-Here is a template:
+Here is an example:
 
    {
-      Id : "JohnDoe.QuickStart",
+      Id : "JohnDoe.QuickStart", // Must be unique. Same Id = one survives
       Lang : "en",
       Name : "Quick Start Hello World",
       Url  : "https://github.com/Sheep-y/Modnix/wiki/DLL-Mod-Quick-Start",
       Description : "This is my first mod. Please be gentle!",
    }
 
-Check the new file's "Properties" and set "Build Action" to "Embedded Resource".
+Check the new file's "Properties" and set [https://docs.microsoft.com/en-us/visualstudio/ide/build-actions "Build Action"] to "Embedded Resource".
 Then rebuild the project and (re)add the new DLL to Modnix.
 
 If the steps are correct, and there is no typo, the mod info will be displayed in Modnix.
@@ -194,8 +193,8 @@ If the steps are correct, and there is no typo, the mod info will be displayed i
 Modnix make it easy to configure a mod.  It takes only three steps:
 
 # Create a config class and add to mod.
-# Read config with api.
-# Add config class to mod_info.
+# [[DLL API Specs#config|Read config]] with api.
+# Add config class [[Mod_Info Specs#ConfigType|to mod_info]].
 
 All public fields of the config class will be saved and read.
 You can use a hierarchy of classes, but stick with simple types for the leaf fields.
@@ -255,9 +254,8 @@ Example mod_info.js.  Added "ConfigType" and "Requires".
 = Final Notes =
 
 * The code on this page is untested.  I am not always by a moddable computer when I have time.
-* The log goes to modnix's Loader Log.  Level can be "error", "warn", "info", "verbose".  Default "info".
-* The config code assumes Modnix 2 or above, thus the Requires.  Remove it to support Modnix 1, but not configurable.
+* The config code assumes Modnix 2 or above, thus the [[Mod_Info Specs#Requires|Requires]].  Remove it to support Modnix 1, but no config there.
 * "Config_Version" is unused here, but will make it easy for your mod to detect and upgrade config in the future.
 * Harmony's `PatchAll` will crash on error, and its patch order is not obvious.  Use the <code>Patch</code> method for more control.
 * PPML compatibility is hell.  You must pick between 0.1, 0.2, ''or'' 0.3, and the last two will ''crash'' 0.1.
-* Most mods are open source, which you can copy and learn from or improve.  [https://github.com/Sheep-y/PhoenixPt-Mods/ Here are my mods.]
+* Most mods are open source, which you can copy and learn from or improve.  [https://github.com/Sheep-y/PhoenixPt-Mods/#readme Here are my mods.]
