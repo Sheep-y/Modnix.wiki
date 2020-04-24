@@ -221,7 +221,7 @@ Example mod code. 4 places changed.
    
          public static void MainMod ( Func<string,object,object> api ) {
             // Read config and assign to field.
-            Config = api( "config" ) as ModConfig ?? new ModConfig();
+            Config = api( "config", null ) as ModConfig ?? new ModConfig();
             HarmonyInstance.Create( "john.doe.quick.start" ).PatchAll();
             api( "log verbose", "Mod Initialised." );
          }
@@ -257,7 +257,6 @@ That's it!  Rebuild, re-add, and Modnix should show a "Config" tab.
 Hope you are happy with your new little mod!
 [https://github.com/Sheep-y/PhoenixPt-Mods/blob/master/Unpublished/VersionText/Mod.cs Here is a grown-up version.] ;)
 
-* The code on this page is untested.  I am not always by a moddable computer when I have time.
 * The config code needs Modnix 2+.  Remove "Requires" to support Modnix 1, but no config there.
 * "Config_Version" is unused now, but will make it easy to detect and upgrade config in the future.
 * Harmony's <code>PatchAll</code> throws on error.  Use <code>Patch</code> method to control patch order and try catch.
