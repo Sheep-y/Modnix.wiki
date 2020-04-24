@@ -19,7 +19,7 @@ Harmony has two main types of patches: [https://github.com/pardeike/Harmony/wiki
 
 '''Prefix''' runs ''before'' the patched method.
 It is mainly used to change input parameters and object states,
-but can also totally override/bypass the method, preventing it and other prefixes from being executed.
+but can also totally replace/bypass the method, preventing the original and other prefixes from being executed.
 
 '''Postfix''' runs ''after'' the patched method.
 It is mainly used to change outputs, append logic, or clean up after Prefix.
@@ -44,8 +44,8 @@ Example:
 # We "Analyse" it in dnSpy, found out it is used by <code>UIModuleBuildRevision.SetRevisionNumber</code>, which sets the version text.
 # Our options:
 ## Override the return value of RuntimeBuildInfo.Version, which also affects telemetry, bug reporting, and other subsystems. (A prefix or postfix patch on the getter.)
-## Override SetRevisionNumber with our own code. (A prefix patch)
-## Let SetRevisionNumber runs its course, then override (re-set) the version text. (A postfix patch.)
+## Replace SetRevisionNumber with our own code. (A prefix patch)
+## Let SetRevisionNumber do its job, then (re)set the version text. (A postfix patch.)
 
 = New Solution, New Project, New Mod =
 
@@ -106,7 +106,9 @@ This is how to do a Postfix patch for <code>UIModuleBuildRevision.SetRevisionNum
    
    // This "tag" allows Harmony to find this class and apply it as a patch.
    [ HarmonyPatch( typeof( UIModuleBuildRevision ), "SetRevisionNumber" ) ]
-   internal static class UIModuleBuildRevision_SetRevisionNumber { // Class can be any name.
+   
+   // Class can be any name, but must be static.
+   internal static class UIModuleBuildRevision_SetRevisionNumber {
    
       // Change version text _after_ SetRevisionNumber exits.
       private static void Postfix ( UIModuleBuildRevision __instance ) =>
@@ -117,11 +119,12 @@ This is how to do a Postfix patch for <code>UIModuleBuildRevision.SetRevisionNum
 You will need to add the game class to using directives.
 Once done, the mod is functionally complete.
 
-* <code>__instance</code> is a [https://github.com/pardeike/Harmony/wiki/Patching#patch-parameters magic parameter] to get the instance of the called method.
-* <code>__result</code> is another magic parameter, typically used with <code>ref</code> for modification.
-* Other params allow you to access private fields, or pass info between Prefix and Postfix.
+* <code>__instance</code> is a [https://github.com/pardeike/Harmony/wiki/Patching#patch-parameters magic parameter] to get the instance of the method call.
+* <code>__result</code> is another magic parameter, usually used with <code>ref</code> for modification.
+* Other params allow you to read/write private fields, or pass info between Prefix and Postfix.
+* You may also add static fields and non-patch methods to the patch class, such as caching data, preserve states, or reuse code.
 
-If you need to patch more methods, simply create more patch classes.
+To patch multiple methods, simply create multiple patch classes.
 
 = Full Code =
 
@@ -196,8 +199,8 @@ Modnix make it easy to configure a mod.  It takes only three steps:
 # Add config class [[Mod_Info Specs#ConfigType|to mod_info]].
 
 All public fields of the config class will be saved and read.
-You can use a hierarchy of classes, but stick with simple types for the leaf fields.
-Don't use KeyValuePair or Regex or Buffer.
+You can use a hierarchy of classes, but stick with simple types for the leaf fields,
+such as string, int, bool, and their arrays.
 
 Example mod code. 4 places changed.
 
