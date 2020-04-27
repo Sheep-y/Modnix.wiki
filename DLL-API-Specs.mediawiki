@@ -15,16 +15,15 @@ Example:
        }
     }
 
-== Details ==
-
 First parameter is the action and an optional specifier,
 while second parameter and return value varies by action.
 The name does not matter, but should contains "api" for future compatibility.
 
 The api should never throw exception.
 When it runs into issues, it will log the problem and return null.
+It is planned that the api will return the Exception (instead of null) starting from Modnix 3.
 
-Do not put the api parameter in <code>Init()</code> or <code>Initialize()</code>.
+Do ''not'' put the api parameter in <code>Init()</code> or <code>Initialize()</code>.
 PPML does not expect it, and may fail to run, even if it is default to null.
 (Default parameter does not work this way.)
 
@@ -56,6 +55,7 @@ Name requirements:
 
 Compatibility:
 
+* Return value may be void or value type since Modnix 2.3, and can use compatible Action/Predicate.
 * Name must not contain space since Modnix 2.2.
 * Added in Modnix 2.
 
@@ -75,7 +75,7 @@ In future version, more api information may be available through attributes.
 
 Compatibility:
 
-* Return original method instead of wrapper methods since Modnix 2.3.
+* Return original method instead of wrapper methods since Modnix 2.3, when original is not ''exactly'' Func&lt;string,object,object&gt;.
 * Added in Modnix 2.2.
 
 == api_list ==
@@ -130,9 +130,13 @@ This action get the Assembly of the given mod.
 
 If param is null, the mod's own Assembly is returned.
 If param is "loader" or "modnix", the modnix mod loader Assembly is returned.
+If param is "ppml" or "phoenix point mod loader", the embedded PPML assembly is returned ''if'' it is loaded, otherwise null.
 If param is "game" or "phoenix point", the game's Assembly-CSharp is returned.
 
 If a mod has multiple assemblies, the first one loaded will be returned.
+
+Compatibility:
+* ppml assembly supported since Modnix 2.3
 
 == assemblies ==
 
@@ -147,10 +151,12 @@ This action get all Assembly of the given mod.
 
 If param is null, the mod's own assemblies are returned.
 If param is "loader" or "modnix", the modnix mod loader Assembly is returned.
-If param is "game" or "phoenix point", the game's Assembly-CSharp is returned.
+If param is "ppml" or "phoenix point mod loader", the embedded PPML assembly is returned ''if'' it is loaded, otherwise null
+If param is "game" or "phoenix point", the game's Assembly-CSharp is returned, plus the embedded ppml if it is loaded.
 
 Compatibility:
 
+* ppml assembly supported since Modnix 2.3, for both "ppml" and "game".
 * Added in Modnix 2.
 
 == config ==
@@ -158,15 +164,15 @@ Compatibility:
 Read config text or object from this mod's config file.
 
 * Action : "config"
-* Spec   : "", "default"
+* Spec   : "", "default", "delete", "save", "write"
 * Param  : null, typeof( string ), [https://docs.microsoft.com/en-us/dotnet/api/system.type Type], or any object
 * Return : deserialised object of same type
 
-For "config save" and "config write", see below.
+For "delete", "save", and "write", see below.
 
-This action will read config and shape it into the provided Type or object.
+For the rest, this action will read config and shape it into the provided Type or object.
 
-   api( "config" ); // Read config as json and return an instance of ConfigType or JObject
+   api( "config", null ); // Read config as json and return an instance of ConfigType or JObject
    api( "config", new ModConf() ); // Read config as json, update the given ModConf instance, and return it.
    api( "config", typeof( ModConf ) ); // Read config as json and return a ModConf instance.
    api( "config", typeof( string ) ); // Read config as text and return it.
@@ -181,6 +187,26 @@ If something goes wrong - locked file, syntax error, deserialisation error, crea
 the action will return null.  Easily caused by user edits.  So make sure to handle null!
 
 The "default" spec will load the default config instead of current config.
+
+Compatibility:
+
+* "default" and "delete" added in Modnix 2.1.
+
+== config delete ==
+
+Delete this mod's config file.
+
+* Action : "config"
+* Spec   : "delete"
+* Param  : null
+* Return : A [https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.task Task] that completes when the config is written.
+
+If the mod has a config file, it will be deleted and return "true".
+If there is no config file, it will return "false".
+
+Compatibility:
+
+* Added in Modnix 2.1.
 
 == config save ==
 
