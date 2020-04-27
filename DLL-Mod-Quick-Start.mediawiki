@@ -7,14 +7,15 @@ If not, learn [[C# Programming]] first.
 
 Most dll mods do either or both of the following:
 
-# On initialisation, change some game data.
-# On initialisation, change some game code.
+# When called by mod loader, change some game data.
+# When called by mod loader, change some game code.
 
-The first is simple.  Find the data and change it.  Plain data manipulation.
+Data is simple.  Find the data and change it.  Plain data manipulation.
+<code>GameUtl.GameComponent<DefRepository>.GetAllDefs&lt;TacticalItemDef&gt;</code> to get equipment list, for example.
 
-For the second almost everyone use [https://github.com/pardeike/Harmony/wiki Harmony],
-which allows code to be changed on-the-fly and more than once.
-The later is what makes it possible for multiple mods to modify the same method.
+For code, almost everyone use [https://github.com/pardeike/Harmony/wiki Harmony],
+which allows code to be changed on-the-fly multiple times back and forth.
+With it, multiple mods can modify the same method and works together.
 Harmony has two main types of patches: [https://github.com/pardeike/Harmony/wiki/Execution-Flow Prefix and Postfix].
 
 '''Prefix''' runs ''before'' the patched method.
@@ -30,17 +31,17 @@ Postfix patches ''always'' run and cannot be disabled by Prefix patches.
 Data or Code, you need to know how the game works to change it.
 
 Use [https://github.com/0xd4d/dnSpy#readme dnSpy] to read game code.
-Game code is in Assembly-CSharp.dll.
+Game code is in <code>Assembly-CSharp.dll</code>.
 Search "Assembly" in game folder and you will find it.
 
-There is no best place to start; it all depends on what you want to change.
+There is no one best place to start; it all depends on what you want to change.
 For example if you want to mess with air vehicles, start with <code>GeoVehicle</code>.
 Use the Search function in dnSpy to find types and members and manually check them.
 
 Example:
 
 # We want to change home screen version text.
-# We search "version" and found <code>RuntimeBuildInfo.Version</code> prpoerty.
+# We "Search" "version" and found <code>RuntimeBuildInfo.Version</code> prpoerty.<br>(Hide system assemblies to focus results on game code.)
 # We "Analyse" it in dnSpy, found out it is used by <code>UIModuleBuildRevision.SetRevisionNumber</code>, which sets the version text.
 # Our options:
 ## Override the return value of RuntimeBuildInfo.Version, which also affects telemetry, bug reporting, and other subsystems. (A prefix or postfix patch on the getter.)
@@ -265,4 +266,6 @@ Hope you are happy with your new little mod!
 * Harmony's <code>PatchAll</code> throws on error.  Use <code>Patch</code> method to control patch order and try catch.
 * PPML compatibility is hell.  You must pick between 0.1, 0.2, ''or'' 0.3, and the last two will ''crash'' 0.1.
 * You can also embed [https://github.com/Sheep-y/Modnix/wiki/Mod-Specs#Supporting_Documents readme, history, and license docs]. File types can be .txt, .md, or .rtf.
+* The transpiler patch can modify the original's [https://www.codeproject.com/Articles/3778/Introduction-to-IL-Assembly-Language IL code]. Useful for surgical patches.
+* Very small methods may be inlined by .Net; its patch would not run. Need to modify every method that use it.
 * Most mods are open source, which you can copy and learn from or improve.  [https://github.com/Sheep-y/PhoenixPt-Mods/#readme Here are my mods.]
