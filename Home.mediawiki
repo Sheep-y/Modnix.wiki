@@ -8,8 +8,8 @@ Find mods on [https://www.nexusmods.com/phoenixpoint NexusMods].
 
 * '''[https://youtu.be/lNn5KfW__TA Quick Start]'''
 * [[Disclaimer]]
-* [[Add Mod]]
 * [[User Guide]]
+* [[Add Mod]]
 * [[Manual Setup]]
 
 == Support ==

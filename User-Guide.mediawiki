@@ -6,6 +6,9 @@ Modnix's [[injector]] and mod loader can also be used independently, without mod
 
 Modnix offers one-click setup by default.
 
+Modding only supports '''Windows Epic Game Store'' version.
+Windows Store version is confirmed un-moddable.
+
 # Download installer from [https://github.com/Sheep-y/Modnix/releases release page].
 # Run the installer. If game is not found, click Browser to locate the game.
 # Click Setup.
