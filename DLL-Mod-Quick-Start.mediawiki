@@ -121,7 +121,7 @@ You will need to add the game class to using directives.
 Once done, the mod is functionally complete.
 
 * <code>__instance</code> is a [https://github.com/pardeike/Harmony/wiki/Patching#patch-parameters magic parameter] to get the instance of the method call.
-* <code>__result</code> is another magic parameter, usually used with <code>ref</code> for modification.
+* <code>__result</code> is another magic parameter, usually used with <code>[https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/ref#passing-an-argument-by-reference ref]</code> for modification.
 * Other params allow you to read/write private fields, or pass info between Prefix and Postfix.
 * You may also add static fields and non-patch methods to the patch class, such as caching data, preserve states, or reuse code.
 
@@ -189,7 +189,7 @@ Here is an example:
 Check the new file's "Properties" and set [https://docs.microsoft.com/en-us/visualstudio/ide/build-actions "Build Action"] to "Embedded Resource".
 Then rebuild the project and (re)add the new DLL to Modnix.
 
-If the steps are correct, and there is no typo, the mod info will be displayed in Modnix.
+If the steps are correct, and there are no typos, the mod info will be displayed in Modnix.
 
 = Mod Config =
 
@@ -235,7 +235,7 @@ Example mod code. 4 places changed.
       [ HarmonyPatch( typeof( UIModuleBuildRevision ), "SetRevisionNumber" ) ]
       internal static class UIModuleBuildRevision_SetRevisionNumber {
    
-         // Rewrite to use configured value. User may set value to null.
+         // Rewrite to use configured value. User may set it to null.
          private static void Postfix ( UIModuleBuildRevision __instance ) =>
             __instance.BuildRevisionNumber.text = MyMod.Config.Version_Text ?? "Hello!";
    
