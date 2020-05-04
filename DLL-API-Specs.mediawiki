@@ -5,15 +5,15 @@ If found, it will be passed a delegate to serve as the api.
 
 Example:
 
-    public void MainMod ( Func<string,object,object> api ) {
-       // Read mod config into a Newtonsoft JObject
-       var conf = api( "config", typeof( JObject ) ) as JObject;
-       // Get a list of Sheepy's mods
-       foreach ( string id in api( "mod_list", "Sheepy." ) as IEnumerable<string> ) {
-          // Log mod id and its version. "log" = action, "verbose" = spec.
-          api( "log verbose", id + " " + api( "version", id )?.toString() );
-       }
-    }
+   public void MainMod ( Func<string,object,object> api ) {
+      // Read mod config into a Newtonsoft JObject
+      var conf = api( "config", typeof( JObject ) ) as JObject;
+      // Get a list of Sheepy's mods
+      foreach ( string id in api( "mod_list", "Sheepy." ) as IEnumerable<string> ) {
+         // Log mod id and its version. "log" = action, "verbose" = spec.
+         api( "log verbose", id + " " + api( "version", id )?.toString() );
+      }
+   }
 
 First parameter is the action and an optional specifier,
 while second parameter and return value varies by action.
@@ -41,11 +41,11 @@ Register an api extension.
 
 This action registers an api, allowing it to be called by other mods like a Modnix api.
 
-    // Register "ApiFunction2" method as "your.api2"
-    api( "api_add your.api2", (Func&lt;object,object&gt;) ApiFunction2 );
-    
-    // Register "ApiFunction3" method as "your.api3"
-    api( "api_add your.api3", (Func&lt;string,object,object&gt;) ApiFunction3 );
+   // Register "ApiFunction2" method as "your.api2", that returns a string.
+   api( "api_add your.api2", (Func&lt;object,string&gt;) ApiFunction2 );
+   
+   // Register "ApiFunction3" method as "your.api3", that returns bool.
+   api( "api_add your.api3", (Func&lt;string,object,bool&gt;) ApiFunction3 );
 
 Name requirements:
 
@@ -70,6 +70,9 @@ Query api information.
 
 This action returns the [https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo MethodInfo] of a registered api.
 
+   // returns "ApiFunction2" following the api_add example
+   ( api( "api_info your.api2" ) as MethodInfo ).Name
+
 This can be used to find its name and the owning class, for example.
 In future version, more api information may be available through attributes.
 
@@ -82,19 +85,25 @@ Compatibility:
 
 List api actions.
 
-* Action : "api_info"
+* Action : "api_list"
 * Spec   : ""
 * Param  : null, string, or [https://docs.microsoft.com/en-us/dotnet/api/system.text.regularexpressions.regex Regex]
 * Return : IEnumerable&lt;string&gt;
 
 This action returns a list of api.
-Native api goes first (in order), then extensions (in no particular order).
+
+   // Find "*your.*" APIs
+   api( "api_list", "your." ) as IEnumerable<string>
+   // returns [ "your.api2", "your.api3" ]
 
 * Pass null to get full list.
 * Pass a string to get only ids containing the substring, case insensitive.
 * Pass a Regex to get only matching ids.
 
 Other parameters returns null.
+
+Native api goes first (in order), then extensions (in no particular order).
+All apis actions are returned in lowercase.
 
 If no matches, an empty enumerable will be returned.
 
@@ -113,27 +122,36 @@ Unregister an api extension.
 
 This action allows the owner of an extension to unregistered it.
 
+    // Remove registered APIs. Does not need original method.
+    api( "api_remove your.api2" );
+    api( "api_remove your.api3" );
+
 Compatibility:
 
 * Added in Modnix 2.
 
 == assembly ==
 
-Get the Assembly of a mod.
+Get the Assembly of a mod, the game, or a loader.
 
 * Action : "assembly"
 * Spec   : ""
 * Param  : null, string
 * Return : [https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly Assembly]
 
-This action get the Assembly of the given mod.
+This action get the Assembly of the given mod,
+if and only if the mod has been loaded.
 
-If param is null, the mod's own Assembly is returned.
-If param is "loader" or "modnix", the modnix mod loader Assembly is returned.
-If param is "ppml" or "phoenix point mod loader", the embedded PPML assembly is returned ''if'' it is loaded, otherwise null.
-If param is "game" or "phoenix point", the game's Assembly-CSharp is returned.
+   // Get a non-public game class for patching
+   ( api( "assembly", "game" ) as Assembly )?.GetType( "AmplitudeWebClient" )
 
-If a mod has multiple assemblies, the first one loaded will be returned.
+* If param is null, the mod's own Assembly is returned.
+* If param is "loader" or "modnix", the modnix mod loader Assembly is returned.
+* If param is "ppml" or "phoenix point mod loader", the embedded PPML assembly is returned ''if'' it is loaded, otherwise null.
+* If param is "game" or "phoenix point", the game's Assembly-CSharp is returned.
+
+If the mod has multiple assemblies, the first one loaded will be returned.
+If the mod has not been loaded or is not found, null will be returned.
 
 Compatibility:
 * ppml assembly supported since Modnix 2.3
@@ -147,16 +165,23 @@ Get all Assemblies of a mod.
 * Param  : null, string
 * Return : IEnumerable&lt;[https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly Assembly]&gt;
 
-This action get all Assembly of the given mod.
+This action get all Assembly of the given mod,
+if and only if the mod has been loaded.
 
-If param is null, the mod's own assemblies are returned.
-If param is "loader" or "modnix", the modnix mod loader Assembly is returned.
-If param is "ppml" or "phoenix point mod loader", the embedded PPML assembly is returned ''if'' it is loaded, otherwise null
-If param is "game" or "phoenix point", the game's Assembly-CSharp is returned, plus the embedded ppml if it is loaded.
+* If param is null, the mod's own assemblies are returned.
+* If param is "modnix", the modnix mod loader Assembly is returned.
+* If param is "ppml" or "phoenix point mod loader", the embedded PPML assembly is returned ''if'' it is loaded, otherwise null
+* If param is "loader", it returns the mod loader assembly and may be the PPML assembly.
+* If param is "game" or "phoenix point", the game's Assembly-CSharp is returned.
+
+If the mod has not been loaded, or if the mod has no assemblies, an empty enumerable will be returned.
+If the mod is not found, null will be returned.
 
 Compatibility:
 
-* ppml assembly supported since Modnix 2.3, for both "ppml" and "game".
+* "modnix" may also return ppml assembly before Modnix 3.0.
+* Mod not found will return empty enumeration before Modnix 3.0.
+* ppml assembly supported since Modnix 2.3, for "loader" and "ppml".
 * Added in Modnix 2.
 
 == config ==
