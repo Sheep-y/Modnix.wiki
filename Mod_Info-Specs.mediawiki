@@ -202,17 +202,17 @@ Suggestion:
 * -200 - High Priority
 * -300 - Very High Priority
 
-=== Requires ===
+=== Avoids ===
 
 * Type: AppVer&#91;&#93;
 * Default: null
-* Example: "sheepy.modnix_ppml02_compat"
-* Example: { Id: "Modnix", Min: "0.75", Max: "0.99" }
+* Example: "bright.new.mod"
+* Example: { Id: "Modnix", Min: "2", Max: "2" } // Modnix 2 used PPML 0.3
 * Example: &#91; "PPML", "Non-Modnix" &#93;
-* Example: &#91; "mod.first", { Id: "mod.second", Max: "2.99" } &#93;
+* Example: &#91; "mod.first", { Id: "PPML", Min: "0.3", Max: "0.3" } &#93;
 
-A list of requirements of this mod.
-If any requirement is not met, this mod will be disabled and not loaded.
+A list of mods that this mod would avoid.
+If any mod is found, this mod will be disabled and not loaded.
 
 The id may be a mod id (case-insensitive),
 or one of these special ids:
@@ -236,6 +236,29 @@ Min and Max are optional.
 If provided, each must be a valid Version,
 and are inclusive.
 
+=== Requires ===
+
+* Type: AppVer&#91;&#93;
+* Default: null
+* Example: "Sheepy.DebugConsole"
+* Example: { Id: "Modnix", Min: "0.75", Max: "0.99" }
+* Example: &#91; "PPML", "Non-Modnix" &#93;
+* Example: &#91; "mod.first", { Id: "mod.second", Max: "2.99" } &#93;
+
+A list of requirements of this mod.
+If any requirement is not met, this mod will be disabled and not loaded.
+
+The id may be a mod id (case-insensitive), or one of the special ids.
+See Avoids for list of special ids.
+
+Min and Max are optional.
+If provided, each must be a valid Version,
+and are inclusive.
+
+If there are multiple dependencies on the same mod,
+for example with different version ranges,
+any match are considered to match the mod. (An "or" condition).
+
 === Disables ===
 
 * Type: AppVer&#91;&#93;
@@ -247,6 +270,9 @@ and are inclusive.
 
 A list of mod to be disabled by this mod.
 All matched mods will be disabled, and your mod will be noted as the cause.
+
+The id may be a mod id (case-insensitive), or one of the special ids.
+See Avoids for list of special ids.
 
 Min and Max are optional.
 If provided, each must be a valid Version,
@@ -311,6 +337,26 @@ the mod loader will compare the field's value with a new instance of the type.
 If mismatch, a warning will be logged.
 This is to make sure the field will not be out of sync with the code,
 a bug that is bound to happen when the same code happens at two places.
+
+=== Flags ===
+
+* Type: string
+* Default: null
+* Example: "Library"
+
+This is a future fields reserved for use with Modnix 3.
+
+If this field is set, Modnix's mod manager will log a warning.
+
+=== Actions ===
+
+* Type: Dictionary< string, object >&#91;&#93;
+* Default: null
+* Example: { "Eval": "FirstDef( "guid" ).SetDamage( 20 )" }
+
+This is a future fields reserved for use with Modnix 3.
+
+If this field is set, Modnix's mod manager will log an error.
 
 == Dictionary Type ==
 

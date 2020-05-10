@@ -179,7 +179,7 @@ If the mod is not found, null will be returned.
 
 Compatibility:
 
-* "modnix" may also return ppml assembly before Modnix 2.3.2.
+* "modnix" may also return ppml assembly before Modnix 2.4.
 * Mod not found will return empty enumeration before Modnix 2.3.2.
 * ppml assembly supported since Modnix 2.3, for "loader" and "ppml".
 * Added in Modnix 2.
