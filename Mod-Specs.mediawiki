@@ -72,10 +72,8 @@ Mod collection is planned in the future, that allow one folder / zip to contain 
 
 == Config Files ==
 
-Mod configs are supported since Modnix 0.90.
-
-A mod_info may declare a DefaultConfig in mod_info before 2.0,
-or ConfigType since Modnix 2.0.
+Since Modnix 2, a mod_info may declare a ConfigType in mod_info,
+that points to a type in its DLL as the config class.
 
 Users may create and edit such a mod's config.
 The config file has the same name and path as the mod,
@@ -85,7 +83,7 @@ The file will be created in strict json format, without comment.
 When a mod initialiser takes a config or settings parameter,
 this config file will be read, or the default config will be used.
 
-Modnix 1.0 would ignore .conf files in a mod package,
+Modnix 1 would ignore .conf files in a mod package,
 in fear of overriding user changes on upgrade or reinstall.
 They are allowed since 2.0 to allow pre-configured mods.
 

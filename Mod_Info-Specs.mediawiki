@@ -327,11 +327,15 @@ a new instance of this Type by default.
 * Default: null
 * Example: { Config_Version : 2, Setting_A : "A", Setting_B : "B" }
 
-This is a legacy field supported by Modnix 1.
-It will be ignored when ConfigType is set.
+This is a legacy field for Modnix 1.
+Modnix 2 will ignore it when ConfigType is set,
+and Modnix 3 does not recognise it at all.
+
+Filling this field have a noticeable impact on mod_info parse time,
+especially for big or multi-level configs.
 Avoid this field except for Modnix 1 compatibility.
 
-Since Modnix 2, when this field is used without ConfigType,
+In Modnix 2, when this field is used without ConfigType,
 and a config type is provided through api,
 the mod loader will compare the field's value with a new instance of the type.
 If mismatch, a warning will be logged.
