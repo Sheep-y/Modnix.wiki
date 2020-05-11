@@ -53,9 +53,17 @@ It gives your mod a stable identity, easily referred to by Modnix and other mods
 * Default: null
 * Example: &#91;{ "Eval": "FirstDef( "guid" ).SetDamage( 20 )" }&#93;
 
-This is a future fields reserved for use with Modnix 3.
+Actions is a new modding system added in Modnix 3.
 
-If this field is set, Modnix's mod manager will log an error.
+DLL mods may expose the <code>ActionMod</code> method to support mod actions,
+which can be declared and edited in plain text mod_info.
+
+For example, the Scripting Library mod supports the Eval action,
+which is evaluated as C# code when the action is loaded.
+
+Setting this field will triggers an error in Modnix 2,
+because it was not supported.
+The mod's DLL parts would still be loaded, if any.
 
 === Author ===
 
@@ -242,9 +250,10 @@ If the mod has multiple effects, use the one with most impact.
 * Default: null
 * Example: "Library"
 
-This is a future fields reserved for use with Modnix 3.
+This is a new field added in Modnix 3.
 
-If this field is set, Modnix's mod manager will log a warning.
+Setting this field will trigger a warning in Modnix 2,
+and the flags will not take effect.
 
 === Id ===
 
