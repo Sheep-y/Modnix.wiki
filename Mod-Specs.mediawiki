@@ -66,9 +66,7 @@ Putting mod files at the root will result in a flatter folder structure, but is 
 The exception is PPDefModifier extensions, which must be packed in a "PPDefModifier" top-level folder.
 When Modnix sees it, the package will be extracted at mod root.
 
-.conf, .cs, .csproj files will ''not'' be extracted.
-.conf because it would overwrite user config, which user can reset through Modnix.
-.cs and .csproj because they are source code.
+.cs, .csproj, and .sln files will ''not'' be extracted because they are source code.
 
 Mod collection is planned in the future, that allow one folder / zip to contain multiple pre-configured mods.
 
