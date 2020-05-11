@@ -23,46 +23,6 @@ Ways to find folders in mod code, by [[DLL API Specs|API]] and .Net:
 : api( "dir", "game" )?.ToString()
 ; Path.GetDirectoryName( Process.GetCurrentProcess().MainModule?.FileName )
 
-
-== Phases ==
-
-A DLL Mod may be loaded and called at these phases.
-Write a public method with the same name as the phase,
-and it will be called at that phase.
-
-Mod within the same phase will be processed and loaded by their LoadIndex (,
-then by their 
-
-# By the mod's LoadIndex, smaller index first, then
-# By the mod's normalised Id, lower ASCII and shorter first, then
-# By the mod's version, higher version first, then
-# By the mod's last modified time, latest first, then
-# By the mod's path, lower ASCII and shorter first, then
-# By order of adding.
-
-Only the mod file is checked; sub-mods and mod dlls are not checked for ordering.
-
-=== SplashMod ===
-
-Called very early, just after main assemblies are loaded, before logos.
-Saves have not been scanned and most game data are unavailable.
-
-Technically, triggers at the end of first call of <code>Cinemachine.CinemachineBrain.OnEnable</code>.
-
-=== MainMod ===
-
-Called after basic assets are loaded, before the hottest year cinematic.
-Virtually the same time as PPML.
-
-PPML mods are also loaded at this phase.
-Init goes first, then Initialize, then MainMod.
-
-Technically, triggers at the end of the first call of <code>PhoenixPoint.Common.Game.MenuCrt</code>,
-'''after''' the SplashMod phase.
-Modnix loads right before the call returns, while PPML 0.1 loads right after the call returns.
-PPML 0.2 and 0.3 triggers somewhere between SplashMod and MainMod,
-but are merged with PPMK for simplicity.
-
 == Method Detection ==
 
 All public methods of top level public classes in a parsed dll

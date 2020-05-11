@@ -1,0 +1,52 @@
+This information is for mod authors.
+
+== Phases ==
+
+A mod may be loaded and called at these phases in the game.
+
+Many more phases are planned in Modnix 3, to allow mods to opt-in to late loads.
+
+=== SplashMod ===
+
+Called very early, just after main assemblies are loaded, before logos.
+Saves have not been scanned, and most game data should be unavailable.
+
+Mods should be careful to not touch more game data and/or classes than necessary,
+to avoid accidentally triggering out-of-order data loading.
+
+Technically, triggers at the end of first call of <code>Cinemachine.CinemachineBrain.OnEnable</code>.
+
+=== MainMod ===
+
+Called after basic assets are loaded, before the hottest year cinematic.
+Virtually the same time as PPML.
+
+PPML mods are also loaded at this phase.
+Init goes first, then Initialize, then MainMod.
+
+Technically, triggers at the end of the first call of <code>PhoenixPoint.Common.Game.MenuCrt</code>,
+'''after''' the SplashMod phase.
+Modnix loads right before the call returns, while PPML 0.1 loads right after the call returns.
+PPML 0.2 and 0.3 triggers somewhere between SplashMod and MainMod,
+but are merged here for simplicity.
+
+== Load Order ==
+
+When mod loader initiates, the Mods folder is scanned for mods.
+Qualified dlls and their embedded mod_info will be parsed with Cecil,
+without loading their code into memory.
+This make sure disabled mods won't cause a conflict or crash.
+
+All mods are enabled by default, and resolved in six steps:
+
+# Sort - All enabled mods are sorted by LoadIndex, then by normalised Id, then by path.
+# Manual - Manually disabled mods are disabled.
+# Duplicates - Mods with same normalised Ids are disabled leaving only the latest version.
+## Requires - Mods with unmet requirements are disabled.
+## Avoids - Mods that avoids other mods are processed. If any mod to avoid is found, the mod will disable itself.
+## Disables - Mods that disables other mods are processed. If the mod is later disabled, these mods will not be restored.
+
+Requires > Avoids > Disables happen in a resolve loop.
+They will re-run in this order until no mods are disabled, up to 20 loops.
+
+Mods that survives will be loaded when and only when the game reaches the phase they mod.
