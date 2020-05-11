@@ -12,19 +12,16 @@ Embedding mod info in a dll can keep file count low and easy to manage,
 and prevents most users from modifying (and breaking) it.
 When embedded, the file may be placed at any path, e.g. at the project's root or in the Properties folder.
 
-All fields are optional, but <code>Id</code> is *strongly* advised.
-It gives your mod a stable identity, easily referred to by Modnix and other mods.
-
 == Container ==
 
 mod_info is one big object, js style, optionally wrapped by a pair of brackets.
-JavaScript comments *allowed*.
+JavaScript comments ''allowed''.
 Field names may be unquoted and are case-insensitive.
 Field order does not matter.
 Unknown fields are ignored.
 Incompatible values and syntax errors will abort the whole file.
 
-The content ''must be'' encoded in '''UTF-8''' without BOM.
+The content should be encoded in UTF-8.
 Since Modnix 2.0, other Unicode with Byte Order Mark are also allowed.
 
 === Example ===
@@ -47,104 +44,18 @@ Since Modnix 2.0, other Unicode with Byte Order Mark are also allowed.
 
 == Fields ==
 
-If you look at source code, you may find undocumented fields.
-Do not use them.  They are not finalised and may change in the future.
+All fields are optional, but <code>Id</code> is '''strongly''' advised.
+It gives your mod a stable identity, easily referred to by Modnix and other mods.
 
-=== Id ===
+=== Actions ===
 
-* Type: string
-* Default: File name without extension, or name of containing folder if file is mod_info
-* Example: "sheepy.modnix_ppml02_compat"
-
-Id is used to identify your mod.
-
-Other mods can query you or refer to you using this id.
-If there are multiple mods with same Id, all will be disabled except the latest one.
-
-Id is case-insensitive, and must ''not'' be a reserved id:
-
-* Modnix
-* NonModnix
-* Non-Modnix
-* PhoenixPoint
-* Phoenix Point
-* PPML
-* PPML+
-* PhoenixPointModLoader
-* Phoenix Point Mod Loader
-
-Mods that use any of these Ids will be ignored.
-
-=== Version ===
-
-* Type: Version
-* Default: "File Version" if dll, otherwise 0.0
-* Example: "1.2.3.4"
-* Example: 12
-* Example: 12.4
-* Example: "1.0.55723"
-
-Version is displayed to users, and may be queried and depended on by other mods.
-
-Version must be one to four positive integers joined by dots.
-See [https://docs.microsoft.com/en-us/dotnet/api/system.version System.Version] for what the number means and how versions are compared.
-
-=== Name ===
-
-* Type: Dictionary (Multilingual)
-* Default: "Title" if dll, or same as Id
-
-Fill this field to display mod name to mod user.
-
-=== Lang ===
-
-* Type: string&#91;&#93;
-* Values: "en", "de", "es", "fr", "it", "pl", "ru", "zh", "*", "-",
+* Type: Dictionary< string, object >&#91;&#93;
 * Default: null
-* Example: "*"
-* Example: &#91; "en", "de" &#93;
+* Example: &#91;{ "Eval": "FirstDef( "guid" ).SetDamage( 20 )" }&#93;
 
-Fill this field to display supported game language(s) to mod user.
+This is a future fields reserved for use with Modnix 3.
 
-"-" means mod is language-independent (no text).
-"*" means all official languages are translated.
-
-=== Duration ===
-
-* Type: string
-* Values: "temp", "newgame", "dlc", "perm"
-* Default: null
-
-Fill this field to declare how the mod affect campaign and save games.
-
-In order of least to most impact:
-
-; temp
-: This mean the mod only have temporary effects, and is not expected to impact save games.
-: New and existing campaigns may be saved with this mod on, and the save can be loaded when this mod is absent without any side effects.
-: Example: No ambush, Weapon damage tuning, Full mutation
-; newgame
-: This mean the mod only applies on game start, like a new game option.
-: After a campaign is started with this mod on, its save can be loaded when this mod is absent without any side effects.
-: Example: Random site location / equipment
-; dlc
-: This mean the mod only applies to new campaign, like a dlc.
-: If a campaign is started with this mod on, its saves may fail to load when this mod is absent, or loaded with serious side effects.
-: A mod should not claims to be dlc-like if it applies itself to existing campaigns.
-; perm
-: This mean the mod will taint existing campaign and save games made with it.
-: If any campaigns is saved with this mod on, the save may fails to load when this mod is absent, or loaded with serious side effects.
-: Example: New equipments, Weapon clip adjustment, Aeroplane capacity expansion.
-
-If the mod's effect varies by config, use the default.
-If the mod has multiple effects, use the one with most impact.
-
-=== Description ===
-
-* Type: Dictionary (Multilingual)
-* Default: "Description" if dll, or same as Id
-
-Fill this field to display mod description to mod user.
+If this field is set, Modnix's mod manager will log an error.
 
 === Author ===
 
@@ -152,55 +63,6 @@ Fill this field to display mod description to mod user.
 * Default: "Company" if dll, or same as Id
 
 Fill this field to display mod author(s) to mod user.
-
-=== Url ===
-
-* Type: Dictionary (Freestyle)
-* Default: null
-* Example: "https://sheepy.example.com/phoenixpt/hello_world_mod"
-* Example: { GitHub: "https://github.com/...", Nexus: "https://nexusmods.com/..." }
-
-Fill this field to display links to mod user.
-Keys will not be translated.
-
-=== Contact ===
-
-* Type: Dictionary (Freestyle)
-* Default: null
-* Example: "sheepy@example.com"
-* Example: { Email: "sheepy@example.com", Nexus: "https://..." }
-
-Fill this field to display contact information to mod user.
-
-Contact are currently displayed as text, but may be linkified in future release.
-
-=== Copyright ===
-
-* Type: Dictionary (Multilingual)
-* Default: "Copyright" if dll, or null
-
-Fill this field to display copyright to mod user.
-
-=== LoadIndex ===
-
-* Type: signed int32
-* Default: 0
-* Example: 50
-
-The load order of this mod.
-
-Mods with a lower index are processed and loaded first in a phase,
-and vice versa.
-
-Suggestion:
-
-* 300 - Very Low Priority
-* 200 - Low Priority
-* 100 - Below Average
-* 0 - Normal
-* -100 - Above Average
-* -200 - High Priority
-* -300 - Very High Priority
 
 === Avoids ===
 
@@ -236,28 +98,73 @@ Min and Max are optional.
 If provided, each must be a valid Version,
 and are inclusive.
 
-=== Requires ===
+=== ConfigType ===
 
-* Type: AppVer&#91;&#93;
+* Type: string
 * Default: null
-* Example: "Sheepy.DebugConsole"
-* Example: { Id: "Modnix", Min: "0.75", Max: "0.99" }
-* Example: &#91; "PPML", "Non-Modnix" &#93;
-* Example: &#91; "mod.first", { Id: "mod.second", Max: "2.99" } &#93;
+* Example: "Sheepy.HelloWorldMod.ModConfig"
 
-A list of requirements of this mod.
-If any requirement is not met, this mod will be disabled and not loaded.
+This is the Type that Modnix uses to create, reset, and load your mod's configuration.
+It must be the fullname (with namespace), and it will round trip to and from json.
 
-The id may be a mod id (case-insensitive), or one of the special ids.
-See Avoids for list of special ids.
+When a config read is requested,
+the mod's dll will be scanned for the type.
+The first match will be used for the whole mod.
 
-Min and Max are optional.
-If provided, each must be a valid Version,
-and are inclusive.
+If config file does not exist,
+a new instance of this type will be used as the default value.
+This also happens when the default value is explicitly requested,
+such as when a user resets config to default.
 
-If there are multiple dependencies on the same mod,
-for example with different version ranges,
-any match are considered to match the mod. (An "or" condition).
+If config file does exist, it will be read as text.
+If requested through api, the text will be deserialised into
+a new instance of this Type by default.
+
+=== Contact ===
+
+* Type: Dictionary (Freestyle)
+* Default: null
+* Example: "sheepy@example.com"
+* Example: { Email: "sheepy@example.com", Nexus: "https://..." }
+
+Fill this field to display contact information to mod user.
+
+Contact are currently displayed as text, but may be linkified in future release.
+
+=== Copyright ===
+
+* Type: Dictionary (Multilingual)
+* Default: "Copyright" if dll, or null
+
+Fill this field to display copyright to mod user.
+
+=== DefaultConfig ===
+
+* Type: object
+* Default: null
+* Example: { Config_Version : 2, Setting_A : "A", Setting_B : "B" }
+
+This is a legacy field for Modnix 1.
+Modnix 2 will ignore it when ConfigType is set,
+and Modnix 3 does not recognise it at all.
+
+Filling this field have a noticeable impact on mod_info parse time,
+especially for big or multi-level configs.
+Avoid this field except for Modnix 1 compatibility.
+
+In Modnix 2, when this field is used without ConfigType,
+and a config type is provided through api,
+the mod loader will compare the field's value with a new instance of the type.
+If mismatch, a warning will be logged.
+This is to make sure the field will not be out of sync with the code,
+a bug that is bound to happen when the same code happens at two places.
+
+=== Description ===
+
+* Type: Dictionary (Multilingual)
+* Default: "Description" if dll, or same as Id
+
+Fill this field to display mod description to mod user.
 
 === Disables ===
 
@@ -299,48 +206,35 @@ If entry points are not specified, the dll will be scanned for initialisers.
 Method names much match a mod loading phase, case-sensitive.
 See [[Mod Specs]] for a list of phases.
 
-=== ConfigType ===
+=== Duration ===
 
 * Type: string
+* Values: "temp", "newgame", "dlc", "perm"
 * Default: null
-* Example: "Sheepy.HelloWorldMod.ModConfig"
 
-This is the Type that Modnix uses to create, reset, and load your mod's configuration.
-It must be the fullname (with namespace), and it will round trip to and from json.
+Fill this field to declare how the mod affect campaign and save games.
 
-When a config read is requested,
-the mod's dll will be scanned for the type.
-The first match will be used for the whole mod.
+In order of least to most impact:
 
-If config file does not exist,
-a new instance of this type will be used as the default value.
-This also happens when the default value is explicitly requested,
-such as when a user resets config to default.
+; temp
+: This mean the mod only have temporary effects, and is not expected to impact save games.
+: New and existing campaigns may be saved with this mod on, and the save can be loaded when this mod is absent without any side effects.
+: Example: No ambush, Weapon damage tuning, Full mutation
+; newgame
+: This mean the mod only applies on game start, like a new game option.
+: After a campaign is started with this mod on, its save can be loaded when this mod is absent without any side effects.
+: Example: Random site location / equipment
+; dlc
+: This mean the mod only applies to new campaign, like a dlc.
+: If a campaign is started with this mod on, its saves may fail to load when this mod is absent, or loaded with serious side effects.
+: A mod should not claims to be dlc-like if it applies itself to existing campaigns.
+; perm
+: This mean the mod will taint existing campaign and save games made with it.
+: If any campaigns is saved with this mod on, the save may fails to load when this mod is absent, or loaded with serious side effects.
+: Example: New equipments, Weapon clip adjustment, Aeroplane capacity expansion.
 
-If config file does exist, it will be read as text.
-If requested through api, the text will be deserialised into
-a new instance of this Type by default.
-
-=== DefaultConfig ===
-
-* Type: object
-* Default: null
-* Example: { Config_Version : 2, Setting_A : "A", Setting_B : "B" }
-
-This is a legacy field for Modnix 1.
-Modnix 2 will ignore it when ConfigType is set,
-and Modnix 3 does not recognise it at all.
-
-Filling this field have a noticeable impact on mod_info parse time,
-especially for big or multi-level configs.
-Avoid this field except for Modnix 1 compatibility.
-
-In Modnix 2, when this field is used without ConfigType,
-and a config type is provided through api,
-the mod loader will compare the field's value with a new instance of the type.
-If mismatch, a warning will be logged.
-This is to make sure the field will not be out of sync with the code,
-a bug that is bound to happen when the same code happens at two places.
+If the mod's effect varies by config, use the default.
+If the mod has multiple effects, use the one with most impact.
 
 === Flags ===
 
@@ -352,15 +246,118 @@ This is a future fields reserved for use with Modnix 3.
 
 If this field is set, Modnix's mod manager will log a warning.
 
-=== Actions ===
+=== Id ===
 
-* Type: Dictionary< string, object >&#91;&#93;
+* Type: string
+* Default: File name without extension, or name of containing folder if file is mod_info
+* Example: "sheepy.modnix_ppml02_compat"
+
+Id is used to identify your mod.
+
+Other mods can query you or refer to you using this id.
+If there are multiple mods with same Id, all will be disabled except the latest one.
+
+Id is case-insensitive, and must ''not'' be a reserved id:
+
+* Modnix
+* NonModnix
+* Non-Modnix
+* PhoenixPoint
+* Phoenix Point
+* PPML
+* PPML+
+* PhoenixPointModLoader
+* Phoenix Point Mod Loader
+
+Mods that use any of these Ids will be ignored.
+
+=== Lang ===
+
+* Type: string&#91;&#93;
+* Values: "en", "de", "es", "fr", "it", "pl", "ru", "zh", "*", "-",
 * Default: null
-* Example: { "Eval": "FirstDef( "guid" ).SetDamage( 20 )" }
+* Example: "*"
+* Example: &#91; "en", "de" &#93;
 
-This is a future fields reserved for use with Modnix 3.
+Fill this field to display supported game language(s) to mod user.
 
-If this field is set, Modnix's mod manager will log an error.
+"-" means mod is language-independent (no text).
+"*" means all official languages are translated.
+
+=== LoadIndex ===
+
+* Type: signed int32
+* Default: 0
+* Example: 50
+
+The load order of this mod.
+
+Mods with a lower index are processed and loaded first in a phase,
+and vice versa.
+
+Suggestion:
+
+* 300 - Very Low Priority
+* 200 - Low Priority
+* 100 - Below Average
+* 0 - Normal
+* -100 - Above Average
+* -200 - High Priority
+* -300 - Very High Priority
+
+=== Name ===
+
+* Type: Dictionary (Multilingual)
+* Default: "Title" if dll, or same as Id
+
+Fill this field to set the mod name displayed to end user.
+
+=== Requires ===
+
+* Type: AppVer&#91;&#93;
+* Default: null
+* Example: "Sheepy.DebugConsole"
+* Example: { Id: "Modnix", Min: "0.75", Max: "0.99" }
+* Example: &#91; "PPML", "Non-Modnix" &#93;
+* Example: &#91; "mod.first", { Id: "mod.second", Max: "2.99" } &#93;
+
+A list of requirements of this mod.
+If any requirement is not met, this mod will be disabled and not loaded.
+
+The id may be a mod id (case-insensitive), or one of the special ids.
+See Avoids for list of special ids.
+
+Min and Max are optional.
+If provided, each must be a valid Version,
+and are inclusive.
+
+If there are multiple dependencies on the same mod,
+for example with different version ranges,
+any match are considered to match the mod. (An "or" condition).
+
+=== Url ===
+
+* Type: Dictionary (Freestyle)
+* Default: null
+* Example: "https://sheepy.example.com/phoenixpt/hello_world_mod"
+* Example: { GitHub: "https://github.com/...", Nexus: "https://nexusmods.com/..." }
+
+Fill this field to display links to mod user.
+Keys will not be translated.
+
+=== Version ===
+
+* Type: Version
+* Default: "File Version" if dll, otherwise 0.0
+* Example: "1.2.3.4"
+* Example: 12
+* Example: 12.4
+* Example: "1.0.55723"
+
+Version is displayed to users, and may be queried and depended on by other mods.
+
+Version must be one to four positive integers joined by dots.
+See [https://docs.microsoft.com/en-us/dotnet/api/system.version System.Version] for what the number means and how versions are compared.
 
 == Dictionary Type ==
 
