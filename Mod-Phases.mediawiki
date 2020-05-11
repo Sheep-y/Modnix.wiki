@@ -11,8 +11,11 @@ Many more phases are planned in Modnix 3, to allow mods to opt-in to late loads.
 Called very early, just after main assemblies are loaded, before logos.
 Saves have not been scanned, and most game data should be unavailable.
 
-Mods should be careful to not touch more game data and/or classes than necessary,
+SplashMods should be careful and refer to only the minimal game data and/or classes that is necessary,
 to avoid accidentally triggering out-of-order data loading.
+This includes all fields declared by the mod class loaded by SplashMod.
+
+In short, if you do not need SplashMod, do NOT declare SplashMod.
 
 Technically, triggers at the end of first call of <code>Cinemachine.CinemachineBrain.OnEnable</code>.
 
