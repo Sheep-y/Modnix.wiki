@@ -12,7 +12,7 @@ For details see Libraries section, at the end of this page.
 Mods may be placed in a various of locations,
 usually in their own subfolder under the Mods folder.
 
-Ways to find folders in mod code, by [[DLL API Specs|API]] and .Net:
+Ways to find folders in mod code, by [[API Specs|API]] and .Net:
 
 ; Mod folder, e.g. C:\...\Mods\MyMod-1-2\MyMod
 : api( "dir" )?.ToString()
@@ -56,7 +56,7 @@ Second param (object) and result (object) varies by action.
 
 The api can be used to log messages, read mod configs,
 query game version, get mod list, and even to register your own extensions.
-See [[DLL API Specs]] for details.
+See [[API Specs]] for details.
 
 == Libraries ==
 

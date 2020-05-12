@@ -80,7 +80,7 @@ Add this method to your class.  You will need to add Harmony to using directives
 
 This method will be called by Modnix when the game launch.
 It asks Harmony to find and apply all patches in your mod, which we will create soon,
-and then [[DLL API Specs#log|log]] a verbose level message.
+and then [[API Specs#log|log]] a verbose level message.
 
 If you want to be compatible with PPML, use this code instead:
 
@@ -196,7 +196,7 @@ If the steps are correct, and there are no typos, the mod info will be displayed
 Modnix make it easy to configure a mod.  It takes only three steps:
 
 # Create a config class and add to mod.
-# [[DLL API Specs#config|Read config]] with api.
+# [[API Specs#config|Read config]] with api.
 # Add config class [[Mod_Info Specs#ConfigType|to mod_info]].
 
 All public fields of the config class will be saved and read.

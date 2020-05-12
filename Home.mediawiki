@@ -32,6 +32,6 @@ and provide useful APIs such as dumping Unity's component tree-->.
 * [[Mod Types]]
 * [[Mod Specs]]
 ** [[DLL Specs]]
-** [[DLL API Specs]]
+** [[API Specs]]
 ** [[Mod_Info Specs]]
 * [[C# Programming]]
