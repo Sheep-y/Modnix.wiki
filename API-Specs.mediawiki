@@ -62,6 +62,14 @@ Parameter requirements:
 * If two parameters, the first must be string or object.
 * The last parameter must be object.
 
+The registered methods do not have to catch Exceptions.
+Thrown exceptions will be caught, logged (may be), and returned.
+The method may also directly return an Exception for the same effect.
+
+Real example:
+The Scripting Library mod [https://github.com/Sheep-y/PhoenixPt-Mods/blob/master/Utilities/ScriptingLibrary/ScriptingExt.cs registers the "eval.cs" API] for evaluating C# scripts,
+and [https://github.com/Sheep-y/PhoenixPt-Mods/blob/master/Utilities/ScriptingLibrary/DataCache.cs the pp.def / pp.defs] API] for looking up game data by guid, name, path, or type.
+
 Compatibility:
 
 * Zero input parameter is allowed since Modnix 2.5.
