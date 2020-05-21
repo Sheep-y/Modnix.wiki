@@ -36,7 +36,7 @@ Register an api extension.
 
 * Action : "api_add"
 * Spec   : Name of api to add.
-* Param  : Func&lt;object,object&gt; or Func&lt;string,object,object&gt;
+* Param  : Delegate
 * Return : true on success
 
 This action registers an api, allowing it to be called by other mods like a Modnix api.
@@ -53,8 +53,19 @@ Name requirements:
 * Must contain at least a dot / period.
 * Must not contain space.
 
+Parameter requirements:
+
+* Must be a Delegate, such as Func, Action, or Predicate.
+* Backing method must be static and non-abstract.
+* May have 0 to 2 input parameters, and must not be in, out, or ref.
+* May return void or any type.
+* If two parameters, the first must be string or object.
+* The last parameter must be object.
+
 Compatibility:
 
+* Zero input parameter is allowed since Modnix 2.5.
+* Non-static / abstract methods disablled since Modnix 2.5.
 * Return value may be void or value type since Modnix 2.3, and can use compatible Action/Predicate.
 * Name must not contain space since Modnix 2.2.
 * Added in Modnix 2.

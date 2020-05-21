@@ -2,9 +2,20 @@ This information is for mod authors.
 
 == Phases ==
 
-A mod may be loaded and called at these phases in the game.
+A mod may be loaded and called at various phases of the game.
 
-Many more phases are planned in Modnix 3, to allow mods to opt-in to late loads.
+The phases are loosely grouped into a few types:
+
+* Init, Initialize, and MainMod are legacy hooks.
+* HomeMod, HomeOnShow, HomeOnHide, GameMod, GameOnShow, GameOnHide, GeoscapeMod, GeoscapeOnShow, GeoscapeOnHide, TacticalMod, TacticalOnShow, and TacticalOnHide are added in Modnix 3.
+* SplashMod is neither, and will always be called when exists.
+* ActionMod and UnloadMod are special and may be called at any phase or out of phase.
+
+If a DLL mod is hooked to ''any'' Modnix 3 phases,
+its legacy phases will ''not'' be called.
+
+Otherwise, the last of the legacy hooks will be called.
+e.g. If a mod has both Init and MainMod, MainMod will be called.
 
 === SplashMod ===
 
@@ -27,11 +38,64 @@ Virtually the same time as PPML.
 PPML mods are also loaded at this phase.
 Init goes first, then Initialize, then MainMod.
 
+MainMod is considered legacy; it allow mods to take advantage of new phases while staying
+backward compatible with Modnix 2.x and below.
+New mods may implement HomeMod for roughly the same effect, but most should move to
+GameMod, TacticalMod, or GeoscapeMod which speed up game launch.
+
 Technically, triggers at the end of the first call of <code>PhoenixPoint.Common.Game.MenuCrt</code>,
 '''after''' the SplashMod phase.
 Modnix loads right before the call returns, while PPML 0.1 loads right after the call returns.
 PPML 0.2 and 0.3 triggers somewhere between SplashMod and MainMod,
 but are merged here for simplicity.
+
+=== HomeMod ===
+
+Called before the home screen is loaded.
+Mods that need to modify the home screen / main menu should use this phase.
+
+This phase only triggers once.  Subsequence return to the home screen will not re-run the phase.
+Use OnShow/OnHide for repeated triggers.
+
+=== GameMod ===
+
+Called before a game is loaded, whether Geoscape or Tactical.  New game included.
+Mods that modify both side of the game should use this phase.
+
+This phase only triggers once.  Subsequence loads will not re-run the phase.
+Use OnShow/OnHide for repeated triggers.
+
+=== GeoscapeMod ===
+
+Called before a Geoscape game is loaded,
+whether new game, direct load, or returning from tactical missions.
+Mods that modify the geoscape side of the game should use this phase.
+
+This phase only triggers once.  Subsequence loads will not re-run the phase.
+Use OnShow/OnHide for repeated triggers.
+
+=== TacticalMod ===
+
+Called the first time a Tactical game is loaded,
+whether a direct load or a new tactical mission.
+Mods that modify the tactical side of the game should use this phase.
+
+This phase only triggers once.  Subsequence loads will not re-run the phase.
+Use OnShow/OnHide for repeated triggers.
+
+=== OnShow/OnHide ===
+
+OnShow and OnHide phases are triggered after/before the loading screen that enters/exits the relevant phase.
+They may be triggered multiple times with each transition.
+
+* HomeOnShow - Triggered when home screen is shown on screen.  The screen is loaded and preped.
+* HomeOnHide - Triggered when home screen switches to loading screen.
+* GameOnShow - Triggered when either Geoscape or Tactical game is show on screen.
+* GeosacpeOnShow - Triggered when a Geoscape game is show on screen, after GameOnShow.
+* GeosacpeOnHide - Triggered when a Geoscape game switches to loading screen, before GameOnHide.
+* TacticalOnShow - Triggered when a Tactical game is show on screen, after GameOnShow.
+* TacticalOnHide - Triggered when a Tactical game switches to loading screen, before GameOnHide.
+* GameOnHide - Triggered when either Geoscape or Tactical game switches to loading screen.
 
 == Load Order ==
 
@@ -48,8 +112,10 @@ All mods are enabled by default, and resolved in six steps:
 ## Requires - Mods with unmet requirements are disabled.
 ## Avoids - Mods that avoids other mods are processed. If any mod to avoid is found, the mod will disable itself.
 ## Disables - Mods that disables other mods are processed. If the mod is later disabled, these mods will not be restored.
+## Validate - Mods that have no recognised contents are disabled. (Since Modnix 3)
 
-Requires > Avoids > Disables happen in a resolve loop.
-They will re-run in this order until no mods are disabled, up to 20 loops.
+Requires > Avoids > Disables > Validate happen in a resolve loop.
+If a mod is disabled during any step, the loop will restart after the step finishes.
+The steps will re-run in this order until no mods are disabled, up to 30 loops.
 
-Mods that survives will be loaded when and only when the game reaches the phase they mod.
+Mods that survive will be loaded when and only when the game reaches the phase they mod.
