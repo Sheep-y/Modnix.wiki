@@ -19,13 +19,16 @@ First parameter is the action and an optional specifier,
 while second parameter and return value varies by action.
 The name does not matter, but should contains "api" for future compatibility.
 
-The api should never throw exception.
-When it runs into issues, it will log the problem and return null.
-It is planned that the api will return the Exception (instead of null) starting from Modnix 3.
-
 Do ''not'' put the api parameter in <code>Init()</code> or <code>Initialize()</code>.
-PPML does not expect it, and may fail to run, even if it is default to null.
+PPMLs do not expect it, and may fail to run, even if it defaults to null.
 (Default parameter does not work this way.)
+
+The api should never throw exception.
+When it runs into issues, it will log the problem and return null (Modnix 1/2)
+or an Exception object (Modnix 3+).
+
+Since Modnix 2.5, api calls may be prefixed with '@' or vertical tab '\v' to suppress error logging.
+The first is PHP syntax, while the second is backward compatible with old Modnix.
 
 All native APIs listed here are thread-safe.
 Extensions added by mods may or may not be thread-safe.
@@ -73,7 +76,7 @@ and [https://github.com/Sheep-y/PhoenixPt-Mods/blob/master/Utilities/ScriptingLi
 Compatibility:
 
 * Zero input parameter is allowed since Modnix 2.5.
-* Non-static / abstract methods disablled since Modnix 2.5.
+* Non-static/abstract methods and in/out/ref param disablled since Modnix 2.5.
 * Return value may be void or value type since Modnix 2.3, and can use compatible Action/Predicate.
 * Name must not contain space since Modnix 2.2.
 * Added in Modnix 2.
@@ -92,8 +95,7 @@ This action returns the [https://docs.microsoft.com/en-us/dotnet/api/system.refl
    // returns "ApiFunction2" following the api_add example
    ( api( "api_info your.api2" ) as MethodInfo ).Name
 
-This can be used to find its name and the owning class, for example.
-In future version, more api information may be available through attributes.
+This can be used to find its name, owning class, return type etc.
 
 Compatibility:
 
@@ -121,7 +123,7 @@ This action returns a list of api.
 
 Other parameters returns null.
 
-Native api goes first (in order), then extensions (in no particular order).
+Native api goes first (in alphabetic order), then extensions (in no particular order).
 All apis actions are returned in lowercase.
 
 If no matches, an empty enumerable will be returned.
@@ -189,7 +191,7 @@ if and only if the mod has been loaded.
 
 * If param is null, the mod's own assemblies are returned.
 * If param is "modnix", the modnix mod loader Assembly is returned.
-* If param is "ppml" or "phoenix point mod loader", the embedded PPML assembly is returned ''if'' it is loaded, otherwise null
+* If param is "ppml" or "phoenix point mod loader", the embedded PPML assembly is returned ''if'' it is loaded, otherwise null.
 * If param is "loader", it returns the mod loader assembly and may be the PPML assembly.
 * If param is "game" or "phoenix point", the game's Assembly-CSharp is returned.
 
@@ -215,6 +217,7 @@ Read config text or object from this mod's config file.
 For "delete", "save", and "write", see below.
 
 For the rest, this action will read config and shape it into the provided Type or object.
+The default type is specified by mod_info.js's ConfigType field.
 
    api( "config", null ); // Read config as json and return an instance of ConfigType or JObject
    api( "config", new ModConf() ); // Read config as json, update the given ModConf instance, and return it.
@@ -243,7 +246,7 @@ Delete this mod's config file.
 * Action : "config"
 * Spec   : "delete"
 * Param  : null
-* Return : A [https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.task Task] that completes when the config is written.
+* Return : true, after config is deleted
 
 If the mod has a config file, it will be deleted and return "true".
 If there is no config file, it will return "false".
@@ -293,7 +296,7 @@ Parameter is case-insensitive.
 
 * null - return full directory path of the calling mod.
 * "mods_root" - return Mods folder.
-* "loader", "modnix" - return folder of Modnix.
+* "loader", "modnix" - return folder of Modnix Loader (game code folder).
 * "game", "phoenix point", "phoenix point" - return game folder.
 * other string - find mod by id and return its directory, or null if not found.
 
@@ -328,7 +331,7 @@ A note will be logged before the flush and the param, if any, will be included a
 Technically, except for "flush", the api only check the first character of the spec.
 i.e. "log w" is the same as "log warn" and "log warning".
 
-For serious logging, the logger action provides more control and can be more efficient.
+For high throughput logging, the logger action provides more control and is more efficient.
 
 Compatibility:
 
@@ -412,7 +415,7 @@ Parameter is case-insensitive.
 
 * null - return file path of the calling mod.
 * "mods_root" - return mod folder.
-* "loader", "modnix" - return file path of Modnix.
+* "loader", "modnix" - return file path of Modnix Loader.
 * "game", "phoenix point", "phoenix point" - return file path of game exe.
 * other string - find mod by id and return its file path, or null if not found.
 
@@ -427,8 +430,8 @@ Compatibility:
 * Param  : null
 * Return : true
 
-Log a stacktrace with the specified log level,
-or "information" if unspecified.
+Log a stacktrace at the specified log level,
+default to "information".
 
 Compatibility:
 
