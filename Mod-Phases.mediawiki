@@ -2,19 +2,27 @@ This information is for mod authors.
 
 == Phases ==
 
-A mod may be loaded and called at various phases of the game.
+A mod may be loaded and called at various phases of the game, in this order:
+
+# SplashMod - after assemblies are loaded, before logos (once).
+# Init, Initialize, MainMod, HomeMod - between "hottest year" and first loading screen, in this order (once each).
+# HomeOnShow - Before Main Menu is displayed (repeated).
+# HomeOnHide - When Main Menu switches to a loading screen (repeated).
+# GameMod, then GeoscapeMod / TacticalMod - When a game is loaded, including new campaign (once each).
+# GameOnShow, then GeosacpeOnShow / TacticalOnShow - When the game come out from loading screen (repeated).
+# GeosacpeOnHide / TacticalOnHide, then GameOnHide - When the game switches to a loading screen (repeated).
 
 The phases are loosely grouped into a few types:
 
-* Init, Initialize, and MainMod are legacy hooks.
-* HomeMod, HomeOnShow, HomeOnHide, GameMod, GameOnShow, GameOnHide, GeoscapeMod, GeoscapeOnShow, GeoscapeOnHide, TacticalMod, TacticalOnShow, and TacticalOnHide are added in Modnix 3.
-* SplashMod is neither, and will always be called when exists.
+* Init, Initialize, and MainMod are '''legacy''' phases.
+* HomeMod, HomeOnShow, HomeOnHide, GameMod, GameOnShow, GameOnHide, GeoscapeMod, GeoscapeOnShow, GeoscapeOnHide, TacticalMod, TacticalOnShow, and TacticalOnHide are '''Modnix 3''' phases.
+* SplashMod is neither, and is always called once when the game is launched.
 * ActionMod and UnloadMod are special and may be called at any phase or out of phase.
 
-If a DLL mod is hooked to ''any'' Modnix 3 phases,
-its legacy phases will ''not'' be called.
+If a DLL mod is hooked to ''any'' '''Modnix 3''' phases,
+its '''legacy''' phases will ''not'' be called.
 
-Otherwise, the last of the legacy hooks will be called.
+Otherwise, the ''last'' of the legacy hooks will be called.
 e.g. If a mod has both Init and MainMod, MainMod will be called.
 
 === SplashMod ===
@@ -28,8 +36,6 @@ This includes all fields declared by the mod class loaded by SplashMod.
 
 In short, if you do not need SplashMod, do NOT declare SplashMod.
 
-Technically, triggers at the end of first call of <code>Cinemachine.CinemachineBrain.OnEnable</code>.
-
 === MainMod ===
 
 Called after basic assets are loaded, before the hottest year cinematic.
@@ -42,12 +48,6 @@ MainMod is considered legacy; it allow mods to take advantage of new phases whil
 backward compatible with Modnix 2.x and below.
 New mods may implement HomeMod for roughly the same effect, but most should move to
 GameMod, TacticalMod, or GeoscapeMod which speed up game launch.
-
-Technically, triggers at the end of the first call of <code>PhoenixPoint.Common.Game.MenuCrt</code>,
-'''after''' the SplashMod phase.
-Modnix loads right before the call returns, while PPML 0.1 loads right after the call returns.
-PPML 0.2 and 0.3 triggers somewhere between SplashMod and MainMod,
-but are merged here for simplicity.
 
 === HomeMod ===
 
@@ -96,6 +96,31 @@ They may be triggered multiple times with each transition.
 * TacticalOnShow - Triggered when a Tactical game is show on screen, after GameOnShow.
 * TacticalOnHide - Triggered when a Tactical game switches to loading screen, before GameOnHide.
 * GameOnHide - Triggered when either Geoscape or Tactical game switches to loading screen.
+
+== Technical Details ==
+
+SplashMod is triggered at the end of first call of <code>Cinemachine.CinemachineBrain.OnEnable</code>.
+
+Init, Initialize, and MainMod are triggered at the end of the first call of <code>PhoenixPoint.Common.Game.MenuCrt</code>,
+'''after''' the SplashMod phase.
+Modnix loads right before the call returns, while PPML 0.1 loads right after the call returns.
+PPML 0.2 and 0.3 triggers somewhere between SplashMod and MainMod,
+but are merged here for simplicity.
+
+HomeMod/OnShow/OnHide, GameMod/OnShow/OnHide, GeoscapeMod/OnHide, and TacticalMod/OnShow/OnHide
+are triggered at the end of OnLevelStateChanged of the relevant class.
+Home phases use PhoenixPoint.Common.Levels.MenuLevelController,
+Geoscape phases use PhoenixPoint.Geoscape.Levels.GeoLevelController,
+and Tactical phases use PhoenixPoint.Tactical.Levels.TacticalLevelController.
+
+* "Mod" phases happen after the controller state switches from Uninitialized to anything, usually NotLoaded.
+* "OnShow" phases happen after the controller state switches from Loaded to Playing.
+* "OnHide" phases happen after the controller state switches from Playing to anything, usually Loaded.
+
+GeoscapeOnShow (and its relevant GameOnShow) is special,
+because many geoscape initialisation happens on game timer, after OnLevelStateChanged.
+It is triggered when the loading tip is hidden, i.e. PhoenixPoint.Common.UI.LoadingTipsController.HideTip,
+but only for Geoscape.
 
 == Load Order ==
 
