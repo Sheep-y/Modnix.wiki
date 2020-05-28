@@ -19,11 +19,14 @@ The phases are loosely grouped into a few types:
 * SplashMod is neither, and is always called once when the game is launched.
 * ActionMod and UnloadMod are special and may be called at any phase or out of phase.
 
-If a DLL mod is hooked to ''any'' '''Modnix 3''' phases,
+In Modnix 3, if a DLL mod is hooked to ''any'' '''Modnix 3''' phases,
 its '''legacy''' phases will ''not'' be called.
 
 Otherwise, the ''last'' of the legacy hooks will be called.
 e.g. If a mod has both Init and MainMod, MainMod will be called.
+
+Compatibility: Modnix 2 and before are not aware of Modnix 3 phases and the two special phases.
+Modnix 1 and 2 only supports SplashMod, Init, Initialize, and MainMod; other phases will be ignored.
 
 === SplashMod ===
 
