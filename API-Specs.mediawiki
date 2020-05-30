@@ -383,6 +383,10 @@ and return its info object.
 This object has the same fields as [[Mod_Info Specs|mod_info]],
 and can be read with [https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/reflection reflection].
 
+Compatibility:
+
+* Mod not found return null since Modnix 2.5.1, before that this api would return the calling mod's info.
+
 == mod_list ==
 
 Query list of mods.
