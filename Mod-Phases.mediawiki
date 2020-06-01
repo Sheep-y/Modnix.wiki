@@ -100,6 +100,9 @@ They may be triggered multiple times with each transition.
 * TacticalOnHide - Triggered when a Tactical game switches to loading screen, before GameOnHide.
 * GameOnHide - Triggered when either Geoscape or Tactical game switches to loading screen.
 
+Use OnHide to cleanup.  Do not use it to save data.
+OnHide is not guaranteed to be triggered when the game exit, for example when player press Alt+F4.
+
 == Technical Details ==
 
 SplashMod is triggered at the end of first call of <code>Cinemachine.CinemachineBrain.OnEnable</code>.
@@ -121,7 +124,7 @@ and Tactical phases use PhoenixPoint.Tactical.Levels.TacticalLevelController.
 * "OnHide" phases happen after the controller state switches from Playing to anything, usually Loaded.
 
 GeoscapeOnShow (and its relevant GameOnShow) is special,
-because many geoscape initialisation happens on game timer, after OnLevelStateChanged.
+because most geoscape initialisations happen on game timer, after OnLevelStateChanged.
 It is triggered when the loading tip is hidden, i.e. PhoenixPoint.Common.UI.LoadingTipsController.HideTip,
 but only for Geoscape.
 

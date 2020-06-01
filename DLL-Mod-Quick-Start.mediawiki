@@ -82,14 +82,18 @@ This method will be called by Modnix when the game launch.
 It asks Harmony to find and apply all patches in your mod, which we will create soon,
 and then [[API Specs#log|log]] a verbose level message.
 
-If you want to be compatible with PPML, use this code instead:
+For PPML compatibility and Modnix 3 lazy load, use this code instead:
 
    
-   // PPML entry point
-   public static void Init () => MainMod();
+   // PPML entry point.
+   public static void Init () => HomeMod();
    
-   // Modnix entry point
-   public static void MainMod ( Func<string,object,object> api = null ) {
+   // Modnix 1 & 2 entry point. Not called if any Modnix 3 phases exists.
+   public static void MainMod ( Func<string,object,object> api ) => HomeMod( api );
+
+   // Modnix 3 entry point.  HomeMod change the main menu (home screen).
+   // Most mods can use GameMod, GeoscapeMod, or TacticalMod to enjoy lazy load.
+   public static void HomeMod ( Func<string,object,object> api = null ) {
       HarmonyInstance.Create( "your.mod.id" ).PatchAll();
       api?.Invoke( "log verbose", "Mod Initialised." );
    }
@@ -265,7 +269,7 @@ Hope you are happy with your new little mod!
 * "Config_Version" is unused now, but will make it easy to detect and upgrade config in the future.
 * Harmony's <code>PatchAll</code> throws on error.  Use <code>Patch</code> method to control patch order and try catch.
 * PPML compatibility is hell.  You must pick between 0.1, 0.2, ''or'' 0.3, and the last two will ''crash'' 0.1.
-* You can also embed [https://github.com/Sheep-y/Modnix/wiki/Mod-Specs#Supporting_Documents readme, history, and license docs]. File types can be .txt, .md, or .rtf.
+* You can also embed [https://github.com/Sheep-y/Modnix/wiki/Mod-Specs#Supporting_Documents readme, history, and license docs]. File type can be .txt, .md, or .rtf.
 * The transpiler patch can modify the original's [https://www.codeproject.com/Articles/3778/Introduction-to-IL-Assembly-Language IL code]. Useful for surgical patches.
 * Very small methods may be inlined by .Net; its patch would not run. Need to modify every method that use it.
 * Most mods are open source, which you can copy and learn from or improve.  [https://github.com/Sheep-y/PhoenixPt-Mods/#readme Here are my mods.]
