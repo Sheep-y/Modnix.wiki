@@ -1,4 +1,4 @@
-This information is for mod authors.
+This information is primary for mod authors.
 DLL mods are .Net Framework libraries that expose specific methods.
 These mods will be loaded and called when the game runs.
 
@@ -72,15 +72,19 @@ thus altering a program's behaviour.
 Modnix uses Harmony 1.2.
 Do NOT use Harmony 2.x, because it is incompatible with 1.x.
 Bringing your own Harmony 2 will *not* work.
-(Well, if you can make it work, please let me know!)
+(Well, if you can [https://github.com/Ijwu/PhoenixPointModLoader/issues/13#issue-592384285 make it work], please let me know!)
 
-=== JSON.Net ===
+=== Json.NET ===
 
-Phoenix Point comes with [https://www.newtonsoft.com/json Json.Net], version 9.0.x.
-It is used by Modnix to parse json data, including modnix's own config.
+Phoenix Point comes with [https://www.newtonsoft.com/json Json.NET], version 9.0.x.
+It is used by Modnix to parse json data, including Modnix's own config.
 
-Version 9 is a bit old, but serves the purpose.
+Version 9 is a bit old, but serves the purpose well.
 So Modnix does not try to upgrade it.
+
+Unlike Harmony, Json.NET seems be backward compatible and not used by the game,
+so it may be updated in the future.
+(Modnix has to bundle it to load config anyway.)
 
 === Mono.Cecil ===
 
@@ -90,7 +94,7 @@ It is used by the Mod Loader to scan mods,
 and used by the Injector to patch the game.
 
 Modnix uses Cecil 0.11, and is expected to update to latest version
-whenever Modnix itself updates.
+whenever Modnix has a major update.
 
 Note that Modnix's Cecil is newer than and incompatible with PPML's.
 Modnix requires Cecil to parse mods without really loading them,
@@ -100,12 +104,16 @@ If you replaced Modnix's Cecil, Modnix's Mod Loader will cease to work.
 
 === .Net Framework ===
 
-Phoenix Points runs a custom .Net Framework 4.6, which lacks some system libraries such as
+Phoenix Points runs a custom .Net Framework 4.6 (Mono), which lacks some system libraries such as
 [https://docs.microsoft.com/en-us/dotnet/api/system.numerics System.Numerics]
 or
 [https://docs.microsoft.com/en-us/dotnet/api/system.xml.linq System.Xml.Linq].
 Modnix will monitor missing libraries and try to load them from the .Net Framework installed on the computer.
 
-Thus, Modnix mods are free to use all standard .Net Framework features.
+Thus, Modnix mods are generally free to use all standard .Net Framework features.
 There is no way to override this behaviour; Json.Net deserialisation depends on it.
-(I don't think the game itself really use Json.Net.)
+
+The fallback is not 100% fool-proof for various reasons (too many reasons),
+or if you need libraries not in the standard .Net Framework.
+In this case you'll need to bring and load your own libraries,
+like [https://github.com/Sheep-y/PhoenixPt-Mods/tree/master/Utilities/ScriptingLibrary Scripting Library].
