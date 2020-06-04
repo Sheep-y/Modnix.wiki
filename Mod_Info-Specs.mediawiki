@@ -51,19 +51,26 @@ It gives your mod a stable identity, easily referred to by Modnix and other mods
 
 * Type: Dictionary< string, object >&#91;&#93;
 * Default: null
-* Example: &#91;{ "Eval": "FirstDef( "guid" ).SetDamage( 20 )" }&#93;
+* Example: &#91;{ "Eval": 'GetDef( "NJ_Gauss_PDW_WeaponDef" ).SetDamage( 20 )' }&#93;
 
-Actions is a new modding system added in Modnix 3.
+Actions is a free-form plain-text modding system added in Modnix 3.
 
-DLL mods may expose the <code>ActionMod</code> method to support mod actions,
-which can be declared and edited in plain text mod_info.
+DLL mods may expose the <code>ActionMod</code> method to be called for each mod actions in itself and in other mods.
+It can then process the actions it is interested in.
 
-For example, the Scripting Library mod supports the Eval action,
-which is evaluated as C# code when the action is loaded.
+For example, the [Scripting Library](https://www.nexusmods.com/phoenixpoint/mods/49) mod
+will process actions that have the "Eval" field and run it as C# script,
+like the example above.
+
+Actions are not limited to be flat.
+Action processor mods may define their own data structure.
 
 Setting this field will triggers an error in Modnix 2,
 because it was not supported.
 The mod's DLL parts would still be loaded, if any.
+
+Compatibility:
+* Added in Modnix 3
 
 === Author ===
 
@@ -106,6 +113,9 @@ Min and Max are optional.
 If provided, each must be a valid Version,
 and are inclusive.
 
+Compatibility:
+* Added in Modnix 2.4.
+
 === ConfigType ===
 
 * Type: string
@@ -127,6 +137,9 @@ such as when a user resets config to default.
 If config file does exist, it will be read as text.
 If requested through api, the text will be deserialised into
 a new instance of this Type by default.
+
+Compatibility:
+* Added in Modnix 2.
 
 === Contact ===
 
@@ -167,6 +180,10 @@ If mismatch, a warning will be logged.
 This is to make sure the field will not be out of sync with the code,
 a bug that is bound to happen when the same code happens at two places.
 
+Compatibility:
+* Removed from Modnix 3.  It will not cause error, but will not be loaded either.
+* Deprecated in Modnix 2 and will trigger a warning.
+
 === Description ===
 
 * Type: Dictionary (Multilingual)
@@ -193,7 +210,7 @@ Min and Max are optional.
 If provided, each must be a valid Version,
 and are inclusive.
 
-This can be used to disable old (pre-Modnix) mods that have a different default id,
+This can be used to disable old mods that have a different default id,
 for example,
 or outdated mods from another author that your mod replaces.
 
@@ -250,10 +267,10 @@ If the mod has multiple effects, use the one with most impact.
 * Default: null
 * Example: "Library"
 
-This is a new field added in Modnix 3.
+This field is reserved for future use.
 
-Setting this field will trigger a warning in Modnix 2,
-and the flags will not take effect.
+Compatibility:
+* Added in Modnix 3.
 
 === Id ===
 
@@ -313,6 +330,9 @@ Suggestion:
 * -100 - Above Average
 * -200 - High Priority
 * -300 - Very High Priority
+
+Compatibility:
+* Added in Modnix 2.
 
 === Name ===
 
