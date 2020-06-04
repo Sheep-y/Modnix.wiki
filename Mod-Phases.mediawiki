@@ -47,10 +47,12 @@ Virtually the same time as PPML.
 PPML mods are also loaded at this phase.
 Init goes first, then Initialize, then MainMod.
 
-MainMod is considered legacy; it allow mods to take advantage of new phases while staying
-backward compatible with Modnix 2.x and below.
-New mods may implement HomeMod for roughly the same effect, but most should move to
-GameMod, TacticalMod, or GeoscapeMod which speed up game launch.
+MainMod is considered legacy; a mod may implement it to stay backward compatible with Modnix 2.x and below,
+while putting real code in the new phases.
+
+New mods can implement HomeMod for roughly the same effect as MainMod,
+but most mods should move to GameMod, TacticalMod, or GeoscapeMod which speeds up game launch,
+and in the future may allow mods to be disabled from the home screen.
 
 === HomeMod ===
 
@@ -63,7 +65,7 @@ Use OnShow/OnHide for repeated triggers.
 === GameMod ===
 
 Called before a game is loaded, whether Geoscape or Tactical.  New game included.
-Mods that modify both side of the game should use this phase.
+Mods that modify both sides of the game should use this phase, such as equipment stats.
 
 This phase only triggers once.  Subsequence loads will not re-run the phase.
 Use OnShow/OnHide for repeated triggers.
@@ -71,8 +73,8 @@ Use OnShow/OnHide for repeated triggers.
 === GeoscapeMod ===
 
 Called before a Geoscape game is loaded,
-whether new game, direct load, or returning from tactical missions.
-Mods that modify the geoscape side of the game should use this phase.
+whether new game, loading from save, or returning from a tactical mission.
+Mods that modify the geoscape side of the game should use this phase, such as research.
 
 This phase only triggers once.  Subsequence loads will not re-run the phase.
 Use OnShow/OnHide for repeated triggers.
@@ -80,8 +82,8 @@ Use OnShow/OnHide for repeated triggers.
 === TacticalMod ===
 
 Called the first time a Tactical game is loaded,
-whether a direct load or a new tactical mission.
-Mods that modify the tactical side of the game should use this phase.
+whether tutorial, loading from save, or entering a new tactical mission.
+Mods that modify the tactical side of the game should use this phase, such as combat rules.
 
 This phase only triggers once.  Subsequence loads will not re-run the phase.
 Use OnShow/OnHide for repeated triggers.
@@ -89,7 +91,6 @@ Use OnShow/OnHide for repeated triggers.
 === OnShow/OnHide ===
 
 OnShow and OnHide phases are triggered after/before the loading screen that enters/exits the relevant phase.
-They may be triggered multiple times with each transition.
 
 * HomeOnShow - Triggered when home screen is shown on screen.  The screen is loaded and preped.
 * HomeOnHide - Triggered when home screen switches to loading screen.
@@ -100,8 +101,10 @@ They may be triggered multiple times with each transition.
 * TacticalOnHide - Triggered when a Tactical game switches to loading screen, before GameOnHide.
 * GameOnHide - Triggered when either Geoscape or Tactical game switches to loading screen.
 
+OnHide are also called before the game exits, before the loading screen enters play.
+
 Use OnHide to cleanup.  Do not use it to save data.
-OnHide is not guaranteed to be triggered when the game exit, for example when player press Alt+F4.
+OnHide is not guaranteed to be triggered, for example when player press Alt+F4.
 
 == Technical Details ==
 
@@ -146,7 +149,10 @@ All mods are enabled by default, and resolved in six steps:
 ## Validate - Mods that have no recognised contents are disabled. (Since Modnix 3)
 
 Requires > Avoids > Disables > Validate happen in a resolve loop.
-If a mod is disabled during any step, the loop will restart after the step finishes.
+If a mod is disabled during any step, the loop will restart after the step concludes.
 The steps will re-run in this order until no mods are disabled, up to 30 loops.
+
+Disabled mods will not be re-enabled, even if the cause is itself later disabled.
+This ensures that the resolve loop will not be infinite.
 
 Mods that survive will be loaded when and only when the game reaches the phase they mod.
