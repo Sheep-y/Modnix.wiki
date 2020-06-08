@@ -7,11 +7,14 @@ Modnix supports a few type of Mods:
 
 Modnix Actions mods are plain-text .js mods that have one or more "Actions" specified.
 
-These mods depends on action processing mods to work,
-such as [https://www.nexusmods.com/phoenixpoint/mods/49 Scripting Library].
+These mods depends on other mods to handle or process the actions,
+for example [https://www.nexusmods.com/phoenixpoint/mods/49 Scripting Library].
 
 The actions must be loosely parsable as json, but their specs and actual result depends on the action processor.
 Modnix itself supports no actions that would affect the game.
+
+Because Action mods is being developed, there is no time to write the spec yet.
+See [https://github.com/Sheep-y/PhoenixPt-Mods/blob/master/Tactical/LaserOnFire/LaserOnFire.js Laser On Fire] for an example that use the Scripting Library to modify weapon damage and ability.
 
 == Modnix 2 DLL mods ==
 
@@ -23,7 +26,7 @@ Modnix DLL mods are dlls that have one or more of these public methods:
 These mods are displayed as type "Mx2" in the GUI. (Or just "DLL" on and before Modnix 2.)
 The <code>Init</code> and <code>Initialize</code> methods will ''not'' be executed for these mods,
 but either may be included for backward compatibility with PPML.
-(Including both is pointless; the two PPMLs are incompatible.)
+(Including both in the same class is pointless; the PPMLs are incompatible.)
 
 See [[Mod Phases]] and [[DLL Specs]] for details.
 
