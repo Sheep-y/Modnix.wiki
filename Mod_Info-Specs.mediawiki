@@ -38,7 +38,7 @@ Since Modnix 2.0, other Unicode with Byte Order Mark are also allowed.
        Url: {
          "GitHub" : "https://github.com/Sheep-y/Modnix",
          "NexusMods" : "https://www.nexusmods.com/phoenixpoint/mods/43",
-         "Changelog" : "https://github.com/Sheep-y/Modnix/blob/master/change_log.md",
+         "Changelog" : "https://github.com/Sheep-y/Modnix/blob/master/Manager/Resources/Changelog.md",
        },
     })
 
