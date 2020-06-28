@@ -10,8 +10,9 @@ Most dll mods do either or both of the following:
 # When called by mod loader, change some game data.
 # When called by mod loader, change some game code.
 
-Data is simple.  Find the data and change it.  Plain data manipulation.
-<code>GameUtl.GameComponent<DefRepository>.GetAllDefs&lt;TacticalItemDef&gt;</code> to get equipment list, for example.
+Data is simple.  [Find the data https://www.nexusmods.com/phoenixpoint/mods/50] and change it.
+If that is all, [PPDefModifier https://github.com/tracktwo/ppdefmodifier#readme] is the first mod to facilitate simple data modding,
+while Modnix 3 introduces [[Action Mod Quick Start|Action Mods]] for heavier data lifting.
 
 For code, almost everyone use [https://github.com/pardeike/Harmony/wiki Harmony],
 which allows code to be changed on-the-fly multiple times back and forth.
@@ -88,9 +89,9 @@ For PPML compatibility and Modnix 3 lazy load, use this code instead:
    // PPML entry point.
    public static void Init () => HomeMod();
    
-   // Modnix 1 & 2 entry point. Not called if any Modnix 3 phases exists.
+   // Modnix 1 & 2 entry point. Skipped if any Modnix 3 phase exists, such as HomeMod (below).
    public static void MainMod ( Func<string,object,object> api ) => HomeMod( api );
-
+   
    // Modnix 3 entry point.  HomeMod change the main menu (home screen).
    // Most mods can use GameMod, GeoscapeMod, or TacticalMod to enjoy lazy load.
    public static void HomeMod ( Func<string,object,object> api = null ) {
@@ -125,9 +126,9 @@ You will need to add the game class to using directives.
 Once done, the mod is functionally complete.
 
 * <code>__instance</code> is a [https://github.com/pardeike/Harmony/wiki/Patching#patch-parameters magic parameter] to get the instance of the method call.
-* <code>__result</code> is another magic parameter, usually used with <code>[https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/ref#passing-an-argument-by-reference ref]</code> for modification.
+* <code>__result</code> is another magic parameter, usually used with [https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/ref#passing-an-argument-by-reference ref] for modification.
 * Other params allow you to read/write private fields, or pass info between Prefix and Postfix.
-* You may also add static fields and non-patch methods to the patch class, such as caching data, preserve states, or reuse code.
+* You can add static fields and non-patch methods to the patch class, such as data cache, mod state, or code reuse.
 
 To patch multiple methods, simply create multiple patch classes.
 
@@ -170,8 +171,10 @@ Go to <code>bin\Release</code>, and you should see a DLL file.
 
 This is your mod.
 
-Add this file to Modnix and launch the game to see it works.
-(If there are lots of DLLs, you forgot to set Copy Local to False.)
+Add this file in Modnix and launch the game to see it works.
+(If there are lots of DLLs, you forgot to set "Copy Local" to False.)
+
+After confirmation, you can zip and upload the dll to NexusMods.
 
 = Mod Info =
 
@@ -195,13 +198,16 @@ Then rebuild the project and (re)add the new DLL to Modnix.
 
 If the steps are correct, and there are no typos, the mod info will be displayed in Modnix.
 
+Name, Version, and a short Description is preferably set in the project's [https://docs.microsoft.com/en-us/visualstudio/ide/reference/assembly-information-dialog-box Assembly Info].
+Assembly info is well supported on Windows, allows users to identify it even without Modnix.
+
 = Mod Config =
 
-Modnix make it easy to configure a mod.  It takes only three steps:
+Modnix make it easy to add configs to a mod.
 
-# Create a config class and add to mod.
+# Create a config class.
+# Specify config class [[Mod_Info Specs#ConfigType|in mod_info]].
 # [[API Specs#config|Read config]] with api.
-# Add config class [[Mod_Info Specs#ConfigType|to mod_info]].
 
 All public fields of the config class will be saved and read.
 You can use a hierarchy of classes, but stick with simple types for the leaf fields,
