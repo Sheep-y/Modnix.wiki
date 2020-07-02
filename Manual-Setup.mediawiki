@@ -1,6 +1,6 @@
 Before you follow these steps, please make sure you've [[reset Phoenix Point]].
 Resetting Phoenix Point and disabling anti-virus may allow you to use the Installer
-and avoid manual installation, avoiding manual setup.
+and avoid manual setup.
 
 Manual setup requires a certain level of computer literacy.
 
@@ -42,9 +42,9 @@ Neither are designed for this, so you need to be ''extremely'' careful.
 
 # Setup Modnix.  Modnix will revert PPML, so it must be done first.
 # Do ''not'' create symbolic link.  If created, delete it from the game folder.
-# Make a copy of <code>Mono.Cecil.dll</code>.
-# Setup PPML 0.1 and/or 0.2, in this order, or setup 0.3+ alone.
-# Restore the <code>Mono.Cecil.dll</code> from Modnix.
+# Make a copy of <code>Mono.Cecil.dll</code> in the game code folder.
+# Setup PPML 0.1 and/or 0.2, in this order, or setup 0.3 alone.
+# Restore the previous <code>Mono.Cecil.dll</code>.
 
 If you run <code>ModnixInjector.exe /d</code> now, it should answers "both".
 It means both Modnix and PPML are injected.
@@ -57,9 +57,9 @@ Your game can be messed up without immediate symptoms.
 PPML 0.1 and 0.2 mods can both be placed in the game's Mods folder
 and run in parallel without being loaded twice,
 when and only when you are using PPML 0.2.
-Later PPML supports 0.1 mods and will load them twice.
+PPML 0.3 supports 0.1 mods and will load them twice if PPML 0.1 is also installed.
 
-You also need to avoid using Modnix's installer, setup button, or updaters.
+You also need to avoid using Modnix's installer, setup button, and updater.
 If you use them, PPML may be un-injected, mods migrated, and the folders linked up.
 
 In other words, you are just laying a trap to try yourself.
