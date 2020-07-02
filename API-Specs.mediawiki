@@ -23,8 +23,8 @@ Do ''not'' put the api parameter in <code>Init()</code> or <code>Initialize()</c
 PPMLs do not expect it, and may fail to run, even if it defaults to null.
 (Default parameter does not work this way.)
 
-The api should never throw exception.
-When it runs into issues, it will log the problem and return null (Modnix 1/2)
+Calling the api should never ''throw'' exception (with few exceptions).
+When a call runs into issues, Modnix will log the problem and ''return'' null (Modnix 1/2)
 or an Exception object (Modnix 3+).
 
 Since Modnix 2.5, api calls may be prefixed with '@' or vertical tab '\v' to suppress error logging.
@@ -143,9 +143,9 @@ Unregister an api extension.
 
 This action allows the owner of an extension to unregistered it.
 
-    // Remove registered APIs. Does not need original method.
-    api( "api_remove your.api2" );
-    api( "api_remove your.api3" );
+   // Remove registered APIs. Does not need original method.
+   api( "api_remove your.api2" );
+   api( "api_remove your.api3" );
 
 Compatibility:
 
@@ -305,8 +305,8 @@ Save the provided object to the mod's config file.
 If config action's spec is "save" or "write", the parameter object will be
 serialised as json (if not string) and written to the mod's config file.
 
-    api( "config save", "text to be written" );
-    api( "config write", ConfigObjToBeSavedAsJson );
+   api( "config save", "text to be written" );
+   api( "config write", ConfigObjToBeSavedAsJson );
 
 Both the serialisation and the write is done in a background thread,
 thus the provided object must not be modified after the call,
@@ -385,6 +385,10 @@ Get a logger delegate.
 * Return : Action<T,object,object[]>
 
 This will return a delegate function to serve as a logger.
+
+   var log = api( "logger", "TraceEventType" ) as Action<TraceEventType,object,object[]>;
+   log( TraceEventType.Verbose, "Time: {0}", DateTime.Now );
+
 The parameter determines the type, and may be either the Type or the type's name.
 It must be either:
 
@@ -400,11 +404,6 @@ You may cast and save the returned delegate, and call it to add entry to log que
 * The first param of the logger will have the specified type.
 * Second param is the message body, usually a parameterised string.
 * Third param is the parameters passed to run [https://docs.microsoft.com/en-us/dotnet/standard/base-types/composite-formatting String.Format] on the entry.
-
-Example:
-
-    var log = api( "logger", "TraceEventType" ) as Action<TraceEventType,object,object[]>;
-    log( TraceEventType.Verbose, "Time: {0}", DateTime.Now );
 
 == mod_info ==
 
