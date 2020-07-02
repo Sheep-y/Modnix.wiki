@@ -12,7 +12,7 @@ Most dll mods do either or both of the following:
 
 Data is simple.  [Find the data https://www.nexusmods.com/phoenixpoint/mods/50] and change it.
 If that is all, [PPDefModifier https://github.com/tracktwo/ppdefmodifier#readme] is the first mod to facilitate simple data modding,
-while Modnix 3 introduces [[Action Mod Quick Start|Action Mods]] for heavier data lifting.
+while Modnix 3 introduces [[Action Specs|Action Mods]] for heavier data lifting.
 
 For code, almost everyone use [https://github.com/pardeike/Harmony/wiki Harmony],
 which allows code to be changed on-the-fly multiple times back and forth.

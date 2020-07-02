@@ -1,4 +1,6 @@
 This page is for mod authors.
+The information here is a design; the system is in development.
+You are welcomed to give suggestion or contribute code.
 
 Action mods are mods that have the "Actions" field,
 which will be processed by Action Handler mods.
@@ -10,27 +12,29 @@ such as the [https://github.com/Sheep-y/PhoenixPt-Mods/blob/master/Tactical/Lase
 
 = Actions =
 
-Actions are a list of Dictionary< string, object >.
-Modnix will handle Default actions as part of the framework,
-but most actions are processed by Action Handlers and thus with a data structure defined by them.
+Actions are json objects.
+Most actions are processed by Action Handlers, in a data structure defined by them.
+
+Actions are handled in order of declaration, subject to Phase and OnError.
 
    { Actions:
      [{ "Action" : "Default", "OnError": "continue" },
       { "Eval": 'GetDef<TacticalItemDef>( "NJ_Gauss_PDW_WeaponDef" ).SetDamage( 25 )' },
-      { "Eval": 'GetDef<ShootAbilityDef>( "RageBurst_ShootAbilityDef" ).ExecutionsCount = 999' }]
+      { "Eval": 'GetDef<ShootAbilityDef>( "RageBurst_ShootAbilityDef" ).ExecutionsCount = 50' }]
    }
 
-The above example mod declares three actions, one Default followed by two Eval.
-The Default Action set the OnError field of the two Eval Actions,
-which are executed by the Scripting Library mod in C#.
+The mod above declares three actions, one Default followed by two Eval.
+The Default action set the OnError field of the two Eval actions,
+then the Eval actions will be executed by the Scripting Library mod.
 
-The first Eval set the basic PDW's per-shot damage to 25, while the second Eval set Rage Burst to 999 shots per use.
+The first Eval set the basic PDW's per-shot damage to 25.
+The second Eval set Rage Burst to 50 shots per use, i.e. it will empty the clip of unmodded weapons.
 (Like how it was when the game was first released.)
 
 Future handlers may support a different syntax, or let you import art assets into the game.
 Modnix does not restricts what they can do.
 
-The names of top-level Action fields are case-insensitive.
+The names of top-level action fields are case-insensitive.
 i.e. the above example may be written as <br>
 <code>[{ action: "", onerror: "" },{ eval: ... },{ eval: ...}]</code>.
 
@@ -38,29 +42,83 @@ This name normalisation does not apply to non-top level fields.
 
 == Action.Phase ==
 
+* Field: "Phase"
 * Type: string
+* Default: "GameMod"
 
-Set the [[Mod Phases]] that this Action executes at.
+A comma-separated, case-insensitive list of [[Mod Phases]] this action should run at.
+
+Sine Actions are added in Modnix 3, they will not run at Init, Initialize, and the MainMod phase.
 
 == Action.OnError ==
 
+* Field: "OnError"
 * Type: string
+* Default: "Log, Stop"
 
-Set the error handling policy of this Action.
+A comma-separated, case-insensitive list of directives on how to process error caused by this action.
+
+Logging directives:
+
+* log - Log the Exception at Error level.
+* error - Log at Error level.
+* warn - Log at Warning level.
+* info - Log at Info level.
+
+Process directives:
+
+* stop - Abort action execution of this mod for the current phase execution. This is the default unless "continue" is specified.
+* continue - Skip to next Action.
+* ignore - Try next Handler until all have been tried.
+* skip''N'' - Skip next N actions, where N is a positive integer.
+
+If there are multiple directives in each group, the top one on the list above wins.
 
 == Default Action ==
+
+* Field: "Action"
+* Value: "Default"
 
 Any Action that have the "Action" field equals to "Default" will be handled by Modnix.
 
 Its non-Action fields will be copied to all Actions declared after it,
-typically Phase and OnError.
+typically Phase and OnError, without overwriting declared fields.
+
+The Default Action takes precedence over Phase.
+Phase will be regarded as a field to be copied, rather than a limit on the Default.
+
+Technically, this Action cause Modnix to copy its fields to all subsequence Actions.
+This Action will then be removed.
 
 = Action Handler =
 
 Action Handlers are DLL mods that expose the <code>ActionMod</code> method.
 
-They are called for each mod actions in itself and in other mods.
-It can then process the actions it is interested in.
+They are called for each mod actions in itself and in other mods,
+in the same order as mod load orders.
 
-Note that Actions are not limited to be flat.
-Action Handlers may define their own data structure.
+The ActionMod method may have these parameters.
+Other parameters will be passed the default parameter value, or the type's default.
+
+; Dictionary< string, object >, any name
+: This param will be passed the Action object.
+; string, any name
+: This param will be passed the id of the Action mod.
+; Func< string, object, object >, any name
+: This param will be passed the API delegate of the Action Handler mod, i.e. this is ''your'' api, not the api of the source mod.
+
+The ActionMod method must return true, false, or an Exception.
+Other returned values will be regarded as false.
+
+; true
+: The Action is done.  No more Handler will be called for this Action for current phase execution.
+; false
+: The Action is not done and will be passed to next Handler.
+; Exception
+: The Action triggeres an error when being handled.  What happens next depends on its OnError field value.  The Exception may also be thrown instead of returned.
+
+When you design an Action Handler, please avoid conflict with existing handlers.
+
+Note that Actions does not need to be flat.
+Action Handlers may define their own data structure,
+within the limit of json.
