@@ -51,23 +51,15 @@ It gives your mod a stable identity, easily referred to by Modnix and other mods
 
 * Type: Dictionary< string, object >&#91;&#93;
 * Default: null
-* Example: &#91;{ "Eval": 'GetDef( "NJ_Gauss_PDW_WeaponDef" ).SetDamage( 20 )' }&#93;
+* Example: &#91;{ "Eval": 'GetDef<TacticalItemDef>( "NJ_Gauss_PDW_WeaponDef" ).SetDamage( 25 )' }&#93;
 
 Actions is a free-form plain-text modding system added in Modnix 3.
+See [Action Specs] for details.
 
-DLL mods may expose the <code>ActionMod</code> method to be called for each mod actions in itself and in other mods.
-It can then process the actions it is interested in.
-
-For example, the [https://www.nexusmods.com/phoenixpoint/mods/49 Scripting Library] mod
-will process actions that have the "Eval" field and run it as C# script,
-like the example above.
-
-Actions are not limited to be flat.
-Action processor mods may define their own data structure.
-
-Setting this field will triggers an error in Modnix 2,
-because it was not supported.
-The mod's DLL parts would still be loaded, if any.
+Setting this field will trigger a error in Modnix 2,
+because it is not supported.
+If the mod has DLL parts, they would still be loaded,
+and the error will be a warning instead.
 
 Compatibility:
 * Added in Modnix 3

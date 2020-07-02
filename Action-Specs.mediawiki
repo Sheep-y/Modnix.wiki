@@ -1,0 +1,66 @@
+This page is for mod authors.
+
+Action mods are mods that have the "Actions" field,
+which will be processed by Action Handler mods.
+Action is supported since Modnix 3.
+
+For example, the [https://www.nexusmods.com/phoenixpoint/mods/49 Scripting Library (C#)] mod
+will process actions that have the "Eval" field and run it as C# script,
+such as the [https://github.com/Sheep-y/PhoenixPt-Mods/blob/master/Tactical/LaserOnFire/LaserOnFire.js Laser On Fire mod].
+
+= Actions =
+
+Actions are a list of Dictionary< string, object >.
+Modnix will handle Default actions as part of the framework,
+but most actions are processed by Action Handlers and thus with a data structure defined by them.
+
+   { Actions:
+     [{ "Action" : "Default", "OnError": "continue" },
+      { "Eval": 'GetDef<TacticalItemDef>( "NJ_Gauss_PDW_WeaponDef" ).SetDamage( 25 )' },
+      { "Eval": 'GetDef<ShootAbilityDef>( "RageBurst_ShootAbilityDef" ).ExecutionsCount = 999' }]
+   }
+
+The above example mod declares three actions, one Default followed by two Eval.
+The Default Action set the OnError field of the two Eval Actions,
+which are executed by the Scripting Library mod in C#.
+
+The first Eval set the basic PDW's per-shot damage to 25, while the second Eval set Rage Burst to 999 shots per use.
+(Like how it was when the game was first released.)
+
+Future handlers may support a different syntax, or let you import art assets into the game.
+Modnix does not restricts what they can do.
+
+The names of top-level Action fields are case-insensitive.
+i.e. the above example may be written as <br>
+<code>[{ action: "", onerror: "" },{ eval: ... },{ eval: ...}]</code>.
+
+This name normalisation does not apply to non-top level fields.
+
+== Action.Phase ==
+
+* Type: string
+
+Set the [[Mod Phases]] that this Action executes at.
+
+== Action.OnError ==
+
+* Type: string
+
+Set the error handling policy of this Action.
+
+== Default Action ==
+
+Any Action that have the "Action" field equals to "Default" will be handled by Modnix.
+
+Its non-Action fields will be copied to all Actions declared after it,
+typically Phase and OnError.
+
+= Action Handler =
+
+Action Handlers are DLL mods that expose the <code>ActionMod</code> method.
+
+They are called for each mod actions in itself and in other mods.
+It can then process the actions it is interested in.
+
+Note that Actions are not limited to be flat.
+Action Handlers may define their own data structure.
