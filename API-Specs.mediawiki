@@ -151,6 +151,44 @@ Compatibility:
 
 * Added in Modnix 2.
 
+== api_stack ==
+
+Get Modnix API callstack.
+
+* Action : "api_stack"
+* Spec   : "mod", "action", "command", "spec", "param", or ""
+* Param  : null, Thread
+* Return : array
+
+This action gets the Modnix API callstack for the provided thread,
+or the current thread if param is null.
+
+The stack is arranged from bottom to top, i.e. [0] is nearest caller, [length-1] is topmost caller.
+Only Modnix API calls, which always happen through a mod, will show up in the stack.
+
+   
+   // Get the last API caller's mod id
+   ( api( "api_stack mod" ) as string[] )?[0]
+   
+   // Param of the nearest "foo.bar" call
+   ( api( "api_stack" ) as object[][] )?.FirstOrDefault( e => e[2] == "foo.bar" )?[4]
+   
+
+The element type and content of the returned array varies by spec:
+
+* "mod" - Id of the caller mod.
+* "action" - The original (unprocessed) action+spec string passed to API.
+* "command" - The parsed action string.
+* "spec" - The parsed spec string, which may be blank but should never be null.
+* "param" - The param object passed to API.
+* "" - An object[5] of the above data, in this order.
+
+If the given thread has no callstack, or the spec is unknown, null will be returned.
+
+Compatibility:
+
+* Added in Modnix 3 Nightly 20200701.
+
 == assembly ==
 
 Get the Assembly of a mod, the game, or a loader.
@@ -160,7 +198,7 @@ Get the Assembly of a mod, the game, or a loader.
 * Param  : null, string
 * Return : [https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly Assembly]
 
-This action get the Assembly of the given mod,
+This action gets the Assembly of the given mod,
 if and only if the mod has been loaded.
 
    // Get a non-public game class for patching
@@ -184,9 +222,9 @@ Get all Assemblies of a mod.
 * Action : "assemblies"
 * Spec   : ""
 * Param  : null, string
-* Return : IEnumerable&lt;[https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly Assembly]&gt;
+* Return : IEnumerable<[https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly Assembly]>
 
-This action get all Assembly of the given mod,
+This action gets all Assembly of the given mod,
 if and only if the mod has been loaded.
 
 * If param is null, the mod's own assemblies are returned.
@@ -344,7 +382,7 @@ Get a logger delegate.
 
 * Action : "logger"
 * Param  : [https://docs.microsoft.com/en-us/dotnet/api/system.type Type] or string
-* Return : Action&lt;T,object,object[]&gt;
+* Return : Action<T,object,object[]>
 
 This will return a delegate function to serve as a logger.
 The parameter determines the type, and may be either the Type or the type's name.
@@ -393,7 +431,7 @@ Query list of mods.
 
 * Action : "mod_list"
 * Param  : null, string, or [https://docs.microsoft.com/en-us/dotnet/api/system.text.regularexpressions.regex Regex]
-* Return : IEnumerable&lt;string&gt;
+* Return : IEnumerable<string>
 
 This action returns a list of id of enabled mods,
 which can be used in other queries.
