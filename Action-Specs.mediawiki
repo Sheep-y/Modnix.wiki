@@ -70,7 +70,6 @@ Process directives:
 * stop - Abort action execution of this mod for the current phase execution. This is the default unless "continue" is specified.
 * continue - Skip to next Action.
 * ignore - Try next Handler until all have been tried.
-* skip''N'' - Skip next N actions, where N is a positive integer.
 
 If there are multiple directives in each group, the top one on the list above wins.
 
