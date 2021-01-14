@@ -255,11 +255,16 @@ If the mod has multiple effects, use the one with most impact.
 
 === Flags ===
 
-* Type: string
+* Type: string&#91;&#93;
 * Default: null
 * Example: "Library"
 
-This field is reserved for future use.
+Flags allow a mod to opt-in to special rules.
+
+; Library : If the mod is not Required by any other mods, it will be disabled.
+
+Flags are case insensitive.
+More flags may be added in the future.
 
 Compatibility:
 * Added in Modnix 3.
@@ -325,6 +330,29 @@ Suggestion:
 
 Compatibility:
 * Added in Modnix 2.
+
+=== Mods ===
+
+* Type: String&#91;&#93;
+* Default: null
+* Example: &#91; "zy/LegendPrologue.dll", "zy/LaserOnFire.js", "mad/AssortedAdjustments.dll" &#93;
+
+A list of path of mods and/or mod packs.
+The paths must be relative, and must not go up the file hierarchy.
+The listed mods will be parsed and loaded independently, unaffected by the other fields of this mod.
+
+This allow the creation of pre-configured, self-containing Mod Packs.
+
+When this field is set, Dlls and Actions must be empty.
+This means Mod Pack are not real mods.
+
+Thus, Mod Packs cannot be disabled / avoided by other mods, and these fields are ignored: Avoids / Config / DefaultConfig / Disables / Duration / Flags / Lang / LoadIndex / Requires.
+The limitations are designed so that multiple mod packs can co-exists in a sensible way.
+
+Note that the user can still manually disable the mod packs, preventing its mods from being parsed.
+
+Compatibility:
+* Added in Modnix 3 Beta 2
 
 === Name ===
 

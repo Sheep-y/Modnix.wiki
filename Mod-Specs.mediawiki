@@ -85,7 +85,7 @@ this config file will be read, or the default config will be used.
 
 Modnix 1 would ignore .conf files in a mod package,
 in fear of overriding user changes on upgrade or reinstall.
-They are allowed since 2.0 to allow pre-configured mods.
+They are accepted since 2.0 to allow pre-configured mods.
 
 == Supporting Documents ==
 
