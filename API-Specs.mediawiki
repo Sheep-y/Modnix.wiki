@@ -405,6 +405,24 @@ You may cast and save the returned delegate, and call it to add entry to log que
 * Second param is the message body, usually a parameterised string.
 * Third param is the parameters passed to run [https://docs.microsoft.com/en-us/dotnet/standard/base-types/composite-formatting String.Format] on the entry.
 
+== mod_disarm ==
+
+* Action : "mod_disarm"
+* Param  : string
+* Return : true, false, or null
+
+This action will find a mod of the given id and trigger its "DisarmMod" phase immediately.
+It will return true if a compatible mod is found and disarmed,
+false if found but is already disarmed,
+or null if it is not found or if it does not support disarming.
+
+A disarmed mod is expected to undo its changes and cease to function.
+It is up to the mod to do that properly.
+See [[Mod Phases#DisarmMod]] for details.
+
+Compatibility:
+* Added in Modnix 3.
+
 == mod_info ==
 
 Query mod info
@@ -442,6 +460,24 @@ which can be used in other queries.
 Other parameters returns null.
 
 If no matches, an empty enumerable will be returned.
+
+== mod_rearm ==
+
+* Action : "mod_disarm"
+* Param  : string
+* Return : true, false, or null
+
+This action will find a disarmed mod of the given id and put it through past game phases immediately.
+It will return true if a disarmed mod is found and re-armed,
+false if found but is not disarmed,
+or null if it is not found or if it does not support disarming.
+
+A compatible mod may be disarmed by calling the [[#mod_disarm]] API.
+
+See [[Mod Phases#DisarmMod]] for details.
+
+Compatibility:
+* Added in Modnix 3.
 
 == path ==
 
