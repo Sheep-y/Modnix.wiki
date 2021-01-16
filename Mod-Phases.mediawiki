@@ -16,8 +16,9 @@ The phases are loosely grouped into a few types:
 
 * Init, Initialize, and MainMod are '''legacy''' phases.
 * HomeMod, HomeOnShow, HomeOnHide, GameMod, GameOnShow, GameOnHide, GeoscapeMod, GeoscapeOnShow, GeoscapeOnHide, TacticalMod, TacticalOnShow, and TacticalOnHide are '''Modnix 3''' phases.
-* SplashMod is neither, and is always called once when the game is launched.
-* ActionMod and UnloadMod are special and may be called at any phase or out of phase.
+* SplashMod is neither, and is always called once when the game is launched, in all Modnix versions.
+* ActionMod is called to handle [[Action Specs|Actions]], which can be at any phase.
+* DisarmMod is called through [[API Specs|API]] by other mods, which can be at any phase or out of phase.
 
 In Modnix 3, if a DLL mod is hooked to ''any'' '''Modnix 3''' phases,
 its '''legacy''' phases will ''not'' be called.
@@ -105,6 +106,46 @@ OnHide are also called before the game exits, before the loading screen enters p
 
 Use OnHide to cleanup.  Do not use it to save data.
 OnHide is not guaranteed to be triggered, for example when player press Alt+F4.
+
+=== ActionMod ===
+
+See [[Action Specs]] for details.
+
+=== DisarmMod ===
+
+Mods that support this phase can be un-initiated and re-initiated through [[API Specs|the API]].
+There are multiple caveats, so please read carefully and don't implement it light-heartedly.
+
+Disarm:
+
+# At any time, a mod may call the "mod_disarm" API to uninitiate a mod that support this phase, and has not been disarmed.
+# Any API command that the mod added, will be removed.
+# If it is a DLL mod with the public method, and has already been loaded, the DisarmMod method(s) will be called.
+# If it is an Action mod, the actions that belongs to the DisarmMod phase will then be executed.
+# The mod is now "disarmed", and will not be included in subsequence phases.
+# The API then returns.
+
+Rearm:
+
+# At anytime, a mod may call the "mod_rearm" API to reinitiate an unloaded mod.
+# The mod is no longer considered disarmed, and will be included in future phases.
+# For each phases that the game has experienced, the mod will experience in the same order.
+# The API then returns.
+
+Now the details and caveats:
+
+* The mod loader would not call DisarmMod on its own.  Only a mod can trigger it by calling the API.
+* Whatever a mod do, it must keep track of them and revert them in the Unload phase.  The loader cannot track what a mod did.
+* Repeat, it is up to the mod to stop and undo its past acts, reset states, free objects, release resources, etc.
+* Once a mod is loaded, it cannot be removed from game memory.  For dll mods, this means all static variables will be kept if not freed.
+* No hard reference is kept on DLL mod instances.  If a non-static mod does not statically reference itself, it may be gc'ed by .Net.
+* Mods with multiple DLLs, will trigger DisarmMod on all DLLs if any DLL has been loaded.
+* Disarmed mods will be delisted from the "mod_list" api, but can still be queried with mod_info.
+* If a mod is disarmed in a phase during which it would otherwise be loaded, the mod would be skipped.
+* If a disarmed mod is loaded in a phase during which it would otherwise be loaded, it would be loaded only once, out of order and by the api call.
+* Some apparently simple changes, like setting a weapon's damage, cannot be simply undone if multiple mods modified the same stats.  Reverting to the previous value may undo or invalidate other mod's changes.  There is no way to detect it, and it may be wise to not support DisarmMod.
+* DisarmMod was called UnloadMod during development, but changed at the last moment to avoid unintended implications.
+* Currently, there is no way to detect / listen that a mod is disarmed.  Let me know if you need this feature.  I afraid we will need an event system.
 
 == Technical Details ==
 
