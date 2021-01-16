@@ -29,8 +29,8 @@ and provide useful APIs such as dumping Unity's component tree-->.
 
 * '''[https://youtu.be/7gsFlGkgoi0 Quick Start Video (DLL)]''' (30 min)
 * '''[[DLL Mod Quick Start|Quick Start Guide (DLL)]]''' (1500 words)
-* [[Mod Phases]]
 * [[Mod Types]]
+* [[Mod Phases]]
 * [[Mod Specs]]
 ** [[Action Specs]]
 ** [[DLL Specs]]

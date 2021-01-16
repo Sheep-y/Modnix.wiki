@@ -68,7 +68,8 @@ When Modnix sees it, the package will be extracted at mod root.
 
 .cs, .csproj, and .sln files will ''not'' be extracted because they are source code.
 
-Mod collection is planned in the future, that allow one folder / zip to contain multiple pre-configured mods.
+The naming rules does not apply to the sub-mobs in a Mod Pack (a type of mod),
+because they must be manually listed.  (To avoid leftovers after unclean updates.)
 
 == Config Files ==
 

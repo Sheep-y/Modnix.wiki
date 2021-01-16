@@ -1,11 +1,9 @@
 This page is for mod authors.
-<code>mod_info.js</code> contains metadata for a mod, mostly cosmetic information,
+<code>mod_info.js</code> contains metadata for a mod, typically cosmetic information,
 but also Modnix features like managed config and load order.
 
-<!--
-It may also be named <code>mod_info.json</code>.
-Both extensions will be parsed with the same loose js syntax.
--->
+It may also be named the same as its archive or folder.
+See [[Mod Specs]] for details.
 
 Dlls may embed this info file with the "Embedded Resource" build action.
 Embedding mod info in a dll can keep file count low and easy to manage,
@@ -352,7 +350,7 @@ The limitations are designed so that multiple mod packs can co-exists in a sensi
 Note that the user can still manually disable the mod packs, preventing its mods from being parsed.
 
 Compatibility:
-* Added in Modnix 3 Beta 2
+* Added in Modnix 3
 
 === Name ===
 
