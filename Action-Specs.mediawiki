@@ -30,8 +30,8 @@ The first Eval set the basic PDW's per-shot damage to 25.
 The second Eval set Rage Burst to 50 shots per use, i.e. it will empty the clip of unmodded weapons.
 (Like how it was when the game was first released.)
 
-Future handlers may support a different syntax, or let you import art assets into the game.
-Modnix does not restricts what they can do.
+Any modder can develop handlers, which are like normal mods.
+They handlers may support a different syntax, and do different things like overriding art assets.
 
 The names of top-level action fields are case-insensitive.
 i.e. the above example may be written as <br>
@@ -114,18 +114,19 @@ typically Phase and OnError, without overwriting declared fields.
 The Default Action takes precedence over Phase.
 Phase will be regarded as a field to be copied, rather than a limit on the Default.
 
-Technically, this Action cause Modnix to copy its fields to all subsequence Actions.
+Technically, this Action causes Modnix to copy its fields to all subsequence Actions.
 This Action will then be removed.
 
 = Action Handler =
 
 Action Handlers are DLL mods that expose the <code>ActionMod</code> method.
 
-They are called for each mod actions in itself and in other mods,
-in the same order as mod load orders.
+They are called for each mod actions that are not handled by Modnix (e.g. Include/Default).
+When there are multiple handlers, they are called in the same order as mod load orders,
+for each action, until one of them returns that the action is done.
 
 The ActionMod method may have these parameters.
-Other parameters will be passed the default parameter value, or the type's default.
+Other parameters will be passed the default parameter value, or the type's default value.
 
 ; Dictionary< string, object >, any name
 : This param will be passed the Action object.
@@ -142,7 +143,7 @@ Other returned values will be regarded as false.
 ; false
 : The Action is not done and will be passed to next Handler.
 ; Exception
-: The Action triggeres an error when being handled.  What happens next depends on its OnError field value.  The Exception may also be thrown instead of returned.
+: The Action triggered an error when being handled.  What happens next depends on its OnError field value.  The Exception may also be thrown instead of returned.
 
 When you design an Action Handler, please avoid conflict with existing handlers.
 
