@@ -1,23 +1,19 @@
-Before you follow these steps, please make sure you've [[reset Phoenix Point]].
-Resetting Phoenix Point and disabling anti-virus may allow you to use the Installer
-and avoid manual setup.
+Before you follow these steps, please make sure you've [[Troubleshoot#reset-phoenix-point|reset Phoenix Point]].
+Resetting Phoenix Point and disabling anti-virus may allow you to use the Installer and avoid manual setup.
 
 Manual setup requires a certain level of computer literacy.
 
-# Find "game code folder".  Default <code>C:\Program Files\Epic Games\PhoenixPoint\PhoenixPointWin64_Data\Managed</code>.  You can find "Assembly-CSharp.dll" in it.
+# [[Troubleshoot#remove-mod-loaders|Find game folder]].  For example <code>C:\Program Files (x86)\Steam\steamapps\common\Phoenix Point</code>.
 # Open <code>%UserProfile%\Documents</code>, create <code>My Games\Phoenix Point\Mods</code>.  This is the "mod folder".
 # Download a [https://github.com/Sheep-y/Modnix/releases manual setup package] and [https://www.7-zip.org/ extract] somewhere.
-# Move extracted "Modnix.exe" to mod folder.
-# Find a exe and a few dlls in the extracted <code>Managed</code> folder, and move them to "game code folder".
-# Double-click <code>ModnixInjector.exe</code>, which has just been moved.  It should says "Injection complete!"
+# Move extracted "Modnix.exe" and "Modnix.config" to mod folder.
+# Find a few files in the extracted <code>PhoenixPoint</code> folder, and move them to game folder. (The game's root folder, the one with exe, not dlls.)
 
 Basic installation is complete.
 You may now put mods in the mod folder.
-Old PPML mods may also be moved to the new folder to be managed by Modnix.
 
 Some mods may read or write to the game's Mods folder, such as PPDefModifier.
-
-For compatibility with these mods, you can create a symbolic link (default), or keep using PPML.
+For compatibility with these mods, you can create a symbolic link.
 
 == Symbolic link ==
 
@@ -37,30 +33,8 @@ Note: Because mklink is a not an executable, PowerShell must call it through cmd
 
 == Keep PPML ==
 
-You may use Modnix and PPML together if you really, ''really'', ''r.e.a.l.l.y'' want to.
-Neither are designed for this, so you need to be ''extremely'' careful.
+It is possible to run both PPML and Modnix, in theory.
+The modding community have moved on, though.
 
-# Setup Modnix.  Modnix will revert PPML, so it must be done first.
-# Do ''not'' create symbolic link.  If created, delete it from the game folder.
-# Make a copy of <code>Mono.Cecil.dll</code> in the game code folder.
-# Setup PPML 0.1 and/or 0.2, in this order, or setup 0.3 alone.
-# Restore the previous <code>Mono.Cecil.dll</code>.
-
-If you run <code>ModnixInjector.exe /d</code> now, it should answers "both".
-It means both Modnix and PPML are injected.
-
-The mod folders '''must''' be kept separate.
-Symbolic link '''must not''' be used to connect the mod folders,
-or mods may be loaded twice.
-Your game can be messed up without immediate symptoms.
-
-PPML 0.1 and 0.2 mods can both be placed in the game's Mods folder
-and run in parallel without being loaded twice,
-when and only when you are using PPML 0.2.
-PPML 0.3 supports 0.1 mods and will load them twice if PPML 0.1 is also installed.
-
-You also need to avoid using Modnix's installer, setup button, and updater.
-If you use them, PPML may be un-injected, mods migrated, and the folders linked up.
-
-In other words, you are just laying a trap to try yourself.
-Seek help on Discord if you need the functions, rather than the thrills.
+If you really want to, you can read how by finding a past version of this page.  2020 summer shall do.
+Otherwise, please just use Modnix.  It is compatible with most PPML mods.  Those that still works anyway.

@@ -1,41 +1,46 @@
-This page is about Modnix's mod manager, usually just "Modnix".
+== Compatibility ==
 
-Modnix's [[injector]] and mod loader can also be used independently, without mod manager.
+Modding supports Steam, Epic Game Store, and GOG builds of Phoenix Point on the Windows platform,
+though only Epic can be tested during development because that's the only version I have.
+
+Windows Store version is un-moddable.
+Linux Steam please see [https://github.com/Sheep-y/Modnix/issues/32 folknor's guide].
+
+Basically, if the game have <code>Assembly-CSharp.dll</code> in the <code>PhoenixPointWin64_Data\Managed</code> folder, it should be moddable.
 
 == Setup ==
 
 Modnix offers one-click setup by default.
 
-Modding only supports '''Windows Epic Game Store'' version.
-Windows Store version is confirmed un-moddable.
-
 # Download installer from [https://github.com/Sheep-y/Modnix/releases release page].
 # Run the installer. If game is not found, click Browser to locate the game.
 # Click Setup.
-# If installation fails, try restart pc, disable anti-virus (important), then re-run the installer as administrator.
+# If installation fails, try restart pc, verify files, disable anti-virus (important), then re-run the installer as administrator.
 # After setup, please read the short report. Clicking OK will opens File Explorer to show you the installed Modnix.
 # Right-click <code>Modnix.exe</code> to pin it to Start or Taskbar, or right-click-drag it to Desktop to create a shortcut.
 
 If installation fails, or if you are scared of installers, try [[Manual Setup]].
-You may also read [[Troubleshooting Modnix]].
+You may also read [[Troubleshoot]] for common issues.
 
 == Usage ==
 
-When you run Modnix, you should see a window with lots of buttons on the left and a list on thr right.
+When you run Modnix, you should see a window with lots of buttons on the left, and a list on the right.
+You can adjust the left-right ratio by moving the slider between the two parts.
+
+There are also tabs at the top, which let you switch to different screens.
 
 === Mods Tab, Modnix Status (Top Left) ===
 
-The upper left section of the Mods tab shows Modnix status and related actions.
-It is split into Modnix status (upper) and Game info (lower).
-Each part can be collapsed to save space or expanded to show more details.
+The upper left section of the Mods tab is split into Modnix status (upper) and Game info (lower).
+Each part can be collapsed to save space or expanded to show more details and buttons.
 
-The most important button is the first, either "Setup" or "Revert".
+The most important button is the first one, either "Setup" or "Revert".
 
 Clicking "Setup" is the same as re-running the installer,
-which is required after every game patch.
+for example to update an outdated modnix installation.
 
-When Modnix see that everything is fine, the button will become "Revert".
-Clicking it will "unhook" Modnix from the game and thus disable all mods.
+When Modnix thinks everything is fine, the button will become "Revert".
+Clicking it will "unhook" Modnix and PPML from the game and thus disable all mods.
 
 Game folder is auto-detected during setup, and whenever game is not found.
 To change game path, please click "Mods Folder" (below mod list)
@@ -44,16 +49,19 @@ and edit <code>Modnix.conf</code>.
 === Mods Tab, Mod List (Right) ===
 
 The right section of the Mods tab is the mod list.
-It includes all mods that are ''recognised'' by Modnix,
-and basic information such as load order, name, version, status, etc.
-
-PPDefModifier extensions are not loaded by Modnix,
-so they will not be recognised as a mod like PPDefModifier itself.
+It list all mods that are ''recognised'' by Modnix,
+with their load order, name, version, status, etc.
 
 When you select a mod, you can see its details on the left.
 
-You may drag to select multiple mods, or hold Ctrl to individually select multiples.
+Drag on the list to select multiple mods,
+or use Ctrl+Click / Shift+Click to select multiples.
 This way you can delete, enable, disable, or explore multiple mods.
+
+Note: PPDefModifier extensions are not loaded by Modnix,
+so they will not be recognised as a mod like PPDefModifier itself.
+Modnix 3 has offered a new way to make PPDefModifier mods that can be managed,
+but the mods need to be updated by mod authors.
 
 === Mods Tab, Mod Info (Bottom Left) ===
 
@@ -65,7 +73,7 @@ Notices and warnings will also be displayed here,
 for example when the mod is disabled or overrode by another,
 or when it failed to initiate on last run.
 
-Mod descriptions such as name, version, and languages are declared by the mod author.
+Mod descriptions such as name, version, and languages are [[Mod_Info-Specs|declared]] by the mod author.
 They may be inconsistent, for example PPDefModifier 1.3's declared version is 1.0.
 
 Some mods may have additional tabs such as "Readme" or "History".
@@ -91,7 +99,7 @@ the loader will do verbose logging, allow you to see even more details.
 You can also view other logs and info from here.
 
 Live logs may be monitored.
-Monitoring a log will make Modnix refresh the log when in background,
+Monitoring a log will make Modnix refresh the log in background,
 useful for example when you put it on a secondary monitor.
 
 Otherwise, logs are auto-refreshed when Modnix come to the foreground.
@@ -99,7 +107,8 @@ Otherwise, logs are auto-refreshed when Modnix come to the foreground.
 == Command Line Switches ==
 
 ; <code>/skip-launch-check</code> or <code>/s</code>
-: Bypass non-critical startup checks, such as windows position restore. If used on the installer, it will skip setup and directly launch the main program.
+: Bypass non-critical startup checks, such as windows position restore and single-instance enforcement.
+: If used on the installer, it will skip setup and directly launch the main program.
 ; <code>/reset</code>
 : Reset Modnix settings, such as game path, windows position, last update check time, disabled mods etc.
 : This action is non-revertible.

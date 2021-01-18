@@ -7,17 +7,13 @@ Get Installer from the [https://github.com/Sheep-y/Modnix/releases Download] sec
 Find mods on [https://www.nexusmods.com/phoenixpoint NexusMods].
 
 * '''[https://youtu.be/lNn5KfW__TA Quick Start Video]''' (3 min)
-* [[Disclaimer]]
 * [[User Guide]]
-* [[Add Mod]]
 
 == Troubleshoot ==
 
 * [[Manual Setup]]
 * [https://github.com/Sheep-y/Modnix/issues GitHub Issue List]
-* [[Reset Phoenix Point]]
-* [[Troubleshooting Modnix]]
-* [[Troubleshooting Mods]]
+* [[Troubleshoot]] Guide
 
 == Mod Authors ==
 
@@ -37,3 +33,29 @@ and provide useful APIs such as dumping Unity's component tree-->.
 ** [[API Specs]]
 ** [[Mod_Info Specs]]
 * [[C# Programming]]
+
+== Disclaimer ==
+
+Modding is not officially supported by Snapshot Games.
+
+All modding tools and mods are fan-made programs that ''literally'' modify your game.
+They can do funny things to your computer, which you may find not so funny.
+Hackers are known to disguise their malwares as mods.
+
+Of course, most mods are made by passionate fans, and are generally incapable of harming your computer.
+While even well-intended and well-made tools and mods can brick your game or saves,
+the same can also be said of official updates, right?  Right.
+
+You and only you can decide whether to take the risk.
+
+=== License ===
+
+Modnix is open source,
+and is built upon other open source projects and free resources,
+under various licenses.
+
+This ''generally'' means you are free to do whatever you want with it,
+as long as you keep the licenses intact.
+
+For details, see the repo's [https://github.com/Sheep-y/Modnix/blob/master/Manager/Resources/License.txt License].
+Since Modnix 2, the full licenses can also be viewed in the app.

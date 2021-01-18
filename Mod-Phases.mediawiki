@@ -145,7 +145,7 @@ Now the details and caveats:
 * If a disarmed mod is loaded in a phase during which it would otherwise be loaded, it would be loaded only once, out of order and by the api call.
 * Some apparently simple changes, like setting a weapon's damage, cannot be simply undone if multiple mods modified the same stats.  Reverting to the previous value may undo or invalidate other mod's changes.  There is no way to detect it, and it may be wise to not support DisarmMod.
 * DisarmMod was called UnloadMod during development, but changed at the last moment to avoid unintended implications.
-* Currently, there is no way to detect / listen that a mod is disarmed.  Let me know if you need this feature.  I afraid we will need an event system.
+* There is no way to detect / listen that another mod is disarmed, short of patching Modnix.  Let me know if you need this feature.
 
 == Technical Details ==
 
