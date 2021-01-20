@@ -334,13 +334,15 @@ Parameter is case-insensitive.
 
 * null - return full directory path of the calling mod.
 * "mods_root" - return Mods folder.
-* "loader", "modnix" - return folder of Modnix Loader (game code folder).
+* "assembly-csharp", "managed" - return game dll folder.
 * "game", "phoenix point", "phoenix point" - return game folder.
+* "loader", "modnix" - return modnix loader folder (game dll folder in Modnix 1 & 2, game root folder in 3)
 * other string - find mod by id and return its directory, or null if not found.
 
 Compatibility:
 
 * Added in Modnix 2.
+* "assembly-csharp" and "managed" params added in Modnix 3.
 
 == log ==
 
@@ -492,13 +494,15 @@ Parameter is case-insensitive.
 
 * null - return file path of the calling mod.
 * "mods_root" - return mod folder.
-* "loader", "modnix" - return file path of Modnix Loader.
+* "assembly-csharp", "managed" - return file path of managed game code (Assembly-CSharp.dll).
 * "game", "phoenix point", "phoenix point" - return file path of game exe.
+* "loader", "modnix" - return file path of Modnix Loader.
 * other string - find mod by id and return its file path, or null if not found.
 
 Compatibility:
 
 * "loader" and "modnix" param added in Modnix 2.
+* "assembly-csharp" and "managed" params added in Modnix 3.
 
 == stacktrace ==
 
