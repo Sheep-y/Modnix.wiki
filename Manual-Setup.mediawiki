@@ -31,10 +31,9 @@ Note: Because mklink is a not an executable, PowerShell must call it through cmd
 
     cmd /c mklink /d Mods "%UserProfile%\My Games\Phoenix Point\Mods"
 
-== Keep PPML ==
+== Legacy Loaders ==
 
-It is possible to run both PPML and Modnix, in theory.
-The modding community have moved on, though.
-
-If you really want to, you can read how by finding a past version of this page.  2020 summer shall do.
-Otherwise, please just use Modnix.  It is compatible with most PPML mods.  Those that still works anyway.
+It is possible to manually install multiple mod loader though manual install, like run both PPML and Modnix.
+The modding community have moved on, so you shouldn't do this,
+since it may cause a mod to be loaded twice,
+and it is unlikely to revive an outdated mod that fails to work.
