@@ -14,7 +14,7 @@ First, head over to C#'s owner, Microsoft, to get your feet wet:
 https://docs.microsoft.com/en-us/dotnet/csharp/
 
 Follow the "Get Started" section until you completed "Create C# apps with Visual Studio",
-because Visual Studio is the easiest way to write and build mods.
+because Visual Studio is the easiest way to write and build dll mods.
 
 Do not read other official tutorials,
 because they draw you toward the latest .Net technologies
@@ -27,7 +27,7 @@ After Hello World, you can switch to tutorial point for a crash course on langua
 
 https://www.tutorialspoint.com/csharp/index.htm
 
-Language features are like prepositions, and are very important for reading real code.
+Language features are like prepositions, and are critical for reading real code.
 At least "finish" the Advanced Tutorial, because you will see those features in game code and in many mods.
 
 You also need to "finish" Linq, which tutorial point does not include:
@@ -42,14 +42,14 @@ which you'll need to know for making real mods.
 
 == Practice ==
 
-After you learned short and long, ?: and ?.,
+After you learned for and foreach, `?:` and `?.` and `??`,
 interface and class and structs, fields and properties, delegate and event,
 reflection and collection, and that <code>()=></code> is not an ice-cream scope,
 you may want to practice your .Net skill a bit, to consolidate the learnings.
 
 https://www.w3resource.com/csharp-exercises/
 
-Doing exercise is a tried and proven way to master programming,
+Doing exercise is a tried and proven way to learn programming,
 ever since computer was invented.
 
 == Decompiler ==
@@ -68,16 +68,17 @@ For example if you search "Hearing" you can find code memebers whose name contai
 and are likely used by the perception subsystem of tactical combat.
 
 Select any member and press Ctrl+Shift+R to find who use it or overrides it.
-This is the primary way to walk "up and down" the code to learn its logic.
+This is the primary way to navigate the code and learn its logic.
 
 If the code looks like alien speaks to you, re-learn C# and do more exercises.
+Practice make perfect.
 
 == Harmony ==
 
 When you can understand how a part of the game works,
 you can start thinking how to modify it.
 
-Most mods modify game logic is with the Harmony patcher.
+Most mods modify the game with the Harmony patcher.
 
 https://github.com/pardeike/Harmony/wiki
 
@@ -102,29 +103,29 @@ here are some .Net programming concepts, that few C# tutorials would explain.
 
 ; Assembly
 : Compiled .Net code, usually a EXE or DLL.  Each assembly is its own little country, a little world.
-: Example: Each mod is an Assembly. They can have same named code without mixing up, like many countries have a Newcastle.
+: Example: Each mod is an Assembly. They can have same named code without mixing up, like many real countries have their own Newcastle.
 : Once an Assembly is loaded into a program, it cannot be unloaded or reloaded until the program exits.
 ; CLR, Common Language Runtime
 : The name for all "environment" that runs .Net code, such as .Net Framework, .Net Core, Mono, etc.
 ; DLL
-: A Dynamic Linked Library, with the .dll extension.  Users cannot run it, but other Assemblies can refer to the code in it by Referencing it.
-: Example: The mod loader is a dll.  When user runs a modded game, the game loads it and calls it, which in turn loads and calls dll mods.
+: A Dynamic Linked Library, with the .dll extension.  Users cannot run it, but other programs can load it and run its code.
+: Example: The mod loader is a dll.  When user runs a modded game, the game loads it and calls it, which in turn loads and runs mods.
 ; EXE
 : An EXEcutable file, with the .exe extension.  Users can double click it and run it.
-: Example: The modnix injector is a exe.  When user run it, it modifies the game.
+: Example: Modnix installer is a exe.  When a user runs it, it launches a setup window.
 : To see extensions, open Window Explorer, click View tab > Options > (Folder Options popup) View > ''Uncheck'' Hide extensions for known file types.
 ; Mono
 : An open source version of .Net Framework that can run on Linux.
-: Does not support all modules, such as [https://www.mono-project.com/docs/gui/wpf/ WPF], which Modnix manager depends on.
+: Does not support all modules, such as [https://www.mono-project.com/docs/gui/wpf/ WPF], which Modnix's mod manager depends on.
 ; .Net
-: Microsoft's attempt to ride the waves of the interNET and eat Delphi and Java for breakfast.
+: Microsoft's attempt to ride the waves of the interNET and eat Delphi, Java (and later, Flash) for breakfast.
 : Generally refer to .Net Framework, but can also encompass .Net Core and Mono, and related technologies such as decompilers.
 ; .Net Core
 : A new cross-platform CLR intended to replace .Net Framework.
 : Not installed by default.  Apps need to bundle their own Core, which also happens if you use Core packages in a Framework project.
 ; .Net Framework
 : The "default" CLR installed on every Windows, partly because of its long history.
-: Has Framework-only features like WPF, used by Modnix, not suppored anywhere else.
+: Has Framework-only features like WPF, used by Modnix, not supported anywhere else.
 ; NuGet
 : Microsoft's official library manager that let you download and use .Net libraries easily and without mess.
 : For example, you can add a Lib.Harmony dependency with a few clicks, no need to download or manage reference.
@@ -132,8 +133,19 @@ here are some .Net programming concepts, that few C# tutorials would explain.
 : Have many meanings, but here I'll say it means a NuGet Package, a library you can get from NuGet.  Example: Harmony.
 ; Project
 : A set of code and resources to build an Assembly.  Also specify which CLR the code "targets", i.e. depends on.
+: Have the .csproj extension, for C# projects.
 ; Reference
 : A Project may reference a library to learn and call its code.  Right-click "References" in a Project in Visual Studio to add them.
 : Example: Add a reference to the game's Assembly-CSharp.dll allows you to call the game's code.
 ; Solution
-: A set of related Projects in Visual Studio.  For example the Modnix solution contains the Injector, Loader, Manager projects.
+: A set of related Projects in Visual Studio.  For example the Modnix solution contains the Loader, LoaderTest, and Manager projects.
+: Have the .sln extension.
+
+== Questions ==
+
+You will get stuck.  A lot.  Sometimes you need more than Google.
+
+The most popular programmer's Q&A network is [https://stackoverflow.com/questions/tagged/c%23 stackoverflow].
+Just make sure you search for your questions first, before asking a new one.
+
+If it is modding related, try the [https://discord.com/channels/322630986431201283/656933530181435392 #mods channel on the Phoenix Point Discord].

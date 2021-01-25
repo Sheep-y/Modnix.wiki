@@ -4,18 +4,18 @@ The catch-all troubleshooting guide of everything I can think of, as long as it 
 
 == Flowchart ==
 
-# If Modnix is working but you want to change game path, see [#check-or-change-game-path Check or Change Game Path].
-# Can the game be launched and played?  If not, see [#remove-mod-loaders Remove Mod Loaders] and [#reset-phoenix-point Reset Phoenix Point].
-# Can Modnix or ModnixInstaller be launched?  If not, see [#modnix-cannot-launch Modnix Cannot Launch].
-# Can Modnix be installed?  If not, see [#modnix-cannot-setup Modnix Cannot Setup].
-# In Modnix, does the status on top-left says Ready?  If status is red, see [#modnix-not-ready Modnix Not Ready].
-# In Modnix, are the mods listed on the right?  If empty or missing, see [#no-mods-found No Mods Found].
-# If the mod you want to use is disabled (greyed out), see [#mod-disabled Mod Disabled].
-# If the mod that is not working is a PPDefModifier mod (.json), see [#ppdef-mod-not-working PPDef Mod Not Working].
-# After launch, does any mods become red?  If yes and the mod is not working, see [#mod-not-working Mod Not Working].
+# If Modnix is working but you want to change game path, see [[Troubleshoot#check-or-change-game-path|Check or Change Game Path]].
+# Can the game be launched and played?  If not, see [[Troubleshoot#remove-mod-loaders|Remove Mod Loaders]] and [[Troubleshoot#reset-phoenix-point|Reset Phoenix Point]].
+# Can Modnix or ModnixInstaller be launched?  If not, see [[Troubleshoot#modnix-cannot-launch|Modnix Cannot Launch]].
+# Can Modnix be installed?  If not, see [[Troubleshoot#modnix-cannot-setup|Modnix Cannot Setup]].
+# In Modnix, does the status on top-left says Ready?  If status is red, see [[Troubleshoot#modnix-not-ready|Modnix Not Ready]].
+# In Modnix, are the mods listed on the right?  If empty or missing, see [[Troubleshoot#no-mods-found|No Mods Found]].
+# If the mod you want to use is disabled (greyed out), see [[Troubleshoot#mod-disabled|Mod Disabled]].
+# If the mod that is not working is a PPDefModifier mod (.json), see [[Troubleshoot#ppdef-mod-not-working|PPDef Mod Not Working]].
+# After launch, does any mods become red?  If yes and the mod is not working, see [[Troubleshoot#mod-not-working|Mod Not Working]].
 
 If nothing works, try the #mods channel on [https://discordapp.com/invite/phoenixpoint Discord],
-or [https://github.com/Sheep-y/Modnix/issues/new open a new issue] here with the [#loader-log Loader Log],
+or [https://github.com/Sheep-y/Modnix/issues/new open a new issue] here with the [[Troubleshoot#loader-log|Loader Log]],
 to help Ovis Aries rule the world one tool at a time.
 
 == Using File Explorer ==
@@ -47,7 +47,7 @@ expand the game version on the left panel.
 It will show you the game path and type.
 Since Modnix 3 Beta 2, you can also change the path here.
 
-To manually change the path, open the Mods folder (see [#manual-add-nods]),
+To manually change the path, open the Mods folder (see [[Troubleshoot#manual-add-mods|Manual Add Mods]]),
 find <code>Modnix.conf</code> and open it with Notepad.
 
 One of the lines should say <code>"GamePath":</code>
@@ -115,7 +115,7 @@ so all you need to do is to delete a few files.
 ## 0Harmony.dll
 ## Mono.Cecil.dll
 ## PhoenixPointModLoaderInjector.exe
-##　PhoenixPointModLoader.dll
+## PhoenixPointModLoader.dll
 ## PPModLoader.dll
 ## JetBrains.Annotations.dll
 ## README.md
@@ -130,7 +130,7 @@ For all mod loaders, you may also want to remove:
 
 If the above steps fail to cleanly restore Phoenix Point,
 for example if you messed up by installing different versions of PPML,
-go [#reset-phoenix-point Reset Phoenix Point].
+go [[Troubleshoot#reset-phoenix-point|Reset Phoenix Point]].
 
 == Reset Phoenix Point ==
 
@@ -198,7 +198,7 @@ Yes you need to be local admin, and yes a smart anti-virus should cry foul.
 Nothing is safe these days.
 
 The installation will also fail if legacy mod loaders are detected and could not be removed.
-In that case, Verify the game first, if not [#Reset Phoenix Point].
+In that case, Verify the game first, if not [[Troubleshoot#reset-phoenix-point|Reset Phoenix Point]].
 
 The Installer should show a log when you click the Setup button.
 The log can help find what is preventing installation.
@@ -214,7 +214,7 @@ If you found the exe but Modnix still says the same, regrettably the game may be
 
 If it says "Legacy loader found", "Mod loader mismatch", "Mod loader missing", or something similar,
 please click the Setup button.
-If the Setup fails, see [#modnix-cannot-setup Modnix Cannot Setup].
+If the Setup fails, see [[Troubleshoot#modnix-cannot-setup|Modnix Cannot Setup]].
 
 If you can't find the button, try click the expand (+) button to the right of Status.
 It is to the left of Help and should either be "Browse" or "Setup" when the status is red and game is not running.
@@ -295,7 +295,7 @@ it has not been disabled.
 
 == PPDef Mod Not Working ==
 
-See [#manual-add-mods].
+See [[Troubleshoot#manual-add-mods|Manual Add Mods]].
 
 Note that Phoenix Point have changed a lot in the year since release,
 and may early PPDef mods are not longer working due to the changes, error or not.
@@ -310,7 +310,7 @@ It opens a door for mods, where non exists before.
 What the mod does, why it works (or not works), normally does not concern or involve Modnix.
 
 But if the mod is in blue or red, that means Modnix at least caught some warnings and/or errors.
-Read the [#loader-log Loader Log] to try to find the warning or error.
+Read the [[Troubleshoot#loader-log|Loader Log]] to try to find the warning or error.
 
 Because in very rare cases, a mod may log a warning or error in human-readable text, rather than in Sheepish.
 (Do you want to learn Sheepish? We can rule the world together and Save Earth!)

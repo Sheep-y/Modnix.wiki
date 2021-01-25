@@ -7,7 +7,7 @@ Modnix supports a few type of Mods:
 
 A Mod Pack is a package that contains other mods, optionally preconfigured.
 
-The mod pack contains a [[Mod Info-Specs|mode_info.js]],
+The mod pack contains a [[Mod_Info-Specs|mode_info.js]],
 listing its included mods in the <code>Mods</code> field.
 
 This allows non-coders to bundle and config other mods to achieve a unified vision,
