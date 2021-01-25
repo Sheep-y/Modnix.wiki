@@ -26,20 +26,6 @@ Modnix itself supports no actions that would affect the game.
 Because Action mods is being developed, there is no time to write the spec yet.
 See [https://github.com/Sheep-y/PhoenixPt-Mods/blob/master/Tactical/LaserOnFire/LaserOnFire.js Laser On Fire] for an example that use the Scripting Library to modify weapon damage and ability.
 
-== Modnix 2 DLL mods ==
-
-Modnix DLL mods are dlls that have either of these public methods:
-
-* <code>SplashMod</code>
-* <code>MainMod</code>
-
-These mods are displayed as type "Mx2" in the GUI. (Or just "DLL" on and before Modnix 2.)
-The <code>Init</code> and <code>Initialize</code> methods will ''not'' be executed for these mods,
-but either may be included for backward compatibility with PPML.
-(Including both in the same class is pointless; the PPMLs are incompatible.)
-
-See [[Mod Phases]] and [[DLL Specs]] for details.
-
 == Modnix 3 DLL mods ==
 
 Modnix DLL mods are dlls that have one or more of these public methods:
@@ -53,19 +39,26 @@ These mods are displayed as type "Mx3" in the GUI.
 The <code>Init</code>, <code>Initialize</code> and <code>MainMod</code> methods will ''not'' be executed for these mods,
 but they may be included for backward compatibility with PPML and Modnix 2.
 
-A mod can support both Modnix 2 and Modnix 3, in which case it runs in the highest mode possible.
-
 See [[Mod Phases]] and See [[DLL Specs]] for details.
 
-== Modnix 3 Hybrid mods ==
+== Modnix 2 DLL mods ==
 
-A Modnix mod may have both Actions and DLL.
+Modnix DLL mods are dlls that have none of the above Mx3 methods,
+and either of these public methods:
 
-For example, a mod can implements ActionMod in a DLL,
-then write actions that depend on it.
+* <code>SplashMod</code>
+* <code>MainMod</code>
 
-They will be displayed as "Act+*" in the GUI,
-such as "Act+Mx3", "Act+PPML+" etc.
+These mods are displayed as type "Mx2" in the GUI. (Or just "DLL" on and before Modnix 2.)
+The <code>Init</code> and <code>Initialize</code> methods will ''not'' be executed for these mods,
+but either may be included for backward compatibility with PPML.
+(Including both in the same class is pointless; the PPMLs are incompatible.)
+
+A mod can support both Modnix 2 and Modnix 3, in which case it runs in the highest mode.
+There are no differences other than the loading phase(s).
+Modnix 2 mods can use or support Modnix 3 features such as new APIs, Actions, Disarm and Rearm etc.
+
+See [[Mod Phases]] and [[DLL Specs]] for details.
 
 == PPML dll mods ==
 
@@ -88,9 +81,8 @@ are considered a PPML v0.2 mod.
 These mods are displayed as type "PPML+" in the GUI,
 and they requires special support from Modnix or the correct PPML version to run.
 They will be loaded in the <code>MainMod</code> phase,
-Modnix Loader embeds PPML+, so PPML+ should ''not'' be installed.
-(If PPML is installed, .Net may run it rather than Modnix's bundle.
-This may cause PPML(+) mods to be loaded twice.)
+Modnix Loader embeds PPML+, so users should ''not'' install it themselves.
+Otherwise, all PPML(+) mods may be loaded twice.
 
 Because Modnix aims to not touch the game in anyway other than loading mods,
 console-related PPML+ features are not natively supported.
@@ -102,3 +94,13 @@ Support table:
 * Modnix 2.1 and up supports PPML 0.2
 * Modnix 2.0 supports PPML 0.3
 * Modnix 1.0 supports PPML 0.2
+
+== Hybrid mods ==
+
+A mod may have both Actions and DLL.
+
+For example, a mod can implements ActionMod in a DLL,
+then write actions that depend on it.
+
+They will be displayed as "Act+*" in the GUI,
+such as "Act+Mx3", "Act+PPML+" etc.

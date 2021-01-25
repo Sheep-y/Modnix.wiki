@@ -86,12 +86,13 @@ A comma-separated, case-insensitive list of directives on how to process error c
 
 Logging directives:
 
-* log - Log the Exception at Error level.
+* log - Log the error at Error level.  This is the default if no logging directives are present.
 * error - Log at Error level.
 * warn - Log at Warning level.
 * info - Log at Info level.
+* silent - Do not log the error.
 
-When have multiple logging directives, the highest level will take effect.
+When there are multiple logging directives, the highest level will take effect.
 
 Process directives:
 

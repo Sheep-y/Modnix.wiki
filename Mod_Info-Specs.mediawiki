@@ -365,11 +365,12 @@ Fill this field to set the mod name displayed to end user.
 * Default: null
 * Example: &#91; "res/System.Buffers.dll", "res/System.Memory.dll" &#93;
 
-Preloads is a list of dlls that are copied by Modnix Manager to Modnix's preload folder.
-These dlls will be loaded as soon as Modnix kicks in, before Unity.
+Preloads is a list of dlls that are copied by Modnix Manager to Modnix's preloads folder.
+These dlls will be loaded as soon as Modnix kicks in,
+before Unity is loaded, and of course before the game too.
 
-Because the mods have not yet been scanned, the preloads can only be managed by Modnix Manager,
-instead of by the Mod Loader.
+Because the mods have not yet been scanned, the preloads are managed by Modnix Manager, and not by the Mod Loader.
+Manually installed mods must manually copy these dll(s) to the preloads folder.
 
 It is strongly advised to not use this feature if you can load the dlls you need in the SplashMod phase.
 The only dlls that must be loaded earlier are those that would override the game's framework dlls.
@@ -377,6 +378,7 @@ Needless to say, this is High Risk.
 
 The only reason I am implementing this function is that these dll can at least be managed,
 rather than the alternative which is every mod copy their dlls to the game and leave them there for good.
+(Yes. Exactly what my C# Scripting Mod did, before this field is implemented.)
 
 Compatibility:
 * Added in Modnix 3

@@ -107,7 +107,24 @@ OnHide are also called before the game exits, before the loading screen enters p
 Use OnHide to cleanup.  Do not use it to save data.
 OnHide is not guaranteed to be triggered, for example when player press Alt+F4.
 
+== Special Phases ==
+
+In addition to the above standard mod phases,
+there are also a few non-standard mod phases.
+
+=== Preload ===
+
+A mod may [[Mod_Info Specs|declares]] the dlls to be preloaded in its Preloads field.
+These dlls will be loaded ''before'' the game is loaded.  Serious.
+
+Because Preload runs so early, it will not and cannot run any methods or actions,
+and are generally not recognised as a valid phase.
+
 === ActionMod ===
+
+The ActionMod method is implemented by mods to handle plain-text Actions.
+It is usually called at the end of each standard mod phases,
+except DisarmMod phase which may be called anytime.
 
 See [[Action Specs]] for details.
 
@@ -129,7 +146,7 @@ Rearm:
 
 # At anytime, a mod may call the "mod_rearm" API to reinitiate an unloaded mod.
 # The mod is no longer considered disarmed, and will be included in future phases.
-# For each phases that the game has experienced, the mod will experience in the same order.
+# For each phases that the game has experienced, the mod will (re)experience in the same order.
 # The API then returns.
 
 Now the details and caveats:
@@ -139,12 +156,12 @@ Now the details and caveats:
 * Repeat, it is up to the mod to stop and undo its past acts, reset states, free objects, release resources, etc.
 * Once a mod is loaded, it cannot be removed from game memory.  For dll mods, this means all static variables will be kept if not freed.
 * No hard reference is kept on DLL mod instances.  If a non-static mod does not statically reference itself, it may be gc'ed by .Net.
-* Mods with multiple DLLs, will trigger DisarmMod on all DLLs if any DLL has been loaded.
+* Mods with multiple DLLs, will trigger DisarmMod on all DLLs if ''any'' DLL has been loaded.
 * Disarmed mods will be delisted from the "mod_list" api, but can still be queried with mod_info.
 * If a mod is disarmed in a phase during which it would otherwise be loaded, the mod would be skipped.
-* If a disarmed mod is loaded in a phase during which it would otherwise be loaded, it would be loaded only once, out of order and by the api call.
+* If a mod is rearmed in a phase during which it would otherwise be loaded, it would be loaded only once, out of order and by the api call.
 * Some apparently simple changes, like setting a weapon's damage, cannot be simply undone if multiple mods modified the same stats.  Reverting to the previous value may undo or invalidate other mod's changes.  There is no way to detect it, and it may be wise to not support DisarmMod.
-* DisarmMod was called UnloadMod during development, but changed at the last moment to avoid unintended implications.
+* DisarmMod was called UnloadMod during development, but changed at the last moment to avoid giving the wrong impression.
 * There is no way to detect / listen that another mod is disarmed, short of patching Modnix.  Let me know if you need this feature.
 
 == Technical Details ==

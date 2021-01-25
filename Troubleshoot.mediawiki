@@ -77,8 +77,8 @@ You must know the install path of your game. Typically:
 * Epic: <code>C:\Program Files\Epic Games\PhoenixPoint</code>
 * GOG: <code>C:\Program Files (x86)\GOG Galaxy\Games\Phoenix Point</code>
 
-The install path, or root folder, should have the file <code>PhoenixPointWin64.exe</code> in it, among others.
-It should also have the <code>PhoenixPointWin64_Data\Managed</code> folder which contains its Managed code.
+The install path, or root folder, should have the <code>PhoenixPointWin64.exe</code> file in it, among others.
+It should also have the <code>PhoenixPointWin64_Data\Managed</code> folder which contains its code.
 
 There have been a few different ways a mod loader may hook to Phoenix Point,
 so the removal depends on the mod loader used.  When in doubt, do them all.
@@ -96,14 +96,14 @@ so all you need to do is to delete a few files.
 ## winhttp.dll
 # You may also want to remove all .log files, if any.
 
-'''Modnix 1, 2, 3 Beta 1'''
+'''Modnix 1, 2, and 3 Beta 1'''
 
 # Launch command prompt and cd to the ''Managed'' folder.
 # Run <code>ModnixInjector /r</code>.  It will restore a backup.
 # In the game's ''Managed'' folder, delete these files if exists:
-## 0Harmony.dll
+## 0Harmony.dll (shared with PPML)
 ## ModnixLoader.dll
-## Mono.Cecil.dll
+## Mono.Cecil.dll (shared with PPML)
 ## ModnixInjector.exe
 # You may also want to remove .log files from the root folder, if any.
 
@@ -112,8 +112,8 @@ so all you need to do is to delete a few files.
 # Launch command prompt and cd to the ''Managed'' folder.
 # Run <code>PhoenixPointModLoaderInjector /r</code>.  It will restore a backup.
 # In the game's ''Managed'' folder, delete these files if exists:
-## 0Harmony.dll
-## Mono.Cecil.dll
+## 0Harmony.dll (shared with Modnix1/2)
+## Mono.Cecil.dll (shared with Modnix1/2)
 ## PhoenixPointModLoaderInjector.exe
 ## PhoenixPointModLoader.dll
 ## PPModLoader.dll

@@ -50,7 +50,7 @@ You and only you can decide whether to take the risk.
 
 === License ===
 
-Modnix is open source,
+Modnix is [https://en.wikipedia.org/wiki/Open-source_software open source],
 and is built upon other open source projects and free resources,
 under various licenses.
 
