@@ -69,22 +69,17 @@ If you reference them, make sure you use the right version.
 [[https://github.com/pardeike/Harmony Harmony] can "patch" methods during runtime,
 thus altering a program's behaviour.
 
-Modnix uses Harmony 1.2.
-Do NOT use Harmony 2.x, because it is incompatible with 1.x.
-Bringing your own Harmony 2 will *not* work.
+Modnix installs and uses Harmony 1.2 on Phoenix Point.
+This is for backward compatibility with PPML, which is forked from BTML, at which time 1.2 was the latest.
+
+*Do NOT use Harmony 2.x*.  It is incompatible.  Bringing your own Harmony 2 will *not* work.
 (Well, if you can [https://github.com/Ijwu/PhoenixPointModLoader/issues/13#issue-592384285 make it work], please let me know!)
 
 === Json.NET ===
 
-Phoenix Point comes with [https://www.newtonsoft.com/json Json.NET], version 9.0.x.
-It is used by Modnix to parse json data, including Modnix's own config.
+Phoenix Point comes with [https://www.newtonsoft.com/json Json.NET], version 12.0.x.
 
-Version 9 is a bit old, but serves the purpose well.
-So Modnix does not try to upgrade it.
-
-Unlike Harmony, Json.NET seems be backward compatible and not used by the game,
-so it may be updated in the future.
-(Modnix has to bundle it to load config anyway.)
+Feel free to use it in your mod.  No need to bundle it.
 
 === Mono.Cecil ===
 
@@ -108,12 +103,15 @@ Phoenix Points runs a custom .Net Framework 4.6 (Mono), which lacks some system 
 [https://docs.microsoft.com/en-us/dotnet/api/system.numerics System.Numerics]
 or
 [https://docs.microsoft.com/en-us/dotnet/api/system.xml.linq System.Xml.Linq].
-Modnix will monitor missing libraries and try to load them from the .Net Framework installed on the computer.
+Modnix will monitor missing System libraries and try to load them from the .Net Framework installed on the computer.
 
-Thus, Modnix mods are generally free to use all standard .Net Framework features.
-There is no way to override this behaviour; Json.Net deserialisation depends on it.
+Since Modnix 3, Microsoft libraries will also be auto-loaded,
+provided they are part of the installed .Net Framework.
+
+Thus, Modnix mods are generally free to use standard .Net Framework features.
+There is no way to override this behaviour; Modnix itself depends on the libraries.
 
 The fallback is not 100% fool-proof for various reasons (too many reasons),
 or if you need libraries not in the standard .Net Framework.
-In this case you'll need to bring and load your own libraries,
-like [https://github.com/Sheep-y/PhoenixPt-Mods/tree/master/Utilities/ScriptingLibrary Scripting Library].
+In this case you can bring your own libraries, either load them [on the fly]
+or, if necessary, with [[Mod_Info Specs#preloads|Preloads]].
