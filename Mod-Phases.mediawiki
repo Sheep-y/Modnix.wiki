@@ -152,7 +152,7 @@ Rearm:
 Now the details and caveats:
 
 * The mod loader would not call DisarmMod on its own.  Only a mod can trigger it by calling the API.
-* Whatever a mod do, it must keep track of them and revert them in the Unload phase.  The loader cannot track what a mod did.
+* Whatever a mod do, it must keep track of them and revert them in the DisarmMod phase.  The loader cannot track what a mod did.
 * Repeat, it is up to the mod to stop and undo its past acts, reset states, free objects, release resources, etc.
 * Once a mod is loaded, it cannot be removed from game memory.  For dll mods, this means all static variables will be kept if not freed.
 * No hard reference is kept on DLL mod instances.  If a non-static mod does not statically reference itself, it may be gc'ed by .Net.
@@ -162,7 +162,7 @@ Now the details and caveats:
 * If a mod is rearmed in a phase during which it would otherwise be loaded, it would be loaded only once, out of order and by the api call.
 * Some apparently simple changes, like setting a weapon's damage, cannot be simply undone if multiple mods modified the same stats.  Reverting to the previous value may undo or invalidate other mod's changes.  There is no way to detect it, and it may be wise to not support DisarmMod.
 * DisarmMod was called UnloadMod during development, but changed at the last moment to avoid giving the wrong impression.
-* There is no way to detect / listen that another mod is disarmed, short of patching Modnix.  Let me know if you need this feature.
+* There is no way to detect / listen that another mod is disarmed, short of patching Modnix.  For example, if you run scripts through any Scripting Library mod, your variables will be preserved.
 
 == Technical Details ==
 
