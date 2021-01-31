@@ -44,11 +44,18 @@ Register an api extension.
 
 This action registers an api, allowing it to be called by other mods like a Modnix api.
 
-   // Register "ApiFunction2" method as "your.api2", that returns a string.
-   api( "api_add your.api2", (Func&lt;object,string&gt;) ApiFunction2 );
+   // Register "ApiFunction2" method as "your.api2", that receives one param and returns a string.
+   api( "api_add your.api2", (Func<object,string>) ApiFunction2 );
    
-   // Register "ApiFunction3" method as "your.api3", that returns bool.
-   api( "api_add your.api3", (Func&lt;string,object,bool&gt;) ApiFunction3 );
+   // Register "ApiFunction3" method as "your.api3", that receives two params and returns a bool.
+   api( "api_add your.api3", (Func<string,object,bool>) ApiFunction3 );
+
+The parameter is a callback that is called whenever another mod call the api.
+Api is only called by other mods.  Modnix itself does not call mod api.
+
+If the callback have a string parameter, it will be passed the spec of the call, or empty string if there is none.
+If the callback have an object parameter, it will be passed the param of the call, or null if none is given.
+The callback will not be passed the api action, as it is assumed that it knows which action it registered.
 
 Name requirements:
 
@@ -71,7 +78,7 @@ The method may also directly return an Exception for the same effect.
 
 Real example:
 The Scripting Library mod [https://github.com/Sheep-y/PhoenixPt-Mods/blob/master/Utilities/ScriptingLibrary/ScriptingExt.cs registers the "eval.cs" API] for evaluating C# scripts,
-and [https://github.com/Sheep-y/PhoenixPt-Mods/blob/master/Utilities/ScriptingLibrary/DataCache.cs the pp.def / pp.defs] API] for looking up game data by guid, name, path, or type.
+and [https://github.com/Sheep-y/PhoenixPt-Mods/blob/master/Utilities/ScriptingLibrary/DataCache.cs the pp.def / pp.defs API] for looking up game data by guid, name, path, or type.
 
 Compatibility:
 
@@ -350,14 +357,14 @@ Add a string or object to mod log.
 
 * Action : "log"
 * Spec   : "", "crit", "error", "warn", "info", "verbose", "flush" 
-* Param  : any object, Func<string>, or exception
+* Param  : any object, Func&#60;string>, or exception
 * Return : true
 
 The provided object will be added to the log queue.
 
 Its ToString will be asynchronously called in a background thread,
 and the result written to log with timestamp, message level, and mod id.
-Func<string> will also be resolved in the background thread,
+Func&#60;string> will also be resolved in the background thread,
 suitable for heavy string conversion.
 
 When spec is unspecified (empty / null),
@@ -450,7 +457,7 @@ Query list of mods.
 
 * Action : "mod_list"
 * Param  : null, string, or [https://docs.microsoft.com/en-us/dotnet/api/system.text.regularexpressions.regex Regex]
-* Return : IEnumerable<string>
+* Return : IEnumerable&#60;string>
 
 This action returns a list of id of enabled mods,
 which can be used in other queries.
