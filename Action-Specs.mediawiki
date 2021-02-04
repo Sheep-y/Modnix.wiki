@@ -41,19 +41,42 @@ This name normalisation does not apply to non-top level fields.
 
 == Action.Include ==
 
-* Field: "Include"
+* Field: "Include", "Property" (optional)
 * Type: string
 * Default: null
 
-The value of this field must be a path to a mod file, relative to the mod (not to included action files).
+The value of this field must be a path to a file, relative to the current action file.
+The included file must be in the same folder or in a subfolder.
 
-Any actions that have this field will be replaced by the file it reference when the mod is loaded.
+If this action have the "Property" field (also case insensitive), it is a property include.
+The action will use the file's string content as its own property.  Specifically:
 
-The file must be a json array of Actions, such as a PPDefModifier file.
+# have its Property field removed.
+# have current defaults (see below) applied.
+# read the file and put it in the field specified by the Property field (pre-deletion).
 
-You can include the same file multiple times, and the actions will be duplicated (but their defaults may varies).
+If this action does not have the "Property" file, it is an action include.
+The included files must be a json array containing more actions,
+and these actions will replace the current action.
+Defaults (see below) are processed normally, as the files are stiched into one stream of actions.
 
-Example:
+Property Include Example:
+
+   // mod_info.js
+   { Actions:
+     [{
+       "Script": "JavaScript"
+       "Include" : "script.js",
+       "Property" : "Eval",
+     },]
+   }
+
+   // script.js - these lines will become the "Eval" property
+   let Ares = Repo.get( WeaponDef, "PX_AssaultRifle_WeaponDef" );
+   console.log( "Original = {0}", Ares.Damage() ); // Get damage
+   Ares.Damage( 30 ); // Set damage
+
+Action Include Example:
 
    // mod_info.js
    { Actions:
@@ -63,8 +86,10 @@ Example:
       { "Include" : "Stacktrace.js" },]
    }
 
-   // Stacktrace.js
+   // Stacktrace.js - this action will be executed twice, each at a different phase.
    [{ "Eval": 'Api("stacktrace")' }]
+
+   // A better solution would be to say "Phase":"GameOnShow,GameOnHide".  But this is just an example.
 
 == Action.Phase ==
 
@@ -129,7 +154,7 @@ for each action, until one of them returns that the action is done.
 The ActionMod method may have these parameters.
 Other parameters will be passed the default parameter value, or the type's default value.
 
-; Dictionary< string, object >, any name
+; IDictionary< string, object >, any name
 : This param will be passed the Action object.
 ; string, any name
 : This param will be passed the id of the Action mod.
